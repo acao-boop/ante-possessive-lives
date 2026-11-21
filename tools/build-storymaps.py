@@ -9,9 +9,9 @@ below; each one must match exactly once or the build stops.
     python3 tools/build-storymaps.py            # rebuild both pages
     python3 tools/build-storymaps.py --check    # verify the pages against the originals
 
-Coastlines are drawn from Natural Earth (public domain). The outline file is only needed
-when a map view changes; pass its folder with --coast. Without it the saved outlines in
-docs/storymaps/coast.json are reused. Standard library only.
+The map itself is a real one (OpenStreetMap, shown by site/storymap.js). No maps are drawn
+here: Andrew's instruction, 21 November 2026. The map-drawing functions below are unused
+and kept only for reference. Standard library only.
 """
 import html
 import json
@@ -45,6 +45,13 @@ CORRECTIONS = {
         # Content correction (Andrew, 21 Nov): the quotation as given in Kazanjian, ALH 2022, 863, and on the Theory page.
         (7, 'text', '"Ya no se puede sufrir esto,"', '"Ya esto no se puede sufrir,"'),
         (9, 'text', 'in a barrio nearby', 'in a barrio nearby.'),
+        # Content corrections (Andrew, 21 Nov) where the card differed from Kazanjian, ALH 2022, 874-76.
+        # The record calls him a native of Santo Domingo (natural de la ciudad de Santo Domingo), p. 876.
+        (1, 'text', 'exactly when he was born, as well as whether he was born in Santo Domingo or taken from Africa as a baby.', 'exactly when he was born.'),
+        # Pech was to be brought to Mérida to work for the priest's mother, p. 874.
+        (3, 'text', 'in order to enslave her to his mother', 'in order to have her work for his mother'),
+        # It was Enríquez de Noboa who petitioned and was confined at home; Juan Patricio stayed in prison, p. 875.
+        (10, 'text', 'Juan Patricio was initially held in a prison in Mérida, but later successfully petitioned', 'Juan Patricio was held in a prison in Mérida, while his master was initially imprisoned but later successfully petitioned'),
         (10, 'text', 'Enriquez', 'Enríquez'),
         (11, 'text', 'Enriquez', 'Enríquez'),
     ],
@@ -93,11 +100,15 @@ IMAGES = {
         4: dict(file='04-beacon-hill.jpg', alt='Print of Beacon Hill partly dug away, with the beacon monument on its summit.'),
         5: dict(file='02-state-street.jpg', alt='Painting of a Boston street lined with brick buildings, leading to the Town House.'),
         6: dict(file='06-long-wharf.jpg', alt='Engraved view of Boston from the harbour, with Long Wharf reaching out among ships.'),
-        7: dict(file='07-boston-waterfront.jpg', alt='Coloured view of Boston’s waterfront from the south-east, with ships in the harbour.'),
+        7: dict(file='07-boston-waterfront.jpg', alt='Coloured view of Boston’s waterfront from the south-east, with ships in the harbour.',
+                credit='John Carwitham, A South-East View of the City of Boston in North America. Yale Center for British Art, via Wikimedia Commons. CC0.'),
         8: dict(file='08-town-house.jpg', alt='Engraving of the Town House in Boston, seen from the street.'),
-        9: dict(omit='shows Bristol in England, not Bristol on Narragansett Bay'),
+        # The original picture showed Bristol in England. Replaced with the plan of Bristol already used on this page.
+        9: dict(file='09-bristol-woodbury.jpg', alt='Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots.',
+                credit='Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.'),
         10: dict(file='10-castle-island.jpg', alt='Manuscript plan of Castle Island with its star-shaped fort.'),
-        11: dict(omit='shows Bristol in England, not Bristol on Narragansett Bay'),
+        11: dict(file='09-bristol-woodbury.jpg', alt='Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots.',
+                 credit='Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.'),
         21: dict(file='21-proposal-1714.jpg', alt='Printed text of the 1714 “Proposal of Several Negroes in Boston”, listing Adam Saffin and four other men.'),
     },
 }
@@ -365,9 +376,8 @@ def build(key, coast):
                '<button type="button" class="route-prev">Previous</button><button type="button" class="route-next">Next</button>'
                '<button type="button" class="route-all" aria-pressed="false">Show all stops</button></div></div>')
     out.append('<div class="route-map" aria-hidden="true">')
-    for vkey, view in m['views'].items():
-        out.append(f'<div class="route-view-wrap" data-view="{vkey}"><p class="route-view-name">{html.escape(view["name"])}</p>{svg_view(key, vkey, coast)}</div>')
-    out.append('<p class="route-map-note">Positions from the original StoryMap.</p></div>')
+    # No drawn maps (Andrew, 21 Nov): the only map is the real one the script adds. This box stays empty until then.
+    out.append('</div>')
     out.append('<ol class="route-stops">')
     for n, stop in enumerate(stops):
         view, place = m['stops'][n]

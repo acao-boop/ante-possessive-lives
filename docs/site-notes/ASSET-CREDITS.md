@@ -13,7 +13,7 @@ This register supplements the visible captions and the bibliography. The page it
 | File | Use | Source and status |
 | --- | --- | --- |
 | `adam-archive-manuscript.jpg` | Figure 2.1, manuscript testimony | Project research photograph. The published transcription cited on the page is Abner C. Goodell Jr., “John Saffin and His Slave Adam,” *Publications of the Colonial Society of Massachusetts* 1 (1895), 85–112. A more specific scan or photographer record was not preserved. |
-| `adam-plymouth-colony-map.jpg` | Figure 2.2, regional context | Kmusser, “Plymouth Colony,” 2007, Wikimedia Commons, CC BY-SA 3.0. |
+| `adam-new-england-map-1677.jpg` | Figure 2.2, regional context | John Foster, *A Map of New-England*, Boston, 1677. Norman B. Leventhal Map & Education Center, Boston Public Library (call number G3720 1677.F77), via Wikimedia Commons, CC BY 2.0. Display copy, 1800 px. Replaced the 2007 Wikimedia “Plymouth Colony” map on 21 Nov 2026 (Andrew: period sources, no modern or drawn maps). |
 | `adam-colonial-new-england-map.jpg` | Figure 2.4, left comparison map | “[Map of eastern Massachusetts and vicinity],” 1711, Norman B. Leventhal Map & Education Center, Boston Public Library, via Wikimedia Commons, CC BY 2.0. |
 | `adam-indigenous-territories-map.jpg` | Figure 2.4, right comparison map | Adapted from Lisa Brooks and Jenny Davis, “Map 1. The Indigenous Northeast: A Network of Waterways,” in *The Common Pot* (2008). Reading-derived image; reuse should be reassessed if the project moves beyond its present scholarly and educational context. |
 | `new-england-map-banner.jpg` | Landing-page Adam card | Crop from the Adam case team’s research files, used as contextual page artwork. The original scan-level source was not preserved. |
@@ -42,7 +42,7 @@ This register supplements the visible captions and the bibliography. The page it
 The two story maps were first published with Knight Lab StoryMapJS (Gabriela Chavez Hernandez, Juan Patricio; Braden Lipman, Adam Saffin). With both authors' and Professor Kazanjian's agreement they are now built into `juan-patricio.html` and `adam.html` by `tools/build-storymaps.py`. The original Knight Lab files are kept unchanged in `docs/storymaps/*.published.json`; the original maps stay online at their Knight Lab addresses and are linked under each map.
 
 - **Words.** Every headline, paragraph and caption is copied by the script from the original files. The only edits are the spelling corrections listed at the top of the script. `python3 tools/build-storymaps.py --check` compares the pages with the originals.
-- **Maps.** A real street map: OpenStreetMap standard tiles (© OpenStreetMap contributors, ODbL), loaded from tile.openstreetmap.org and credited on the map, shown with Leaflet 1.9.4 (BSD 2-Clause; unmodified copy and licence in `site/vendor/leaflet/`, file hashes matching the published release). Positions are the pins in the original files, except where noted in the script. The fallback locator maps are drawn by the script as inline SVG; coastlines: Natural Earth (public domain), 1:10m and 1:50m land.
+- **Maps.** A real street map: OpenStreetMap standard tiles (© OpenStreetMap contributors, ODbL), loaded from tile.openstreetmap.org and credited on the map, shown with Leaflet 1.9.4 (BSD 2-Clause; unmodified copy and licence in `site/vendor/leaflet/`, file hashes matching the published release). Positions are the pins in the original files, except where noted in the script. No maps are drawn by the project (Andrew, 21 Nov): if the map cannot load, the stops are shown without one.
 - **Pictures.** Display copies (JPEG, long side 600 to 1400 px) of the pictures the authors uploaded to Knight Lab, in `site/storymap/jp/` and `site/storymap/adam/`. Captions are the authors'. Alternative text was added for screen readers.
 
 | File | Stop | Source and status |
@@ -66,12 +66,12 @@ The two story maps were first published with Knight Lab StoryMapJS (Gabriela Cha
 | `adam/03-boston-1728.jpg` | 4 | William Burgis, plan of Boston dedicated to Governor Burnet, 1728 (the engraving carries the date and a Library of Congress call-number pencil mark). Public domain by age; holding institution not recorded by the authors. |
 | `adam/04-beacon-hill.jpg` | 5 | Nineteenth-century print of Beacon Hill with the beacon monument. Source not recorded. |
 | `adam/06-long-wharf.jpg` | 7 | Eighteenth-century engraved view of Boston and Long Wharf. Source not recorded. |
-| `adam/07-boston-waterfront.jpg` | 8 | Coloured print titled on the image "A South East View of the City of Boston in North America". Source not recorded. |
+| `adam/07-boston-waterfront.jpg` | 8 | John Carwitham, *A South-East View of the City of Boston in North America*. Yale Center for British Art (B1995.13.7), via Wikimedia Commons, CC0. A sharper copy of the print the author used (his upload was 250 px wide), substituted 21 Nov 2026. |
 | `adam/08-town-house.jpg` | 9, 13 to 21 | Engraving of the Town House, uploaded as `Old State House (Boston).png`. Source not recorded. |
 | `adam/10-castle-island.jpg` | 11 | Manuscript plan of Castle Island and its fort. Source not recorded. |
 | `adam/21-proposal-1714.jpg` | 22 | Screenshot of printed text giving the 1714 "Proposal of Several Negroes in Boston". Printed source not recorded; ask Braden. |
 
-**Left out:** the picture for Adam stops 10 and 12 (`Bristol.gif`, a plan headed "Bristol circa 1670" showing a castle, the Avon and the Frome). It shows Bristol in England, not Bristol on Narragansett Bay. It remains in the original Knight Lab map. Restore or replace it on Braden's and Andrew's decision.
+**Replaced:** the picture for Adam stops 10 and 12 (`Bristol.gif`, a plan headed "Bristol circa 1670" showing a castle, the Avon and the Frome) shows Bristol in England. It is replaced by `adam/09-bristol-woodbury.jpg`, a display copy of Samuel Woodbury's plan of Bristol (c. 1690–1730, original in Bristol Town Hall) already used on the Adam page. The original picture remains in the Knight Lab map.
 
 ## Provenance rule
 

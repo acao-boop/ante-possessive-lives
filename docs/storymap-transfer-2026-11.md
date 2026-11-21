@@ -8,7 +8,7 @@ Agreed by Gabriela Chavez Hernandez, Braden Lipman and Professor Kazanjian (via 
 - The words are copied by `tools/build-storymaps.py` from the original files in `docs/storymaps/`. `--check` confirms the pages match the originals: Juan Patricio 14 stops, 1,239 words; Adam 22 stops, 1,347 words.
 - **Laid out as a StoryMap** (Andrew, 21 Nov, "more story mappy"): one framed panel with the map on the left and the card on the right, arrow tabs at the edges, map pins, and the "Map overview" and "Back to beginning" buttons the originals had. On phones the map sits above the card with Previous and Next buttons.
 - **The map is a real one, as in the originals** (Andrew, 21 Nov: preservation, not restyling; keep the interactive journey and the map's own look). Each page shows an OpenStreetMap street map that travels from stop to stop; the route draws itself as you go, earlier stops stay marked, and pins can be clicked to jump to a stop. The map library (Leaflet 1.9.4, BSD licence) is stored on the site in `site/vendor/leaflet/`; only the map pictures themselves come from OpenStreetMap's servers, as they did inside the Knight Lab embed. Each card keeps the original order: picture, title, text.
-- If the map cannot load, the page falls back to small locator maps drawn from the same pins (coastlines: Natural Earth). With motion turned off, the map jumps instead of gliding. Without scripts, every stop appears in order.
+- No maps are drawn by the project (Andrew, 21 Nov). If the real map cannot load, the stops are shown without a map; tested with the map pictures blocked. With motion turned off, the map jumps instead of gliding. Without scripts, every stop appears in order.
 - Zoom: Juan Patricio uses the original levels (12 and 14). Adam's original used 12 throughout; the town stops are shown at 15 so that the Common, Beacon Hill, the Town House and Long Wharf can be told apart.
 - The original Knight Lab maps stay online and are linked under each map as "Original version".
 
@@ -31,11 +31,11 @@ Also, throughout: straight quotation marks became curly ones, as on the rest of 
 
 ## Not changed, for the authors or Andrew to decide
 
-1. **Three statements in the Juan Patricio map differ from Kazanjian's article (ALH 2022, 874-75, 876).** They are left exactly as Gabriela wrote them, because fixing them means rewriting her sentences. For her and Andrew:
-   - Stop 2 says he was "raised in Santo Domingo" and that it is unclear whether he was born there. The article says the record calls him a native of the city (*natural de la ciudad de Santo Domingo*).
-   - Stop 4 says the deputies were to "enslave" Pech to the priest's mother. The article says she was to be brought to Mérida "to work for" her.
-   - Stop 11 says Juan Patricio was held in prison and "later successfully petitioned the court to be confined to his own home". In the article it is his enslaver, Enríquez de Noboa, who petitioned and was confined at home; Juan Patricio stayed in prison.
-2. **Adam stops 10 and 12: picture left out.** The original picture is a plan of Bristol in England (castle, Avon, Frome). The stops are about Bristol on Narragansett Bay.
+1. **Three statements in the Juan Patricio map differed from Kazanjian's article and were corrected on Andrew's instruction (21 Nov), changing as few of Gabriela's words as possible:**
+   - Stop 2: the clause "as well as whether he was born in Santo Domingo or taken from Africa as a baby" is removed. The record calls him a native of the city (ALH 876).
+   - Stop 4: "in order to enslave her to his mother" now reads "in order to have her work for his mother" (ALH 874).
+   - Stop 11: "Juan Patricio was initially held in a prison in Mérida, but later successfully petitioned…" now reads "Juan Patricio was held in a prison in Mérida, while his master was initially imprisoned but later successfully petitioned…". It was Enríquez de Noboa who was confined at home (ALH 875).
+2. **Adam stops 10 and 12: picture replaced.** The original was a plan of Bristol in England. It is replaced by Samuel Woodbury's plan of Bristol (c. 1690–1730), already used on the Adam page. Stop 8's waterfront print is the same Carwitham view in a sharper museum copy.
 3. **Adam pins.** Stop 13 ("First Boston Town House") was pinned at Bristol, and stops 14 to 21 (same title) about six kilometres south of the Town House. They are placed at the Town House here. Stop 22 ("Boston (1708-1715)") shared the Saffin's Estates pin and is shown as Boston.
 4. **Adam stops 4 to 7** say what Adam "likely" or "might have" done. They are the author's inference, clearly worded as such, and are kept as written.
 5. **Adam stop 1** has a title and picture but no text in the original. Kept that way.
@@ -51,3 +51,8 @@ Also, throughout: straight quotation marks became curly ones, as on the rest of 
 ## Checked
 
 Local server, built-in browser: both pages at 1280 and 375 wide (no sideways scroll); the real map loads, travels between stops and traces the route; Previous, Next, links straight to a stop; the site's own "Enlarge image" works on the new pictures; no console errors. Checked on the earlier drawn-map version and not re-run since: arrow keys, "Show all stops", Night. Not checked: a real phone (touch on the map), a screen reader, print, motion turned off, the fallback when map pictures fail to load.
+
+## Also changed on 21 November, outside the maps
+
+- **Adam, Figure II.II.** The 2007 Wikimedia "Plymouth Colony" map is replaced by John Foster's *A Map of New-England* (Boston, 1677; Boston Public Library). Caption reworded to match what that map shows (Mount Hope, Plymouth, Rhode Island, Boston). Sources entry updated.
+- **Theory, closing section.** A credit line names Kazanjian's article as the source of the adapted text (866–67, 871–72, 884).

@@ -152,3 +152,7 @@
   .route-stage, .route-tab { display: none !important; }
   .route.has-stage .route-view-wrap { display: block !important; }
 }
+
+/* No map (the library or its pictures could not load): the stops stand on their own. */
+.article-shell .route:not(.has-stage), .route:not(.has-stage) { grid-template-columns: minmax(0, 1fr); }
+.route:not(.has-stage) .route-map { display: none; }
