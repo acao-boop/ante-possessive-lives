@@ -70,3 +70,39 @@
   .route-bar { display: none; }
   .route.is-stepped .route-stop, .route.is-stepped .route-view-wrap { display: block; }
 }
+
+/* ---------- The travelling map (added by storymap.js when the map library loads) ---------- */
+.article-shell .route.has-stage, .route.has-stage { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 0 28px; }
+.route.has-stage .route-view-wrap { display: none !important; }
+.route-stage { width: 100%; height: min(66vh, 540px); min-height: 360px; border: 1px solid var(--rule); background: var(--paper-deep); font: 12px/1.4 var(--font-ui); z-index: 0; }
+.route.has-stage .route-map-note { margin-top: 8px; }
+.route-stage .leaflet-bar, .route-stage .leaflet-bar a, .route-stage .leaflet-tooltip { border-radius: 0; }
+.route-stage .leaflet-bar { border: 1px solid rgba(40, 41, 35, .45); box-shadow: none; }
+.route-stage .leaflet-tooltip { padding: 3px 7px; border: 1px solid #282923; box-shadow: none; color: #282923; font: 13px/1.3 var(--font-serif); }
+.route-stage .leaflet-tooltip-top::before { border-top-color: #282923; }
+.route-stage .leaflet-control-attribution { font: 11px/1.5 var(--font-ui); }
+.route-stage:focus-visible { outline: 2px solid var(--seal-wax); outline-offset: 2px; }
+/* The route and its pins keep fixed colours: they sit on the map, not on the page. */
+.route-path-ahead { stroke: #282923; stroke-width: 1.5; stroke-dasharray: 3 7; stroke-opacity: .55; fill: none; }
+.route-path-done { stroke: #762e37; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.route-pin { stroke: #282923; stroke-width: 2; fill: #fff; fill-opacity: 1; cursor: pointer; }
+.route-pin.is-visited { fill: #282923; }
+.route-pin.is-here { stroke: #fff; stroke-width: 3; fill: #762e37; }
+
+/* Each card keeps the original order: picture, title, text. */
+.route.has-stage.is-stepped .route-stop.is-current { display: flex; flex-direction: column; }
+.route.has-stage.is-stepped .route-figure { order: -1; margin: 0 0 18px; }
+.route.has-stage .route-figure img { max-height: 300px; }
+
+@media (min-width: 901px) {
+  .route.has-stage .route-map { position: sticky; top: calc(var(--masthead) + var(--reading-tools-height, 54px) + 20px); }
+}
+@media (max-width: 900px) {
+  .article-shell .route.has-stage, .route.has-stage { grid-template-columns: minmax(0, 1fr); }
+  .route-stage { height: 46svh; min-height: 280px; }
+  .route.has-stage .route-map { margin-bottom: 20px; }
+}
+@media print {
+  .route-stage { display: none; }
+  .route.has-stage .route-view-wrap { display: block !important; }
+}

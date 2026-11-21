@@ -6,7 +6,9 @@ Agreed by Gabriela Chavez Hernandez, Braden Lipman and Professor Kazanjian (via 
 
 - Both Knight Lab story maps are now part of the case pages: one stop at a time with Previous and Next, or "Show all stops". Without scripts every stop simply appears in order.
 - The words are copied by `tools/build-storymaps.py` from the original files in `docs/storymaps/`. `--check` confirms the pages match the originals: Juan Patricio 14 stops, 1,239 words; Adam 22 stops, 1,347 words.
-- Maps are redrawn in the site's ink and paper colours from the original pins. No outside map service is loaded.
+- **The map is a real one, as in the originals** (Andrew, 21 Nov: preservation, not restyling; keep the interactive journey and the map's own look). Each page shows an OpenStreetMap street map that travels from stop to stop; the route draws itself as you go, earlier stops stay marked, and pins can be clicked to jump to a stop. The map library (Leaflet 1.9.4, BSD licence) is stored on the site in `site/vendor/leaflet/`; only the map pictures themselves come from OpenStreetMap's servers, as they did inside the Knight Lab embed. Each card keeps the original order: picture, title, text.
+- If the map cannot load, the page falls back to small locator maps drawn from the same pins (coastlines: Natural Earth). With motion turned off, the map jumps instead of gliding. Without scripts, every stop appears in order.
+- Zoom: Juan Patricio uses the original levels (12 and 14). Adam's original used 12 throughout; the town stops are shown at 15 so that the Common, Beacon Hill, the Town House and Long Wharf can be told apart.
 - The original Knight Lab maps stay online and are linked under each map as "Original version".
 
 ## Every change to the authors' text
@@ -43,4 +45,4 @@ Also, throughout: straight quotation marks became curly ones, as on the rest of 
 
 ## Checked
 
-Local server, built-in browser: both pages at 1280 and 375 wide (no sideways scroll); Previous, Next, arrow keys, links straight to a stop, "Show all stops" with the map following; Night appearance; the site's own "Enlarge image" works on the new pictures; no console errors. Not checked: a real phone, a screen reader, print.
+Local server, built-in browser: both pages at 1280 and 375 wide (no sideways scroll); the real map loads, travels between stops and traces the route; Previous, Next, links straight to a stop; the site's own "Enlarge image" works on the new pictures; no console errors. Checked on the earlier drawn-map version and not re-run since: arrow keys, "Show all stops", Night. Not checked: a real phone (touch on the map), a screen reader, print, motion turned off, the fallback when map pictures fail to load.

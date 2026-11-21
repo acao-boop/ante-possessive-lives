@@ -110,6 +110,8 @@ W = 360
 MAPS = {
     'juan-patricio': dict(
         prefix='jp', title='Juan Patricio’s journey', author='Gabriela Chavez Hernandez',
+        # Zoom of the travelling map for each view (the original used 12, 14 and 16).
+        zoom={'sea': 12, 'road': 14, 'tahmek': 14}, overview=(13,),
         views={
             'sea': dict(name='The Caribbean and the Gulf of Mexico', bbox=(-99.5, 12.5, -66.5, 26.0), coast='50m', scale=(500, '500 km'),
                         places=['santo-domingo', 'merida', 'ulua'], route=['santo-domingo', 'merida', 'ulua']),
@@ -134,6 +136,8 @@ MAPS = {
     ),
     'adam': dict(
         prefix='adam', title='Adam’s story', author='Braden Lipman',
+        # The original used zoom 12 throughout; the town stops sit closer so that they can be told apart.
+        zoom={'region': 12, 'harbour': 13, 'town': 15},
         views={
             'region': dict(name='Narragansett Bay to Boston', bbox=(-71.62, 41.5, -70.58, 42.47), coast='10m', scale=(20, '20 km'),
                            places=['boundfield', 'bristol', 'boston'], route=['boundfield', 'boston', 'bristol', 'boston']),
@@ -361,12 +365,15 @@ def build(key, coast):
     out.append('<div class="route-map" aria-hidden="true">')
     for vkey, view in m['views'].items():
         out.append(f'<div class="route-view-wrap" data-view="{vkey}"><p class="route-view-name">{html.escape(view["name"])}</p>{svg_view(key, vkey, coast)}</div>')
-    note = 'Positions from the original StoryMap.' + (' Coastlines: Natural Earth.' if any(v['coast'] for v in m['views'].values()) else '')
-    out.append(f'<p class="route-map-note">{note}</p></div>')
+    out.append('<p class="route-map-note">Positions from the original StoryMap.</p></div>')
     out.append('<ol class="route-stops">')
     for n, stop in enumerate(stops):
         view, place = m['stops'][n]
         attrs = f' data-view="{view}"' + (f' data-place="{place}"' if place else '')
+        if place and n not in m.get('overview', ()):
+            spot = m['places'][place]
+            attrs += (f' data-lat="{spot["lat"]:.6f}" data-lon="{spot["lon"]:.6f}" data-zoom="{m["zoom"][view]}"'
+                      f' data-label="{html.escape(spot["label"][0])}"')
         out.append(f'<li class="route-stop" id="{pre}-stop-{n + 1}"{attrs}>')
         out.append(f'<p class="route-stop-number">{n + 1} / {total}</p>')
         out.append(f'<h3 class="route-stop-title">{render_inline(stop["headline"])}</h3>')
