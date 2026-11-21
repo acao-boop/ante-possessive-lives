@@ -42,6 +42,8 @@ CORRECTIONS = {
         (5, 'caption', 'est\x13a', 'está'),
         (5, 'caption', 'Baladr\x13on', 'Baladrón'),
         (5, 'caption', 'his master”', 'his master"'),
+        # Content correction (Andrew, 21 Nov): the quotation as given in Kazanjian, ALH 2022, 863, and on the Theory page.
+        (7, 'text', '"Ya no se puede sufrir esto,"', '"Ya esto no se puede sufrir,"'),
         (9, 'text', 'in a barrio nearby', 'in a barrio nearby.'),
         (10, 'text', 'Enriquez', 'Enríquez'),
         (11, 'text', 'Enriquez', 'Enríquez'),

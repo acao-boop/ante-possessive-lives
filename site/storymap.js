@@ -9,6 +9,7 @@
   const CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const FLIGHT = 1.8; // seconds
+  const PIN = '<svg viewBox="0 0 26 36" aria-hidden="true"><path d="M13 1.5C6.6 1.5 1.5 6.5 1.5 12.8 1.5 21 13 34.5 13 34.5S24.5 21 24.5 12.8C24.5 6.5 19.4 1.5 13 1.5z"/><circle cx="13" cy="12.6" r="4.2"/></svg>';
 
   document.querySelectorAll('.route[data-route]').forEach(route => {
     const stops = [...route.querySelectorAll('.route-stop')];
@@ -51,7 +52,7 @@
         if (!element) return;
         element.classList.toggle('is-visited', visited);
         element.classList.toggle('is-here', key === here);
-        if (key === here) pin.marker.bringToFront();
+        pin.marker.setZIndexOffset(key === here ? 1000 : visited ? 200 : 0);
       });
     };
 
@@ -123,8 +124,9 @@
         if (!point) return;
         const key = keyOf(point);
         if (!pins.has(key)) {
-          const marker = L.circleMarker(point, { className: 'route-pin', radius: 7 }).addTo(map);
-          marker.bindTooltip(stops[index].dataset.label || '', { direction: 'top', offset: [0, -8] });
+          const marker = L.marker(point, { icon: L.divIcon({ className: 'route-pin', html: PIN, iconSize: [26, 36], iconAnchor: [13, 35] }),
+            title: stops[index].dataset.label || '', alt: stops[index].dataset.label || '', keyboard: false }).addTo(map);
+          marker.bindTooltip(stops[index].dataset.label || '', { direction: 'top', offset: [0, -34] });
           marker.on('click', () => {
             // A place may hold several stops: go to the next one there after the current stop.
             const list = pins.get(key).stops;
@@ -135,6 +137,29 @@
         pins.get(key).stops.push(index);
       });
       map.fitBounds(L.latLngBounds(whole), { padding: [36, 36], animate: false });
+      const Shortcuts = L.Control.extend({
+        options: { position: 'topleft' },
+        onAdd() {
+          const box = L.DomUtil.create('div', 'route-shortcuts');
+          const overview = L.DomUtil.create('button', '', box);
+          overview.type = 'button';
+          overview.textContent = 'Map overview';
+          const beginning = L.DomUtil.create('button', '', box);
+          beginning.type = 'button';
+          beginning.textContent = 'Back to beginning';
+          L.DomEvent.disableClickPropagation(box);
+          overview.addEventListener('click', () => {
+            cancelAnimationFrame(growing);
+            traced.setLatLngs(pathTo(shownIndex));
+            const bounds = L.latLngBounds(whole);
+            if (still.matches) map.fitBounds(bounds, { padding: [36, 36], animate: false });
+            else map.flyToBounds(bounds, { padding: [36, 36], duration: 1.2 });
+          });
+          beginning.addEventListener('click', () => show(0));
+          return box;
+        }
+      });
+      map.addControl(new Shortcuts());
       // Keep the stop framed when the map's box changes size (first layout, rotation, mode switch).
       let lastSize = '';
       new ResizeObserver(() => {
@@ -199,8 +224,19 @@
     endButtons.append(prevEnd, nextEnd);
     end.append(endButtons);
     route.append(end);
+    const tab = (cls, label, glyph, by) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `route-tab ${cls}`;
+      button.setAttribute('aria-label', label);
+      button.innerHTML = `<span aria-hidden="true">${glyph}</span>`;
+      button.addEventListener('click', () => step(by, false));
+      route.append(button);
+      return button;
+    };
     const step = (by, fromEnd) => {
       show(current + by);
+      route.querySelector('.route-stops').scrollTop = 0;
       if (fromEnd) {
         route.scrollIntoView({ block: 'start' });
         (by > 0 && !next.disabled ? next : by < 0 && !prev.disabled ? prev : all).focus({ preventScroll: true });
@@ -232,6 +268,8 @@
     };
 
     route.classList.add('is-stepped');
+    tab('route-tab-prev route-prev', 'Previous stop', '&#8249;', -1);
+    tab('route-tab-next route-next', 'Next stop', '&#8250;', 1);
     buildStage();
     listed(false);
     fromHash(false);
