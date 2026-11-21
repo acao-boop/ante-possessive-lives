@@ -1,0 +1,476 @@
+#!/usr/bin/env python3
+"""Build the two story maps into the case pages as plain HTML and inline SVG.
+
+The words come from the team's original KnightLab StoryMapJS files, saved unchanged in
+docs/storymaps/*.published.json. This script copies every headline, paragraph and caption
+from those files. The only edits are the spelling corrections listed in CORRECTIONS
+below; each one must match exactly once or the build stops.
+
+    python3 tools/build-storymaps.py            # rebuild both pages
+    python3 tools/build-storymaps.py --check    # verify the pages against the originals
+
+Coastlines are drawn from Natural Earth (public domain). The outline file is only needed
+when a map view changes; pass its folder with --coast. Without it the saved outlines in
+docs/storymaps/coast.json are reused. Standard library only.
+"""
+import html
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / 'site'
+SRC = ROOT / 'docs' / 'storymaps'
+START, END = '<!-- storymap:start (built by tools/build-storymaps.py; do not edit by hand) -->', '<!-- storymap:end -->'
+
+# ---------------------------------------------------------------------------
+# Spelling corrections: (stop, field, original, corrected). Nothing else is changed.
+# ---------------------------------------------------------------------------
+CORRECTIONS = {
+    'juan-patricio': [
+        (0, 'headline', 'Juan Patricios Journey', "Juan Patricio's Journey"),
+        (0, 'text', 'from the Yucatan Peninsula', 'from the Yucatán Peninsula'),
+        (0, 'text', 'interacted with other,', 'interacted with others,'),
+        (0, 'text', 'norms of the Yucatan Peninsula', 'norms of the Yucatán Peninsula'),
+        (0, 'caption', 'Yucatan Court Files', 'Yucatán Court Files'),
+        (2, 'headline', 'Yucatan Peninsula', 'Yucatán Peninsula'),
+        (2, 'text', 'Enriquez', 'Enríquez'),
+        (4, 'text', 'residence of him master', 'residence of his master'),
+        (4, 'text', 'Enriquez', 'Enríquez'),
+        (5, 'caption', 'est\x13a', 'está'),
+        (5, 'caption', 'Baladr\x13on', 'Baladrón'),
+        (5, 'caption', 'his master”', 'his master"'),
+        (9, 'text', 'in a barrio nearby', 'in a barrio nearby.'),
+        (10, 'text', 'Enriquez', 'Enríquez'),
+        (11, 'text', 'Enriquez', 'Enríquez'),
+    ],
+    'adam': [
+        (13, 'headline', 'First boston town house (may 8, 1703)', 'First Boston Town House (May 8, 1703)'),
+        (14, 'headline', 'First boston town house (may 26th, 1703)', 'First Boston Town House (May 26th, 1703)'),
+        (15, 'headline', 'First boston town house (June 1st, 1703)', 'First Boston Town House (June 1st, 1703)'),
+        (16, 'headline', 'First boston town house (June 3rd, 1703)', 'First Boston Town House (June 3rd, 1703)'),
+        (17, 'headline', 'First boston town house (August 3rd, 1703)', 'First Boston Town House (August 3rd, 1703)'),
+        (18, 'headline', 'First boston town house (October 26th, 1703)', 'First Boston Town House (October 26th, 1703)'),
+        (19, 'headline', 'First boston town house (November 2nd, 1703)', 'First Boston Town House (November 2nd, 1703)'),
+        (20, 'headline', 'First boston town house (November 15th, 1703)', 'First Boston Town House (November 15th, 1703)'),
+    ],
+}
+
+# ---------------------------------------------------------------------------
+# Pictures. alt text is new (the originals had none). credit replaces the bare
+# "Wikipedia" where the licence asks for the maker's name. None = keep the original.
+# omit = picture left out, with the reason recorded in docs/site-notes/ASSET-CREDITS.md.
+# ---------------------------------------------------------------------------
+IMAGES = {
+    'juan-patricio': {
+        0: dict(file='00-sealed-paper.jpg', alt='Stamped seal at the head of a sheet of sealed paper from the court file, marked “seis reales”.'),
+        1: dict(file='01-santo-domingo-1665.jpg', alt='Painted bird’s-eye view of the walled city of Santo Domingo on its river mouth, about 1665.',
+                credit='Johannes Vingboons, c. 1665. Nationaal Archief, Atlas of Mutual Heritage, via Wikimedia Commons. Public domain.'),
+        2: dict(file='02-yucatan-map.jpg', alt='Detail of a printed map of the northern Yucatán Peninsula showing Mérida, Progreso, Izamal and the roads between towns.'),
+        3: dict(file='03-tahmek-city-hall.jpg', alt='A long red arcaded municipal building in Tahmek under a bright sky.'),
+        4: dict(file='04-hacienda.jpg', alt='Line drawing of a hacienda with an arcaded front and palm trees.'),
+        5: dict(file='05-entiende-el-perro.jpg', alt='Three lines of handwriting from the court record.'),
+        6: dict(file='06-highway.jpg', alt='A straight two-lane highway running through low green scrub.'),
+        7: dict(file='07-tahmek-church.jpg', alt='The red front of the parish church of Tahmek, with a bell gable above the door.'),
+        8: dict(file='08-tahmek-church-street.jpg', alt='A street in Tahmek leading to the red parish church.',
+                credit='Photograph by Sharon Hahn Darlin, 2021, via Wikimedia Commons. CC BY 2.0.'),
+        9: dict(file='09-barrio-de-santiago.jpg', alt='A paved park shaded by trees in the Barrio de Santiago, Mérida.',
+                credit='Photograph by Inri, 2012, via Wikimedia Commons. CC0.'),
+        10: dict(file='10-court-page.jpg', alt='A handwritten page from the court record, with a stamped seal at the top.'),
+        11: dict(file='11-sentence-page.jpg', alt='A handwritten page from the court record setting out the sentence.'),
+        12: dict(file='12-san-juan-de-ulua.jpg', alt='Stone walls and arched passages inside the fortress of San Juan de Ulúa.',
+                 credit='Photograph by August Dominus, 2022, via Wikimedia Commons. CC BY-SA 4.0.'),
+    },
+    'adam': {
+        0: dict(file='00-record-volume.jpg', alt='A large leather-bound record volume lying on a reading-room table.'),
+        1: dict(file='01-farm-plan.jpg', alt='A hand-drawn plan of a farm divided into numbered lots.'),
+        2: dict(file='02-state-street.jpg', alt='Painting of a Boston street lined with brick buildings, leading to the Town House.'),
+        3: dict(file='03-boston-1728.jpg', alt='Engraved plan of Boston in 1728, showing the Common, Beacon Hill, the Mill Pond and Long Wharf.'),
+        4: dict(file='04-beacon-hill.jpg', alt='Print of Beacon Hill partly dug away, with the beacon monument on its summit.'),
+        5: dict(file='02-state-street.jpg', alt='Painting of a Boston street lined with brick buildings, leading to the Town House.'),
+        6: dict(file='06-long-wharf.jpg', alt='Engraved view of Boston from the harbour, with Long Wharf reaching out among ships.'),
+        7: dict(file='07-boston-waterfront.jpg', alt='Coloured view of Boston’s waterfront from the south-east, with ships in the harbour.'),
+        8: dict(file='08-town-house.jpg', alt='Engraving of the Town House in Boston, seen from the street.'),
+        9: dict(omit='shows Bristol in England, not Bristol on Narragansett Bay'),
+        10: dict(file='10-castle-island.jpg', alt='Manuscript plan of Castle Island with its star-shaped fort.'),
+        11: dict(omit='shows Bristol in England, not Bristol on Narragansett Bay'),
+        21: dict(file='21-proposal-1714.jpg', alt='Printed text of the 1714 “Proposal of Several Negroes in Boston”, listing Adam Saffin and four other men.'),
+    },
+}
+for n in range(12, 21):
+    IMAGES['adam'][n] = dict(file='08-town-house.jpg', alt='Engraving of the Town House in Boston, seen from the street.')
+
+# ---------------------------------------------------------------------------
+# Map views and places. Positions are the pins from the original files.
+# label: (text, dx, dy, anchor). Place names are taken from the stops' own headlines.
+# ---------------------------------------------------------------------------
+W = 360
+MAPS = {
+    'juan-patricio': dict(
+        prefix='jp', title='Juan Patricio’s journey', author='Gabriela Chavez Hernandez',
+        views={
+            'sea': dict(name='The Caribbean and the Gulf of Mexico', bbox=(-99.5, 12.5, -66.5, 26.0), coast='50m', scale=(500, '500 km'),
+                        places=['santo-domingo', 'merida', 'ulua'], route=['santo-domingo', 'merida', 'ulua']),
+            'road': dict(name='Mérida to Tahmek', bbox=(-89.74, 20.775, -89.14, 21.065), coast=None, scale=(10, '10 km'),
+                         places=['merida', 'santiago', 'tahmek', 'xtabay', 'hoctun-road'], route=['tahmek', 'merida']),
+            'tahmek': dict(name='Around Tahmek', bbox=(-89.292, 20.842, -89.218, 20.892), coast=None, scale=(1, '1 km'),
+                           places=['tahmek', 'xtabay', 'hoctun-road'], route=['tahmek', 'xtabay', 'tahmek', 'hoctun-road']),
+        },
+        places={
+            'santo-domingo': dict(lat=18.493652, lon=-69.83837, label=('Santo Domingo', 4, 16, 'middle')),
+            'merida': dict(lat=20.968672, lon=-89.62278, label=('Mérida', 0, -10, 'middle')),
+            'santiago': dict(lat=20.970135694133685, lon=-89.62957620620726, label=('Barrio de Santiago', -8, -7, 'start'), quiet=True),
+            'tahmek': dict(lat=20.875273, lon=-89.255516, label=('Tahmek', -8, -7, 'end')),
+            'xtabay': dict(lat=20.856004575538595, lon=-89.25996780395506, label=('Xtabay', -8, 12, 'end')),
+            'hoctun-road': dict(lat=20.872526289288956, lon=-89.24245834350586, label=('Road toward Hoctún', 0, 17, 'middle')),
+            'ulua': dict(lat=19.209231942017578, lon=-96.13135814666748, label=('San Juan de Ulúa, Veracruz', -4, 17, 'start')),
+        },
+        # stop -> (view, place). Stop 0 is the opening card.
+        stops={0: ('sea', None), 1: ('sea', 'santo-domingo'), 2: ('sea', 'merida'), 3: ('tahmek', 'tahmek'), 4: ('tahmek', 'xtabay'),
+               5: ('tahmek', 'tahmek'), 6: ('road', 'merida'), 7: ('tahmek', 'tahmek'), 8: ('tahmek', 'hoctun-road'),
+               9: ('road', 'santiago'), 10: ('road', 'merida'), 11: ('road', 'merida'), 12: ('sea', 'ulua'), 13: ('sea', 'ulua')},
+    ),
+    'adam': dict(
+        prefix='adam', title='Adam’s story', author='Braden Lipman',
+        views={
+            'region': dict(name='Narragansett Bay to Boston', bbox=(-71.62, 41.5, -70.58, 42.47), coast='10m', scale=(20, '20 km'),
+                           places=['boundfield', 'bristol', 'boston'], route=['boundfield', 'boston', 'bristol', 'boston']),
+            'harbour': dict(name='Boston and Castle Island', bbox=(-71.088, 42.326, -70.996, 42.374), coast=None, scale=(1, '1 km'),
+                            places=['boston-town', 'castle-island'], route=['boston-town', 'castle-island']),
+            'town': dict(name='Boston', bbox=(-71.0775, 42.3475, -71.0435, 42.3645), coast=None, scale=(0.5, '500 m'),
+                         places=['common', 'beacon-hill', 'saffin', 'town-house', 'long-wharf', 'waterfront'],
+                         route=['saffin', 'common', 'beacon-hill', 'saffin', 'long-wharf', 'waterfront', 'town-house']),
+        },
+        places={
+            'boundfield': dict(lat=41.748877, lon=-71.190679, label=('Boundfield Farm', 8, -6, 'start')),
+            'bristol': dict(lat=41.670184, lon=-71.273206, label=('Bristol', -8, 12, 'end')),
+            'boston': dict(lat=42.35888, lon=-71.056804, label=('Boston', 8, 4, 'start')),
+            'boston-town': dict(lat=42.35888, lon=-71.056804, label=('Boston', -8, -7, 'end')),
+            'castle-island': dict(lat=42.33785, lon=-71.01173, label=('Castle Island', -8, 13, 'end')),
+            'common': dict(lat=42.352207, lon=-71.06917, label=('Boston Common', 0, 16, 'middle')),
+            'beacon-hill': dict(lat=42.35778, lon=-71.07028, label=('Beacon Hill', 8, -7, 'start')),
+            'saffin': dict(lat=42.35888, lon=-71.056804, label=('Saffin’s Estates', -3, -9, 'end')),
+            'town-house': dict(lat=42.35875, lon=-71.057511, label=('Town House', -6, 15, 'end')),
+            'long-wharf': dict(lat=42.360004, lon=-71.049485, label=('Long Wharf', 6, -9, 'end')),
+            'waterfront': dict(lat=42.35789, lon=-71.05134, label=('Waterfront', 8, 13, 'start')),
+        },
+        stops={0: ('region', None), 1: ('region', 'boundfield'), 2: ('town', 'saffin'), 3: ('town', 'common'), 4: ('town', 'beacon-hill'),
+               5: ('town', 'saffin'), 6: ('town', 'long-wharf'), 7: ('town', 'waterfront'), 8: ('town', 'town-house'),
+               9: ('region', 'bristol'), 10: ('harbour', 'castle-island'), 11: ('region', 'bristol'),
+               # Stops 12-20 are headed "First Boston Town House". The original pins sat at Bristol (12) and
+               # about six kilometres south of the Town House (13-20); they are placed at the Town House here.
+               **{n: ('town', 'town-house') for n in range(12, 21)},
+               # Stop 21, "Boston (1708-1715)", shared the Saffin's Estates pin; it is shown as Boston.
+               21: ('region', 'boston')},
+    ),
+}
+PAGES = {'juan-patricio': 'juan-patricio.html', 'adam': 'adam.html'}
+
+
+# ---------------------------------------------------------------------------
+# Text: copy, correct, and curl the quotation marks.
+# ---------------------------------------------------------------------------
+def paragraphs(raw):
+    """The original cards wrap their text in empty editor markup. Keep the words and <em>."""
+    raw = raw.replace('&nbsp;', ' ').replace('\n', ' ')
+    raw = re.sub(r'</p\s*>', '\x00', raw)
+    raw = re.sub(r'<(?!/?em\b)[^>]+>', '', raw)
+    out = []
+    for part in raw.split('\x00'):
+        part = re.sub(r'\s+', ' ', part).strip()
+        if part:
+            out.append(part)
+    return out
+
+
+def plain(raw):
+    """Original text with markup and entities removed: the reference for --check."""
+    text = ' '.join(paragraphs(raw))
+    return html.unescape(re.sub(r'</?em>', '', text))
+
+
+def curl(text):
+    """Typographic quotation marks, as on the rest of the site. No words change."""
+    out, prev = [], ''
+    for ch in text:
+        if ch == '"':
+            ch = '“' if (prev == '' or prev in ' ([—') else '”'
+        elif ch == "'":
+            ch = '‘' if (prev == '' or prev in ' ([—“') else '’'
+        out.append(ch)
+        prev = ch
+    return ''.join(out)
+
+
+def uncurl(text):
+    return text.replace('“', '"').replace('”', '"').replace('‘', "'").replace('’', "'")
+
+
+def render_inline(text):
+    """Escape for HTML, keeping the original <em> and its entities."""
+    parts = re.split(r'(</?em>)', text)
+    return ''.join(p if p in ('<em>', '</em>') else html.escape(curl(html.unescape(p)), quote=False) for p in parts)
+
+
+def load(key):
+    slides = json.loads((SRC / f'{key}.published.json').read_text())['storymap']['slides']
+    stops = []
+    for s in slides:
+        t, m = s.get('text') or {}, s.get('media') or {}
+        stops.append({'headline': t.get('headline') or '', 'text': t.get('text') or '',
+                      'caption': m.get('caption') or '', 'credit': m.get('credit') or ''})
+    original = json.loads(json.dumps(stops))
+    for n, field, old, new in CORRECTIONS[key]:
+        if stops[n][field].count(old) != 1:
+            sys.exit(f'Correction no longer matches once: {key} stop {n} {field}: {old!r}')
+        stops[n][field] = stops[n][field].replace(old, new)
+    return original, stops
+
+
+# ---------------------------------------------------------------------------
+# Maps
+# ---------------------------------------------------------------------------
+def projector(bbox):
+    lon0, lat0, lon1, lat1 = bbox
+    c = math.cos(math.radians((lat0 + lat1) / 2))
+    k = W / ((lon1 - lon0) * c)
+    height = round((lat1 - lat0) * k)
+    return (lambda lon, lat: ((lon - lon0) * c * k, (lat1 - lat) * k)), height, k
+
+
+def clip_ring(ring, bbox):
+    """Sutherland-Hodgman clip of one ring to a rectangle."""
+    x0, y0, x1, y1 = bbox
+
+    def clip(points, inside, cross):
+        out = []
+        for i, cur in enumerate(points):
+            prev = points[i - 1]
+            if inside(cur):
+                if not inside(prev):
+                    out.append(cross(prev, cur))
+                out.append(cur)
+            elif inside(prev):
+                out.append(cross(prev, cur))
+        return out
+
+    def at_x(x):
+        return lambda a, b: (x, a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]))
+
+    def at_y(y):
+        return lambda a, b: (a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]), y)
+
+    pts = [tuple(p[:2]) for p in ring]
+    for inside, cross in ((lambda p: p[0] >= x0, at_x(x0)), (lambda p: p[0] <= x1, at_x(x1)),
+                          (lambda p: p[1] >= y0, at_y(y0)), (lambda p: p[1] <= y1, at_y(y1))):
+        if not pts:
+            break
+        pts = clip(pts, inside, cross)
+    return pts
+
+
+def simplify(points, tol):
+    """Douglas-Peucker."""
+    if len(points) < 3:
+        return points
+    keep = [False] * len(points)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(points) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (ax, ay), (bx, by) = points[a], points[b]
+        dx, dy = bx - ax, by - ay
+        norm = math.hypot(dx, dy) or 1e-9
+        far, idx = 0, None
+        for i in range(a + 1, b):
+            d = abs(dy * (points[i][0] - ax) - dx * (points[i][1] - ay)) / norm
+            if d > far:
+                far, idx = d, i
+        if idx is not None and far > tol:
+            keep[idx] = True
+            stack += [(a, idx), (idx, b)]
+    return [p for p, k in zip(points, keep) if k]
+
+
+def coast_paths(folder, res, bbox):
+    proj, height, _ = projector(bbox)
+    lon0, lat0, lon1, lat1 = bbox
+    padx, pady = (lon1 - lon0) * .06, (lat1 - lat0) * .06
+    wide = (lon0 - padx, lat0 - pady, lon1 + padx, lat1 + pady)
+    paths = []
+    for name in (f'ne_{res}_land.geojson', 'ne_10m_minor_islands.geojson'):
+        for feature in json.loads((Path(folder) / name).read_text())['features']:
+            geom = feature['geometry']
+            polys = geom['coordinates'] if geom['type'] == 'MultiPolygon' else [geom['coordinates']]
+            for poly in polys:
+                ring = poly[0]
+                xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+                if max(xs) < wide[0] or min(xs) > wide[2] or max(ys) < wide[1] or min(ys) > wide[3]:
+                    continue
+                clipped = clip_ring(ring, wide)
+                if len(clipped) < 3:
+                    continue
+                pts = [proj(*p) for p in clipped]
+                # A ring starts and ends at one point, so simplify it as two halves.
+                far = max(range(len(pts)), key=lambda i: math.hypot(pts[i][0] - pts[0][0], pts[i][1] - pts[0][1]))
+                pts = simplify(pts[:far + 1], .45)[:-1] + simplify(pts[far:] + [pts[0]], .45)[:-1]
+                if len(pts) < 3:
+                    continue
+                paths.append('M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + 'Z')
+    return paths
+
+
+def svg_view(key, vkey, coast):
+    m = MAPS[key]
+    view = m['views'][vkey]
+    proj, height, k = projector(view['bbox'])
+    out = [f'<svg class="route-view" data-view="{vkey}" viewBox="0 0 {W} {height}" role="img" aria-label="{html.escape(view["name"])}">']
+    if coast.get(f'{key}/{vkey}'):
+        out.append(f'<path class="route-land" d="{" ".join(coast[f"{key}/{vkey}"])}"/>')
+    xy = {p: proj(m['places'][p]['lon'], m['places'][p]['lat']) for p in view['places']}
+    line = ' '.join(f'{xy[p][0]:.1f},{xy[p][1]:.1f}' for p in view['route'])
+    out.append(f'<polyline class="route-line" points="{line}"/>')
+    for p in view['places']:
+        place = m['places'][p]
+        x, y = xy[p]
+        text, dx, dy, anchor = place['label']
+        quiet = ' is-quiet' if place.get('quiet') else ''
+        out.append(f'<g class="route-place{quiet}" data-place="{p}"><circle cx="{x:.1f}" cy="{y:.1f}" r="3.4"/>'
+                   f'<text x="{x + dx:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}">{html.escape(text)}</text></g>')
+    km, label = view['scale']
+    bar = km / 111.32 * k
+    out.append(f'<g class="route-scale"><path d="M12,{height - 12}h{bar:.1f}"/><text x="12" y="{height - 17}">{label}</text></g>')
+    out.append('</svg>')
+    return ''.join(out)
+
+
+# ---------------------------------------------------------------------------
+# HTML
+# ---------------------------------------------------------------------------
+def build(key, coast):
+    m = MAPS[key]
+    _, stops = load(key)
+    total = len(stops)
+    pre = m['prefix']
+    out = [START, f'<div class="route" data-route="{pre}">']
+    out.append('<div class="route-bar"><p class="route-count" aria-live="polite"></p><div class="route-buttons">'
+               '<button type="button" class="route-prev">Previous</button><button type="button" class="route-next">Next</button>'
+               '<button type="button" class="route-all" aria-pressed="false">Show all stops</button></div></div>')
+    out.append('<div class="route-map" aria-hidden="true">')
+    for vkey, view in m['views'].items():
+        out.append(f'<div class="route-view-wrap" data-view="{vkey}"><p class="route-view-name">{html.escape(view["name"])}</p>{svg_view(key, vkey, coast)}</div>')
+    note = 'Positions from the original StoryMap.' + (' Coastlines: Natural Earth.' if any(v['coast'] for v in m['views'].values()) else '')
+    out.append(f'<p class="route-map-note">{note}</p></div>')
+    out.append('<ol class="route-stops">')
+    for n, stop in enumerate(stops):
+        view, place = m['stops'][n]
+        attrs = f' data-view="{view}"' + (f' data-place="{place}"' if place else '')
+        out.append(f'<li class="route-stop" id="{pre}-stop-{n + 1}"{attrs}>')
+        out.append(f'<p class="route-stop-number">{n + 1} / {total}</p>')
+        out.append(f'<h3 class="route-stop-title">{render_inline(stop["headline"])}</h3>')
+        for para in paragraphs(stop['text']):
+            out.append(f'<p>{render_inline(para)}</p>')
+        img = IMAGES[key].get(n)
+        if img and not img.get('omit'):
+            cap = render_inline(re.sub(r'\s+', ' ', stop['caption']).strip()) if stop['caption'] else ''
+            credit = img.get('credit') or stop['credit']
+            credit_html = f'<span class="route-credit">{html.escape(curl(credit), quote=False)}</span>' if credit else ''
+            caption = f'<figcaption>{cap}{" " if cap and credit_html else ""}{credit_html}</figcaption>' if (cap or credit_html) else ''
+            w, h = img['size']
+            out.append(f'<figure class="route-figure"><img src="storymap/{pre}/{img["file"]}" alt="{html.escape(img["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async"/>{caption}</figure>')
+        out.append('</li>')
+    out.append('</ol></div>')
+    out.append(END)
+    return '\n'.join(out)
+
+
+def image_sizes():
+    """Read width and height of the display copies (JPEG) so the page reserves their space."""
+    import struct
+    for key, images in IMAGES.items():
+        for img in images.values():
+            if img.get('omit'):
+                continue
+            data = (SITE / 'storymap' / MAPS[key]['prefix'] / img['file']).read_bytes()
+            i = 2
+            while i < len(data):
+                if data[i] != 0xFF:
+                    i += 1
+                    continue
+                marker = data[i + 1]
+                if marker in (0xC0, 0xC1, 0xC2):
+                    h, w = struct.unpack('>HH', data[i + 5:i + 9])
+                    img['size'] = (w, h)
+                    break
+                i += 2 + struct.unpack('>H', data[i + 2:i + 4])[0]
+            if 'size' not in img:
+                sys.exit(f'Could not read the size of {img["file"]}')
+
+
+def visible_stops(page_html):
+    block = page_html.split(START)[1].split(END)[0]
+    stops = []
+    for li in re.findall(r'(?s)<li class="route-stop".*?</li>', block):
+        strip = lambda s: uncurl(html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
+        head = strip(re.search(r'(?s)<h3[^>]*>(.*?)</h3>', li).group(1))
+        body = ' '.join(strip(p) for p in re.findall(r'(?s)<p>(.*?)</p>', li))
+        cap = re.search(r'(?s)<figcaption>(.*?)</figcaption>', li)
+        cap = strip(re.sub(r'(?s)<span class="route-credit">.*?</span>', '', cap.group(1))) if cap else ''
+        stops.append((head, body, cap))
+    return stops
+
+
+def check():
+    ok = True
+    for key, page in PAGES.items():
+        original, corrected = load(key)
+        shown = visible_stops((SITE / page).read_text())
+        if len(shown) != len(original):
+            sys.exit(f'{key}: {len(shown)} stops on the page, {len(original)} in the original')
+        words = 0
+        for n, (orig, corr, (head, body, cap)) in enumerate(zip(original, corrected, shown)):
+            expect = (uncurl(html.unescape(corr['headline'])).strip(), uncurl(plain(corr['text'])),
+                      uncurl(re.sub(r'\s+', ' ', corr['caption']).strip()))
+            if IMAGES[key].get(n, {}).get('omit') or n not in IMAGES[key]:
+                expect = (expect[0], expect[1], '')
+            for label, want, got in zip(('headline', 'text', 'caption'), expect, (head, body, cap)):
+                if want != got:
+                    ok = False
+                    print(f'MISMATCH {key} stop {n + 1} {label}\n  original: {want}\n  page:     {got}')
+            words += len((plain(orig['text']) + ' ' + orig['headline']).split())
+        print(f'{key}: {len(shown)} stops, {words} words of headline and text, {len(CORRECTIONS[key])} corrections; '
+              + ('page matches the original apart from the listed corrections' if ok else 'DIFFERENCES FOUND'))
+    for key in PAGES:
+        print(f'\nCorrections, {key}:')
+        for n, field, old, new in CORRECTIONS[key]:
+            print(f'  stop {n + 1} {field}: {old!r} -> {new!r}')
+    sys.exit(0 if ok else 1)
+
+
+def main():
+    if '--check' in sys.argv:
+        check()
+    coast_file = SRC / 'coast.json'
+    coast = json.loads(coast_file.read_text()) if coast_file.exists() else {}
+    if '--coast' in sys.argv:
+        folder = sys.argv[sys.argv.index('--coast') + 1]
+        for key, m in MAPS.items():
+            for vkey, view in m['views'].items():
+                if view['coast']:
+                    coast[f'{key}/{vkey}'] = coast_paths(folder, view['coast'], view['bbox'])
+        coast_file.write_text(json.dumps(coast, separators=(',', ':')))
+    image_sizes()
+    for key, page in PAGES.items():
+        path = SITE / page
+        text = path.read_text()
+        if START not in text:
+            sys.exit(f'{page}: markers not found; add the start and end markers where the map belongs')
+        text = text.split(START)[0] + build(key, coast) + text.split(END)[1]
+        path.write_text(text)
+        print(f'built {page}')
+
+
+if __name__ == '__main__':
+    main()

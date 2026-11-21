@@ -37,9 +37,41 @@ This register supplements the visible captions and the bibliography. The page it
 | `headshot-braden-lipman.jpg` | Braden Lipman portrait. |
 | `headshot-gabriela-chavez-hernandez.jpg` | Gabriela Chavez Hernandez portrait. |
 
-## External interactive media
+## Story maps (built into the case pages, 21 November 2026)
 
-The Knight Lab StoryMaps are embedded from external URLs and are not stored in this repository. Their project-specific credits and fallback links appear on the corresponding case pages. Knight Lab, Leaflet, OpenStreetMap, and any embedded media retain their own attribution and terms.
+The two story maps were first published with Knight Lab StoryMapJS (Gabriela Chavez Hernandez, Juan Patricio; Braden Lipman, Adam Saffin). With both authors' and Professor Kazanjian's agreement they are now built into `juan-patricio.html` and `adam.html` by `tools/build-storymaps.py`. The original Knight Lab files are kept unchanged in `docs/storymaps/*.published.json`; the original maps stay online at their Knight Lab addresses and are linked under each map.
+
+- **Words.** Every headline, paragraph and caption is copied by the script from the original files. The only edits are the spelling corrections listed at the top of the script. `python3 tools/build-storymaps.py --check` compares the pages with the originals.
+- **Maps.** Drawn by the script as inline SVG. Positions are the pins in the original files, except where noted in the script. Coastlines: Natural Earth (public domain), 1:10m and 1:50m land.
+- **Pictures.** Display copies (JPEG, long side 600 to 1400 px) of the pictures the authors uploaded to Knight Lab, in `site/storymap/jp/` and `site/storymap/adam/`. Captions are the authors'. Alternative text was added for screen readers.
+
+| File | Stop | Source and status |
+| --- | --- | --- |
+| `jp/00-sealed-paper.jpg` | 1 | Authors' caption: "Image from Yucatán Court Files." Screenshot from the case team's research files; no scan identifier recorded. |
+| `jp/01-santo-domingo-1665.jpg` | 2 | Johannes Vingboons, bird's-eye view of Santo Domingo, c. 1665. Nationaal Archief, Atlas of Mutual Heritage (AMH-6754-NA), via Wikimedia Commons. Public domain. |
+| `jp/02-yucatan-map.jpg` | 3 | Screenshot of a printed map of the Yucatán Peninsula from an online viewer. Source not recorded by the authors; it resembles the Espinosa map used in Figure III.II but this is not confirmed. |
+| `jp/03-tahmek-city-hall.jpg` | 4 | Photograph, uploaded as `IMG_4055.jpeg`. Photographer not recorded; ask Gabriela. |
+| `jp/04-hacienda.jpg` | 5 | Authors' credit: "Geo Mexico". The drawing is captioned on the image as a Yucatán hacienda, about 1700. Original source and rights not confirmed. |
+| `jp/05-entiende-el-perro.jpg` | 6 | Authors' credit: "Yucatán Court Documents". Screenshot of three lines of the *compulsa*. |
+| `jp/06-highway.jpg` | 7 | Screenshot of a road view, source not recorded (it looks like an online street-view service). Reuse status should be checked. |
+| `jp/07-tahmek-church.jpg` | 8 | Screenshot of the parish church of Tahmek, source not recorded. Reuse status should be checked. |
+| `jp/08-tahmek-church-street.jpg` | 9 | Sharon Hahn Darlin, 2021, via Wikimedia Commons (`Parroquia de San Lorenzo, Tahmek, Yucatan, Mexico - Marzo 2021.jpg`). CC BY 2.0. |
+| `jp/09-barrio-de-santiago.jpg` | 10 | Inri, 2012, via Wikimedia Commons (`Parque del barrio de Santiago, Mérida, Yucatán (01).JPG`). CC0. |
+| `jp/10-court-page.jpg` | 11 | Page of the *compulsa*, uploaded as `AGI_MEX_0368_0005.jpg`, from the case team's research files. |
+| `jp/11-sentence-page.jpg` | 12 | Page of the *compulsa*, uploaded as `AGI_MEX_0368_0876.jpg`, from the case team's research files. |
+| `jp/12-san-juan-de-ulua.jpg` | 13 | August Dominus, 2022, via Wikimedia Commons (`Utvrda San Juan de Ulua, Veracruz 2022.jpg`). CC BY-SA 4.0. |
+| `adam/00-record-volume.jpg` | 1 | Photograph of a bound record volume, uploaded as `IMG_0851 (1).jpg`. Photographer and volume not recorded; ask Braden. |
+| `adam/01-farm-plan.jpg` | 2 | Screenshot of a manuscript plan of lots. Source not recorded; ask Braden. |
+| `adam/02-state-street.jpg` | 3, 6 | Painting of a Boston street leading to the Town House, uploaded as `Boston Estate.jpg`. Source not recorded. |
+| `adam/03-boston-1728.jpg` | 4 | William Burgis, plan of Boston dedicated to Governor Burnet, 1728 (the engraving carries the date and a Library of Congress call-number pencil mark). Public domain by age; holding institution not recorded by the authors. |
+| `adam/04-beacon-hill.jpg` | 5 | Nineteenth-century print of Beacon Hill with the beacon monument. Source not recorded. |
+| `adam/06-long-wharf.jpg` | 7 | Eighteenth-century engraved view of Boston and Long Wharf. Source not recorded. |
+| `adam/07-boston-waterfront.jpg` | 8 | Coloured print titled on the image "A South East View of the City of Boston in North America". Source not recorded. |
+| `adam/08-town-house.jpg` | 9, 13 to 21 | Engraving of the Town House, uploaded as `Old State House (Boston).png`. Source not recorded. |
+| `adam/10-castle-island.jpg` | 11 | Manuscript plan of Castle Island and its fort. Source not recorded. |
+| `adam/21-proposal-1714.jpg` | 22 | Screenshot of printed text giving the 1714 "Proposal of Several Negroes in Boston". Printed source not recorded; ask Braden. |
+
+**Left out:** the picture for Adam stops 10 and 12 (`Bristol.gif`, a plan headed "Bristol circa 1670" showing a castle, the Avon and the Frome). It shows Bristol in England, not Bristol on Narragansett Bay. It remains in the original Knight Lab map. Restore or replace it on Braden's and Andrew's decision.
 
 ## Provenance rule
 
