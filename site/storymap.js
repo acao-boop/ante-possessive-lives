@@ -34,17 +34,38 @@
     let growing = 0;
     const pins = new Map(); // place -> { marker, stops: [indexes] }
 
-    // The path walked up to and including a stop, without repeats of the same place in a row.
-    const pathTo = index => {
-      const path = [];
-      for (let i = 0; i <= index; i += 1) {
-        const point = points[i];
-        if (point && keyOf(point) !== keyOf(path[path.length - 1])) path.push(point);
-      }
-      return path;
-    };
+    // Each move between two places is a leg, drawn as a gentle arc. A pair of places travelled
+    // more than once (Boston and Bristol) gets a wider arc each time, so the trips stay apart.
+    const legs = [];
+    {
+      const trips = new Map();
+      let last = null;
+      points.forEach((point, index) => {
+        if (!point) return;
+        if (last && keyOf(point) !== keyOf(last)) {
+          const pair = [keyOf(last), keyOf(point)].sort().join('|');
+          const n = trips.get(pair) || 0;
+          trips.set(pair, n + 1);
+          const bend = .13 + .07 * Math.floor(n / 2);
+          const dLat = point[0] - last[0];
+          const dLon = point[1] - last[1];
+          const mid = [(last[0] + point[0]) / 2 + dLon * bend, (last[1] + point[1]) / 2 - dLat * bend];
+          const curve = [];
+          for (let s = 0; s <= 36; s += 1) {
+            const v = s / 36;
+            const u = 1 - v;
+            curve.push([u * u * last[0] + 2 * u * v * mid[0] + v * v * point[0], u * u * last[1] + 2 * u * v * mid[1] + v * v * point[1]]);
+          }
+          legs.push({ index, curve });
+        }
+        last = point;
+      });
+    }
+    const legsTo = index => legs.filter(leg => leg.index <= index);
+    const flat = list => list.flatMap(leg => leg.curve);
+    let fresh = null; // the newest leg, shown as a dotted trail
 
-    const paintPins = index => {
+    const paintPins = (index, pulse) => {
       const here = keyOf(points[index]);
       pins.forEach((pin, key) => {
         const visited = pin.stops.some(i => i <= index);
@@ -52,6 +73,8 @@
         if (!element) return;
         element.classList.toggle('is-visited', visited);
         element.classList.toggle('is-here', key === here);
+        element.classList.remove('is-pulse');
+        if (key === here && pulse) { void element.offsetWidth; element.classList.add('is-pulse'); }
         pin.marker.setZIndexOffset(key === here ? 1000 : visited ? 200 : 0);
       });
     };
@@ -62,30 +85,34 @@
       cancelAnimationFrame(growing);
       const target = points[index];
       const moving = animate && !still.matches;
-      paintPins(index);
+      // The same place again (a new court date at the Town House): the pin pulses instead of the map moving.
+      paintPins(index, animate && from >= 0 && from !== index && !!target && keyOf(points[from]) === keyOf(target));
+      const walked = legsTo(index);
+      const newest = walked[walked.length - 1];
+      const settle = () => {
+        traced.setLatLngs(flat(walked.slice(0, -1)));
+        fresh.setLatLngs(newest ? newest.curve : []);
+      };
       if (!target) {
         // Opening and closing cards: show the whole journey.
         const whole = L.latLngBounds(points.filter(Boolean));
         if (moving) map.flyToBounds(whole, { padding: [36, 36], duration: FLIGHT });
         else map.fitBounds(whole, { padding: [36, 36], animate: false });
-        traced.setLatLngs(pathTo(index));
+        settle();
         return;
       }
       const zoom = Number(stops[index].dataset.zoom) || 12;
-      const done = pathTo(index);
-      const before = from >= 0 ? pathTo(from) : [];
-      const oneStepOn = moving && index === from + 1 && done.length === before.length + 1 && before.length > 0;
       if (moving) map.flyTo(target, zoom, { duration: FLIGHT });
       else map.setView(target, zoom, { animate: false });
-      if (!oneStepOn) { traced.setLatLngs(done); return; }
-      // Draw the new leg of the route while the map travels.
-      const start = before[before.length - 1];
+      if (!(moving && index === from + 1 && newest && newest.index === index)) { settle(); return; }
+      // Lay the new leg down along its arc while the map travels.
+      traced.setLatLngs(flat(walked.slice(0, -1)));
       const began = performance.now();
       const grow = now => {
-        const t = Math.min(1, (now - began) / (FLIGHT * 1000));
-        const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-        traced.setLatLngs([...before, [start[0] + (target[0] - start[0]) * eased, start[1] + (target[1] - start[1]) * eased]]);
-        if (t < 1) growing = requestAnimationFrame(grow);
+        const v = Math.min(1, (now - began) / (FLIGHT * 1000));
+        const eased = v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2;
+        fresh.setLatLngs(newest.curve.slice(0, Math.max(2, Math.ceil(eased * newest.curve.length))));
+        if (v < 1) growing = requestAnimationFrame(grow);
       };
       growing = requestAnimationFrame(grow);
     };
@@ -118,8 +145,9 @@
       tiles.on('tileerror', () => { failed += 1; if (!loaded && failed >= 4) removeStage(); });
 
       const whole = points.filter(Boolean);
-      L.polyline(pathTo(stops.length - 1), { className: 'route-path-ahead', interactive: false }).addTo(map);
+      L.polyline(flat(legs), { className: 'route-path-ahead', interactive: false }).addTo(map);
       traced = L.polyline([], { className: 'route-path-done', interactive: false }).addTo(map);
+      fresh = L.polyline([], { className: 'route-path-fresh', interactive: false }).addTo(map);
       points.forEach((point, index) => {
         if (!point) return;
         const key = keyOf(point);
@@ -150,7 +178,9 @@
           L.DomEvent.disableClickPropagation(box);
           overview.addEventListener('click', () => {
             cancelAnimationFrame(growing);
-            traced.setLatLngs(pathTo(shownIndex));
+            const walked = legsTo(shownIndex);
+            traced.setLatLngs(flat(walked.slice(0, -1)));
+            fresh.setLatLngs(walked.length ? walked[walked.length - 1].curve : []);
             const bounds = L.latLngBounds(whole);
             if (still.matches) map.fitBounds(bounds, { padding: [36, 36], animate: false });
             else map.flyToBounds(bounds, { padding: [36, 36], duration: 1.2 });

@@ -89,8 +89,12 @@
 .route .route-shortcuts button:hover { background: #f1efe6; }
 
 /* The route and its pins keep fixed colours: they sit on the map, not on the page. */
-.route-path-ahead { stroke: #282923; stroke-width: 1.6; stroke-dasharray: 3 7; stroke-opacity: .6; fill: none; }
-.route-path-done { stroke: #762e37; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.route-path-ahead { stroke: #282923; stroke-width: 2.4; stroke-dasharray: .1 8; stroke-linecap: round; stroke-opacity: .5; fill: none; }
+.route-path-done { stroke: #762e37; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .85; fill: none; }
+.route-path-fresh { stroke: #9c2f3a; stroke-width: 5; stroke-dasharray: .1 10; stroke-linecap: round; fill: none; }
+.route-pin.is-pulse svg { animation: route-pulse 900ms ease-out; transform-origin: 50% 100%; }
+@keyframes route-pulse { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .route-pin.is-pulse svg { animation: none; } }
 .route-pin { background: none; border: 0; cursor: pointer; transition: transform 160ms ease; transform-origin: 50% 100%; }
 .route-pin svg { display: block; width: 26px; height: 36px; overflow: visible; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35)); }
 .route-pin path { fill: #8a8a80; stroke: #fff; stroke-width: 1.5; }
