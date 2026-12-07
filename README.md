@@ -10,8 +10,7 @@ Web design and build by [Andrew Cao](https://andrewcao.org/), whose other work i
 - `site/`: the published website, plain static HTML, CSS and JavaScript. Every push to `main` publishes it through `.github/workflows/pages.yml`.
 - `tools/preview/`: previews unpublished changes over the live site in a browser.
 - `cloudflare-redirect/`: forwards the former address, ante-possessive-lives.pages.dev, to this site.
-- `docs/handoff/`: notes from the November 2026 handoff.
-- `CLAUDE.md`, `HANDOFF.md`: working notes for editing sessions.
+- `docs/storymaps/`: the published StoryMaps the case studies are built from.
 
 ## Local preview
 From `site/`, run `python3 -m http.server 8000` and open http://localhost:8000/.
