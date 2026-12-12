@@ -1,0 +1,89 @@
+/* Home page as one sheet (Andrew, 12 Dec 2026). Loaded last. Black, paper grey and white come from the photograph of the 1696 sheet. */
+:root, :root[data-theme] { --f: #232325; --p: #d8d9da; --k: #141415; }
+body.landing-page { background: var(--f); color: var(--k); }
+body #title-page { background: none; padding: 0; min-height: 0; overflow: visible; }
+body .landing-topline { display: block; border: 0; min-height: 0; }
+body .landing-topline nav { width: auto; margin: 0; padding: 0; background: none; min-height: 0; }
+body .landing-topline nav > :is(a,button) { position: static; min-height: 34px; padding: 0; border: 0; background: none; color: inherit; font: 16px/1.3 var(--font-serif); letter-spacing: 0; display: inline-flex; align-items: center; gap: 8px; }
+body .landing-topline nav > a::after { content: none; }
+body .landing-topline nav > :is(a,button):is(:hover,:focus-visible) { color: inherit; text-decoration: underline; text-underline-offset: 5px; }
+body :is(a,button):focus-visible { outline-color: currentColor !important; }
+h1#project-title { margin: 0; color: inherit; font-weight: 400; letter-spacing: -.025em; line-height: 1.02; }
+h1#project-title span { display: block; }
+.h-kicker, .h-sub { margin: 0; font-style: italic; }
+.h-entry { color: inherit; text-decoration: none; display: block; }
+.h-entry > span { display: block; }
+.h-kind { font: italic 14px/1.4 var(--font-serif); }
+.h-name { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin: 4px 0 6px; }
+.h-place { font-size: 14px; line-height: 1.45; font-style: italic; }
+.h-desc { font-size: 15px; line-height: 1.5; margin-top: 8px; }
+.h-entry:is(:hover,:focus-visible) .h-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.h-field { color: #cfd0d2; padding: 22px max(24px,7vw) 10px; }
+.h-source { font: 14px/1.6 var(--font-serif); margin: 0; }
+.h-source a { color: #fff; }
+.h-field .landing-colophon { border-color: #55565a; color: #b9babd; margin-top: 34px; }
+.h-field .landing-colophon :is(cite,button,a) { color: #fff; }
+
+/* A, round 2. The photograph's black margin holds the controls; the paper holds only the document, the title and the contents.
+   --s is one source pixel of the 1128 x 1600 photograph; --pad extends its black margin upward. */
+.h-sheet { --s: calc(min(100vw, 1680px) / 1128); --pad: 18px; --x: 0; position: relative; width: calc(var(--s) * 1128); margin: 0 auto; padding-top: var(--pad); height: calc(var(--s) * 1600 + var(--pad)); box-sizing: border-box; overflow: hidden; }
+.h-paper { position: absolute; left: calc(var(--s) * var(--x)); top: var(--pad); width: calc(var(--s) * 1128); max-width: none; height: auto; }
+/* The added strip continues the photograph's black margin: mirrored on wide screens, a flat matching tone on small ones.
+   ::after hides one speck of dust in the margin, behind the menu. The document itself is untouched. */
+.h-pad { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: calc(var(--pad) + 1px); }
+.h-pad::before { content: ""; position: absolute; inset: 0; transform: scaleY(-1); background: url(display/juan-patricio-hero-1128.webp) 0 0 / calc(var(--s) * 1128) auto no-repeat; }
+.h-pad::after { content: ""; position: absolute; top: 0; left: calc(var(--s) * (528 + var(--x))); width: calc(var(--s) * 30); height: calc(var(--pad) + var(--s) * 28); background: #2a2a2a; }
+@media (max-width: 1000px) { .h-pad::before { transform: none; background: linear-gradient(90deg, #2a2a2a, #282828 50%, #1f1f1f); } }
+.h-title, .h-sub, .h-index { position: absolute; }
+.h-title { left: calc(var(--s) * (432 + var(--x))); top: calc(var(--s) * 428 + var(--pad)); }
+.h-title .h-kicker { font-size: max(13px, calc(var(--s) * 15)); margin-bottom: calc(var(--s) * 4); }
+h1#project-title { font-size: calc(var(--s) * 65); }
+.h-sub { left: calc(var(--s) * 345); top: calc(var(--s) * 992 + var(--pad)); width: calc(var(--s) * 560); font-size: calc(var(--s) * 19); line-height: 1.5; }
+.h-index { left: calc(var(--s) * 124); right: calc(var(--s) * 90); top: calc(var(--s) * 1140 + var(--pad)); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--s) * 34); }
+.h-index .h-entry { border-top: 1px solid var(--k); padding-top: calc(var(--s) * 14); }
+.h-index .h-name { font-size: calc(var(--s) * 29); }
+
+body .h-bar.landing-topline { position: absolute; z-index: 3; top: 11px; left: calc(var(--s) * 90); right: calc(var(--s) * 60); display: flex; align-items: center; gap: 40px; color: #f3f3f3; }
+body .h-bar.landing-topline nav { display: flex; align-items: center; gap: 30px; flex: 1; justify-content: flex-start; width: auto !important; }
+body .h-bar nav > * { position: static !important; width: auto !important; min-height: 44px !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; color: inherit !important; font: 16px/1.3 var(--font-serif) !important; letter-spacing: 0; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+body .h-bar nav > *::after { content: none; }
+body .h-bar nav > *:hover { text-decoration: underline; text-underline-offset: 5px; }
+.h-search { position: relative; flex: 0 1 380px; margin: 0; }
+.h-search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.h-search > svg { position: absolute; left: 13px; top: 13px; width: 18px; height: 18px; fill: none; stroke: #3c3c3e; stroke-width: 1.7; pointer-events: none; }
+.h-search input { box-sizing: border-box; width: 100%; height: 44px; margin: 0; padding: 0 12px 0 42px; border: 1px solid #f4f4f4; border-radius: 0; background: #f4f4f4; color: #141415; font: 16px var(--font-serif); -webkit-appearance: none; appearance: none; }
+.h-search input::placeholder { color: #5c5d61; opacity: 1; }
+.h-search input:focus { outline: 2px solid #f4f4f4; outline-offset: 3px; }
+#h-results { position: absolute; top: 50px; right: 0; width: max(100%, min(460px, calc(100vw - 32px))); max-height: min(70vh, 560px); overflow: auto; box-sizing: border-box; padding: 12px 16px; background: #f4f4f4; color: #141415; border: 1px solid #141415; }
+#h-results p { margin: 0; font: 14px/1.5 var(--font-serif); color: #4b4c50; }
+#h-results ol { list-style: none; margin: 4px 0 0; padding: 0; }
+#h-results a { display: block; padding: 10px 0; border-top: 1px solid #c6c7c9; color: inherit; text-decoration: none; font: 15px/1.45 var(--font-serif); }
+#h-results a :is(strong, small) { display: block; } #h-results strong { font-size: 17px; font-weight: 500; } #h-results small { font-size: 13px; font-style: italic; }
+#h-results a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
+#h-results mark { background: #d3d4d6; color: inherit; }
+@media (min-width: 1500px) { .h-desc { font-size: 18px; } .h-place, .h-kind { font-size: 16px; } }
+@media (max-width: 1000px) {
+  .h-sheet { --s: calc(100vw / 770); --x: -318; --pad: 34px; width: 100%; }
+  body .h-bar.landing-topline { left: 24px; right: 24px; }
+  .h-sub { left: calc(var(--s) * 38); width: auto; right: 40px; font-size: max(15px, calc(var(--s) * 18)); line-height: 1.4; }
+  .h-index { left: calc(var(--s) * 38); right: 40px; top: calc(var(--s) * 1110 + var(--pad)); gap: 26px; }
+  .h-index .h-name { font-size: 24px; } .h-index .h-entry { padding-top: 12px; } .h-desc { font-size: 14px; }
+}
+@media (max-width: 700px) {
+  .h-sheet { --pad: 100px; height: auto; padding-top: calc(var(--s) * 1600 + var(--pad) + 18px); }
+  body .h-bar.landing-topline { flex-direction: column; align-items: stretch; gap: 6px; top: 4px; left: 20px; right: 20px; }
+  body .h-bar.landing-topline nav { gap: 24px; flex: none; } body .h-bar nav .bookmark-open { margin-left: auto !important; }
+  .h-search { flex: none; } .h-search input { height: 46px; }
+  .h-sub { left: 20px; right: 34px; top: calc(var(--s) * 1010 + var(--pad)); font-size: 16px; line-height: 1.45; }
+  .h-index { position: static; grid-template-columns: 1fr; margin: 0 20px; color: #ededee; gap: 26px; }
+  .h-index .h-entry { border-color: #77787c; } .h-index .h-name { font-size: 28px; } .h-desc { font-size: 15px; }
+}
+.h-search input::-webkit-search-cancel-button { filter: grayscale(1) brightness(.4); }
+dialog::backdrop { background: rgba(20,20,21,.78) !important; }
+@media print {
+  .h-pad, .h-bar, .h-paper { display: none !important; }
+  body.landing-page, .h-field, .h-field .landing-colophon, .h-field .landing-colophon cite, .h-sheet .h-index { background: #fff; color: #000; }
+  .h-sheet { width: auto; height: auto; padding: 0; overflow: visible; }
+  .h-title, .h-sub, .h-index { position: static; width: auto; margin: 0 0 18pt; }
+  h1#project-title { font-size: 30pt; } .h-sub { font-size: 14pt; }
+}
