@@ -141,6 +141,9 @@ for n in range(12, 21):
 
 # ---------------------------------------------------------------------------
 # Map views and places. Positions are the pins from the original files.
+# Moved (Andrew, 13 Dec 2026): Santo Domingo, from Santo Domingo Este across the river to the old walled city (the
+# cathedral); Juan Patricio's punishment, from Mérida to Tahmek (Kazanjian, ALH 2022, 875); Saffin's estates, from
+# State Street to Hanover, Union and Blackstone Streets (Kazanjian, Social Text 157, note 28).
 # label: (text, dx, dy, anchor). Place names are taken from the stops' own headlines.
 # ---------------------------------------------------------------------------
 W = 360
@@ -158,7 +161,7 @@ MAPS = {
                            places=['tahmek', 'xtabay', 'hoctun-road'], route=['tahmek', 'xtabay', 'tahmek', 'hoctun-road']),
         },
         places={
-            'santo-domingo': dict(lat=18.493652, lon=-69.83837, label=('Santo Domingo', 4, 16, 'middle')),
+            'santo-domingo': dict(lat=18.472994, lon=-69.883909, label=('Santo Domingo', 4, 16, 'middle')),
             'merida': dict(lat=20.968672, lon=-89.62278, label=('Mérida', 0, -10, 'middle')),
             'santiago': dict(lat=20.970135694133685, lon=-89.62957620620726, label=('Barrio de Santiago', -8, -7, 'start'), quiet=True),
             'tahmek': dict(lat=20.875273, lon=-89.255516, label=('Tahmek', -8, -7, 'end')),
@@ -169,7 +172,7 @@ MAPS = {
         # stop -> (view, place). Stop 0 is the opening card.
         stops={0: ('sea', None), 1: ('sea', 'santo-domingo'), 2: ('sea', 'merida'), 3: ('tahmek', 'tahmek'), 4: ('tahmek', 'xtabay'),
                5: ('tahmek', 'tahmek'), 6: ('road', 'merida'), 7: ('tahmek', 'tahmek'), 8: ('tahmek', 'hoctun-road'),
-               9: ('road', 'santiago'), 10: ('road', 'merida'), 11: ('road', 'merida'), 12: ('sea', 'ulua'), 13: ('sea', 'ulua')},
+               9: ('road', 'santiago'), 10: ('road', 'merida'), 11: ('road', 'tahmek'), 12: ('sea', 'ulua'), 13: ('sea', 'ulua')},
     ),
     'adam': dict(
         prefix='adam', title='Adam’s story', author='Braden Lipman',
@@ -192,7 +195,7 @@ MAPS = {
             'castle-island': dict(lat=42.33785, lon=-71.01173, label=('Castle Island', -8, 13, 'end')),
             'common': dict(lat=42.352207, lon=-71.06917, label=('Boston Common', 0, 16, 'middle')),
             'beacon-hill': dict(lat=42.35778, lon=-71.07028, label=('Beacon Hill', 8, -7, 'start')),
-            'saffin': dict(lat=42.35888, lon=-71.056804, label=('Saffin’s Estates', -3, -9, 'end')),
+            'saffin': dict(lat=42.3617, lon=-71.0568, label=('Saffin’s Estates', -3, -9, 'end')),
             'town-house': dict(lat=42.35875, lon=-71.057511, label=('Town House', -6, 15, 'end')),
             'long-wharf': dict(lat=42.360004, lon=-71.049485, label=('Wharves', 6, -9, 'end')),
             'waterfront': dict(lat=42.35789, lon=-71.05134, label=('Waterfront', 8, 13, 'start')),
@@ -243,6 +246,15 @@ def curl(text):
         out.append(ch)
         prev = ch
     return ''.join(out)
+
+
+def split_date(headline):
+    """Split a headline into (date, name): 'Place (May 1701)' or 'July 1690: Event'. No words change."""
+    m = re.fullmatch(r'(.*?)\s*\(([^)]*\d{4}[^)]*)\)', headline)
+    if m:
+        return m.group(2), m.group(1)
+    m = re.fullmatch(r'([^:]*\d{4}):\s*(.*)', headline)
+    return (m.group(1), m.group(2)) if m else (None, headline)
 
 
 def uncurl(text):
@@ -412,7 +424,9 @@ def build(key, coast):
                       f' data-label="{html.escape(spot["label"][0])}"')
         out.append(f'<li class="route-stop" id="{pre}-stop-{n + 1}"{attrs}>')
         out.append(f'<p class="route-stop-number">{n + 1} / {total}</p>')
-        out.append(f'<h3 class="route-stop-title">{render_inline(stop["headline"])}</h3>')
+        date, name = split_date(stop['headline'].strip())
+        date_html = f'<span class="route-stop-date">{render_inline(date)}</span> ' if date else ''
+        out.append(f'<h3 class="route-stop-title">{date_html}{render_inline(name)}</h3>')
         for para in paragraphs(stop['text']):
             out.append(f'<p>{render_inline(para)}</p>')
         img = IMAGES[key].get(n)
@@ -474,7 +488,8 @@ def check():
             sys.exit(f'{key}: {len(shown)} stops on the page, {len(original)} in the original')
         words = 0
         for n, (orig, corr, (head, body, cap)) in enumerate(zip(original, corrected, shown)):
-            expect = (uncurl(html.unescape(corr['headline'])).strip(), uncurl(plain(corr['text'])),
+            date, name = split_date(html.unescape(corr['headline']).strip())
+            expect = (uncurl(f'{date} {name}' if date else name), uncurl(plain(corr['text'])),
                       uncurl(re.sub(r'\s+', ' ', corr['caption']).strip()))
             if IMAGES[key].get(n, {}).get('omit') or n not in IMAGES[key]:
                 expect = (expect[0], expect[1], '')

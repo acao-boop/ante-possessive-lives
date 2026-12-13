@@ -6,7 +6,7 @@
   const input = form.querySelector('input'), panel = form.querySelector('#h-results'), status = panel.querySelector('p'), list = panel.querySelector('ol');
   const fold = t => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let index, run = 0;
-  const load = () => index ||= fetch(new URL('search-index.json?v=20261213', base)).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => d.entries.map(e => e.kind === 'Key term' ? { ...e, text: e.text.replace(e.title, '').trim().replace(/^(.{1,120}?) Source \1\s*/, '') } : e)).catch(e => { index = null; throw e; });
+  const load = () => index ||= fetch(new URL('search-index.json?v=20261213b', base)).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => d.entries.map(e => e.kind === 'Key term' ? { ...e, text: e.text.replace(e.title, '').trim().replace(/^(.{1,120}?) Source \1\s*/, '') } : e)).catch(e => { index = null; throw e; });
   const close = () => { run++; panel.hidden = true; };
   const marked = (el, text, words) => {
     const at = words.map(w => [fold(text).indexOf(w), w.length]).filter(m => m[0] >= 0).sort((a, b) => a[0] - b[0])[0];
