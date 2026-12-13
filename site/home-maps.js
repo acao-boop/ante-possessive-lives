@@ -23,7 +23,7 @@ document.querySelectorAll('template[data-who]').forEach(t => {
     last = s;
   });
   const at = stops.filter(s => s.at).map(s => s.at); const lon = at.map(p => p[0]); const lat = at.map(p => p[1]);
-  WHO[t.dataset.who] = { key: t.dataset.who, page: t.dataset.page, name: t.dataset.name, stops, legs, box: [[Math.min(...lon), Math.min(...lat)], [Math.max(...lon), Math.max(...lat)]] };
+  WHO[t.dataset.who] = { key: t.dataset.who, page: t.dataset.page, name: t.dataset.name, about: t.dataset.about, stops, legs, box: [[Math.min(...lon), Math.min(...lat)], [Math.max(...lon), Math.max(...lat)]] };
 });
 
 let lib = null;
@@ -103,7 +103,7 @@ class Pane {
           places[key] = pin; this.pins.push(pin);
         });
         if (!this.who) {
-          const el = document.createElement('button'); el.type = 'button'; el.className = `d-who is-${w.key}`; el.textContent = w.name; el.addEventListener('click', () => view(w.key));
+          const el = document.createElement('button'); el.type = 'button'; el.className = `d-who is-${w.key}`; el.textContent = w.name; const about = document.createElement('span'); const [place, when] = w.about.split(' · '); const dot = document.createElement('i'); dot.textContent = ' · '; const date = document.createElement('b'); date.textContent = when; about.append(place, dot, date); el.append(' ', about); el.addEventListener('click', () => view(w.key));
           const wide = innerWidth > 900; const boston = w.key === 'adam';
           this.pins.push({ w, stops: [], el, mark: new lib.Marker({ element: el, anchor: boston ? (wide ? 'left' : 'bottom-right') : 'bottom', offset: boston ? (wide ? [18, 0] : [26, -8]) : [0, -10] }).setLngLat(boston ? w.box[1] : w.stops[2].at).addTo(gl) });
         }
@@ -120,7 +120,7 @@ class Pane {
     if (s?.at) to = { center: s.at, zoom: s.zoom, padding: pad };
     else {
       const boxes = this.all.map(w => w.box); const all = [[Math.min(...boxes.map(b => b[0][0])), Math.min(...boxes.map(b => b[0][1]))], [Math.max(...boxes.map(b => b[1][0])), Math.max(...boxes.map(b => b[1][1]))]];
-      const room = this.who ? 60 : 30; const extra = this.who || !wide ? { top: Math.min(60, H * .25), bottom: Math.min(50, H * .2), left: 0, right: 0 } : { top: 70, bottom: 70, left: W * .36, right: 250 };
+      const room = this.who ? 60 : 30; const extra = this.who || !wide ? { top: this.who ? Math.min(60, H * .25) : Math.min(96, H * .3), bottom: Math.min(50, H * .2), left: 0, right: 0 } : { top: 70, bottom: 70, left: W * .36, right: 250 };
       gl.setPadding({ left: 0, right: 0, top: 0, bottom: 0 });
       const c = gl.cameraForBounds(all, { padding: 0, maxZoom: 11, ...(H < 120 ? {} : { padding: { left: pad.left + extra.left + room, right: pad.right + extra.right + room, top: extra.top, bottom: extra.bottom + (wide ? 50 : 0) } }) }) || { center: gl.getCenter(), zoom: gl.getZoom() };
       to = { center: c.center, zoom: c.zoom, padding: { left: 0, right: 0, top: 0, bottom: 0 } };

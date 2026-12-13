@@ -97,3 +97,7 @@ body #title-page { overflow: visible; }
 @media (min-width: 901px) { .d-stage.is-mapless:is([data-view="adam"], [data-view="jp"]) .d-pane { min-height: 640px; } .d-stage.is-mapless:is([data-view="adam"], [data-view="jp"]) .d-read { margin-left: 320px; } }
 #maps:focus, #project-index:focus { outline: none; }
 .d-stage.is-mapless .d-views { flex-wrap: wrap; gap: 0 28px; } .d-stage.is-mapless .d-views button { white-space: nowrap; }
+.d-who span { display: block; margin-top: 5px; font: italic 400 18px/1.3 var(--font-serif); letter-spacing: 0; } .d-who span * { font: inherit; } .d-who.is-jp { text-align: center; } .d-who.is-adam { text-align: left; }
+@media (min-width: 901px) { .d-who.is-adam i { display: none; } .d-who.is-adam b { display: block; } }
+@media (max-width: 900px) { .d-who span { font-size: 15px; margin-top: 3px; } .d-who.is-adam { text-align: right; } }
+@media (max-width: 385px) { .d-who span { font-size: 13px; } }

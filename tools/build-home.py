@@ -12,7 +12,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / 'site'
 START, END = '<!-- stops:start (copied from the case pages by tools/build-home.py; do not edit by hand) -->', '<!-- stops:end -->'
-CASES = [('adam', 'adam.html', 'Adam Saffin'), ('jp', 'juan-patricio.html', 'Juan Patricio')]
+CASES = [('adam', 'adam.html', 'Adam Saffin', 'Boston &amp; Bristol, New England · c. 1694–1715'), ('jp', 'juan-patricio.html', 'Juan Patricio', 'Yucatán Peninsula · 1690s')]
 
 
 def stops(page):
@@ -28,7 +28,7 @@ def main():
     page = home.read_text(encoding='utf-8')
     if page.count(START) != 1 or page.count(END) != 1:
         sys.exit('index.html: the stops markers are missing')
-    block = START + '\n' + ''.join(f'<template data-who="{who}" data-page="{file}" data-name="{name}">\n{stops(file)}</template>\n' for who, file, name in CASES)
+    block = START + '\n' + ''.join(f'<template data-who="{who}" data-page="{file}" data-name="{name}" data-about="{about}">\n{stops(file)}</template>\n' for who, file, name, about in CASES)
     new = page[:page.index(START)] + block + page[page.index(END):]
     if '--check' in sys.argv:
         sys.exit(0 if new == page else 'index.html does not match the case pages: run tools/build-home.py')

@@ -54,6 +54,14 @@ CORRECTIONS = {
         (10, 'text', 'Juan Patricio was initially held in a prison in Mérida, but later successfully petitioned', 'Juan Patricio was held in a prison in Mérida, while his master was initially imprisoned but later successfully petitioned'),
         (10, 'text', 'Enriquez', 'Enríquez'),
         (11, 'text', 'Enriquez', 'Enríquez'),
+        # Content corrections (Andrew, 13 Dec 2026), from Kazanjian, ALH 2022, 875-79.
+        (2, 'text', 'the trans-Atlantic slave trade than other regions of Mexico.', 'the Caribbean, and to its slave trade, than to central Mexico.'),
+        (2, 'text', "However, Juan Patricio's enslavement was very different from what many of us typically think. Contrary to most of the slaves found in North America, Juan Patricio enjoyed many freedoms. He often traveled around the region and made friends", 'Enríquez de Noboa used him as an overseer of Maya laborers, work that took him out to places such as Tahmek. Juan Patricio made friends'),
+        (2, 'text', 'an indigenous woman whom Juan Patricio dubbed his valido, or trusted one.', "an Indigenous woman. David Kazanjian describes each as the other's valido, or trusted one."),
+        (3, 'text', 'Juan Patricio managed to convince the deputies to let him and Pech talk, and they spoke for about an hour.', 'Pech called out to Juan Patricio, and they spoke for about an hour. One witness recalled Juan Patricio saying that she resisted "because of how the aforementioned [Solís] mistreats them."'),
+        (6, 'text', ', a freedom many slaves in other regions of the world would not even dare think about.', '.'),
+        (10, 'text', 'During the trial, main actors such as Juan Patricio and Priest Esquivel had the ability to testify and give their own tellings of the case. However, Fabiana Pech was not able to.', 'Juan Patricio testified numerous times, always while imprisoned and sometimes under torture, and officials and notaries wrote his words down. Priest Esquivel also testified. Fabiana Pech was not able to.'),
+        (11, 'text', 'a public branding in the very same spot he hit the priest, using the same arm he used to hit him. This punishment was meant to serve as an example, a permanent reminder of his crime to all who saw his brand as he moved through Yucatán.', 'a branding on the arm he had used to hit the priest, carried out in public at the place where he had struck him. The sentence says this was to "serve as an example."'),
     ],
     'adam': [
         # Content corrections (Andrew, 12 Dec 2026).
@@ -79,14 +87,24 @@ CORRECTIONS = {
         (19, 'text', "in response to Adam's case, a pamphlet", 'in 1700, a pamphlet'),
         # The men offered to be bound so that she would not become chargeable; the Selectmen disallowed it, 23 March 1713/14 (Goodell; Kazanjian, Social Text 157, 1).
         (21, 'text', 'a Black woman who had become "chargeable" to the town.', 'a Black woman, so that she would never be "chargeable" to the town in sickness or disaster; the Selectmen refused.'),
-        (13, 'headline', 'First boston town house (may 8, 1703)', 'First Boston Town House (May 8, 1703)'),
-        (14, 'headline', 'First boston town house (may 26th, 1703)', 'First Boston Town House (May 26th, 1703)'),
-        (15, 'headline', 'First boston town house (June 1st, 1703)', 'First Boston Town House (June 1st, 1703)'),
-        (16, 'headline', 'First boston town house (June 3rd, 1703)', 'First Boston Town House (June 3rd, 1703)'),
-        (17, 'headline', 'First boston town house (August 3rd, 1703)', 'First Boston Town House (August 3rd, 1703)'),
-        (18, 'headline', 'First boston town house (October 26th, 1703)', 'First Boston Town House (October 26th, 1703)'),
-        (19, 'headline', 'First boston town house (November 2nd, 1703)', 'First Boston Town House (November 2nd, 1703)'),
-        (20, 'headline', 'First boston town house (November 15th, 1703)', 'First Boston Town House (November 15th, 1703)'),
+        (13, 'headline', 'First boston town house (may 8, 1703)', 'In Peace Until Found a Slave (May 8, 1703)'),
+        (14, 'headline', 'First boston town house (may 26th, 1703)', 'Saffin Petitions the Assembly (May 26th, 1703)'),
+        (15, 'headline', 'First boston town house (June 1st, 1703)', 'The House Agrees to a Hearing (June 1st, 1703)'),
+        (16, 'headline', 'First boston town house (June 3rd, 1703)', 'The Trial Goes Back to Suffolk (June 3rd, 1703)'),
+        (17, 'headline', 'First boston town house (August 3rd, 1703)', 'The Jury Rules Against Adam (August 3rd, 1703)'),
+        (18, 'headline', 'First boston town house (October 26th, 1703)', 'Adam Appeals (October 26th, 1703)'),
+        (19, 'headline', 'First boston town house (November 2nd, 1703)', 'Adam Is Declared Free (November 2nd, 1703)'),
+        (20, 'headline', 'First boston town house (November 15th, 1703)', 'Saffin’s Last Petition (November 15th, 1703)'),
+        # Content corrections (Andrew, 13 Dec 2026), from Kazanjian, Social Text 157, 1 and 7. Stop 0 had no text; this is the first sentence of the case opening.
+        (0, 'text', '', 'In 1694 John Saffin, a merchant and judge, leased a farm in Bristol, and Adam with it, to Thomas Shepherd for seven years, and promised in writing to free Adam at the end of them if he worked "chearfully quietly and Industriously."'),
+        (2, 'text', 'to move about town on his own terms.', "to move about town on his own terms. Convinced he was free under the agreement, Adam went to Judge Samuel Sewall for help. Sewall and Isaac Addington, the province's secretary, summoned Saffin and told him to free Adam."),
+        (3, 'text', 'Adam likely used this freedom to visit acquaintances or attend to his own errands', 'Saffin complained that Adam "went about the Town at his pleasure." He may have visited acquaintances or attended to his own errands'),
+        (5, 'text', "errands and visits eventually required him back at Saffin's estates, where his labor and whereabouts were still, at least on paper, Saffin's to command.", 'Saffin still claimed his labor and his whereabouts.'),
+        (21, 'text', "town authorities formally recognized Adam's freedom for the first time, listing him among free Black men selected for roadwork;", 'the Selectmen ordered Adam and other free Black men of the town to work on its roads;'),
+        (21, 'text', 'Adam and several other Black men offered to take responsibility for Madam Leblond,', 'Adam, Dick, Ned Hubbard, Robin Keats, and Mingo Walker offered to be bound for Madam Leblond,'),
+        # Ten stops shared one title; each now names what happened there (Andrew, 13 Dec 2026).
+        (8, 'headline', 'First Boston Townhouse', 'The Case Is Sent to Bristol'),
+        (12, 'headline', 'First Boston Town House', 'Adam Is Told to Sue Saffin'),
     ],
 }
 
@@ -117,16 +135,22 @@ IMAGES = {
     },
     'adam': {
         0: dict(file='00-record-volume.jpg', alt='A large leather-bound record volume lying on a reading-room table.'),
-        1: dict(file='01-farm-plan.jpg', alt='A hand-drawn plan of a farm divided into numbered lots.'),
-        2: dict(file='02-state-street.jpg', alt='Painting of a Boston street lined with brick buildings, leading to the Town House.'),
-        3: dict(file='03-boston-1728.jpg', alt='Engraved plan of Boston in 1728, showing the Common, Beacon Hill, the Mill Pond and Long Wharf.'),
-        4: dict(file='04-beacon-hill.jpg', alt='Print of Beacon Hill partly dug away, with the beacon monument on its summit.'),
-        5: dict(file='02-state-street.jpg', alt='Painting of a Boston street lined with brick buildings, leading to the Town House.'),
+        1: dict(file='01-farm-plan.jpg', alt='A hand-drawn plan of the town of Bristol, divided into named lots.',
+                credit='Plan of the Town of Bristol. Source not recorded.'),
+        2: dict(file='02-state-street.jpg', alt='Painting of a Boston street lined with brick buildings, leading to the State House.',
+                credit='James Brown Marston, State Street, 1801. Massachusetts Historical Society. Painted a century after these events.'),
+        3: dict(file='03-boston-1728.jpg', alt='Engraved plan of Boston in 1728, showing the Common, Beacon Hill, the Mill Pond and Long Wharf.',
+                credit='William Burgis, plan of Boston, 1728.'),
+        4: dict(file='04-beacon-hill.jpg', alt='Print of Beacon Hill partly dug away, with the beacon monument on its summit.',
+                credit='Beacon Hill being dug away, from a drawing made in 1811–12.'),
+        5: dict(file='02-state-street.jpg', alt='Painting of a Boston street lined with brick buildings, leading to the State House.',
+                credit='James Brown Marston, State Street, 1801. Massachusetts Historical Society. Painted a century after these events.'),
         6: dict(file='06-long-wharf.jpg', alt='Engraved view of Boston from the harbour, with Long Wharf reaching out among ships.',
                 credit='Paul Revere’s view of British troops landing in Boston in 1768. Long Wharf, reaching toward the ships, was built from 1710.'),
         7: dict(file='07-boston-waterfront.jpg', alt='Coloured view of Boston’s waterfront from the south-east, with ships in the harbour.',
                 credit='John Carwitham, A South-East View of the City of Boston in North America. Yale Center for British Art, via Wikimedia Commons. CC0.'),
-        8: dict(file='08-town-house.jpg', alt='Engraving of the Town House in Boston, seen from the street.'),
+        8: dict(file='08-town-house.jpg', alt='Engraving of the brick State House in Boston, seen from the street.',
+                credit='A view of the brick State House, built in 1712–13 after the first Town House burned in 1711. Source not recorded.'),
         # The original picture showed Bristol in England. Replaced with the plan of Bristol already used on this page.
         9: dict(file='09-bristol-woodbury.jpg', alt='Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots.',
                 credit='Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.'),
@@ -137,7 +161,8 @@ IMAGES = {
     },
 }
 for n in range(12, 21):
-    IMAGES['adam'][n] = dict(file='08-town-house.jpg', alt='Engraving of the Town House in Boston, seen from the street.')
+    IMAGES['adam'][n] = dict(file='08-town-house.jpg', alt='Engraving of the brick State House in Boston, seen from the street.',
+                credit='A view of the brick State House, built in 1712–13 after the first Town House burned in 1711. Source not recorded.')
 
 # ---------------------------------------------------------------------------
 # Map views and places. Positions are the pins from the original files.
