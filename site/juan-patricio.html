@@ -29,8 +29,8 @@
 <link href="interface.css?v=20261118-names" rel="stylesheet"/>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261212b"/>
 <link href="curation.css?v=20261119-batch" rel="stylesheet"/>
-<link href="vendor/leaflet/leaflet.css?v=1.9.4" rel="stylesheet"/>
-<link href="storymap.css?v=20261213" rel="stylesheet"/>
+<link href="vendor/maplibre/maplibre-gl.css?v=6.22.0" rel="stylesheet"/>
+<link href="journey.css?v=20261213" rel="stylesheet"/>
 <link href="combined.css?v=20261212" rel="stylesheet"/>
 <link href="header.css?v=20261212-cases" rel="stylesheet"/>
 </head>
@@ -156,95 +156,80 @@
 <span class="badge yucatan">Interactive Map</span>
 <h2 class="storymap-heading" id="patricio-storymap-title">Juan Patricio Story Map</h2>
 <!-- storymap:start (built by tools/build-storymaps.py; do not edit by hand) -->
-<div class="route" data-route="jp">
-<div class="route-bar"><p class="route-count" aria-live="polite"></p><div class="route-buttons"><button type="button" class="route-prev">Previous</button><button type="button" class="route-next">Next</button><button type="button" class="route-all" aria-pressed="false">Show all stops</button></div></div>
-<div class="route-map" aria-hidden="true">
-</div>
-<ol class="route-stops">
-<li class="route-stop" id="jp-stop-1" data-view="sea">
-<p class="route-stop-number">1 / 14</p>
-<h3 class="route-stop-title">Juan Patricio’s Journey</h3>
+<div class="journey" data-journey="jp">
+<div class="j-map"><div class="j-gl" aria-hidden="true"></div><svg class="j-lines" aria-hidden="true"></svg><div class="j-pins" aria-hidden="true"></div></div>
+<ol class="j-stops">
+<li class="j-stop" id="jp-stop-1"><div class="j-card">
+<h3>Juan Patricio’s Journey</h3>
 <p>This is Juan Patricio’s Journey as told through the court files from the Yucatán Peninsula. While they are not representative of his entire life, they do give us a glimpse into how he lived, how he interacted with others, and greater societal and legal norms of the Yucatán Peninsula in the late 17th century.</p>
-<figure class="route-figure"><img src="storymap/jp/00-sealed-paper.jpg" alt="Stamped seal at the head of a sheet of sealed paper from the court file, marked “seis reales”." width="900" height="877" loading="lazy" decoding="async"/><figcaption>Image from Yucatán Court Files.</figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-2" data-view="sea" data-place="santo-domingo" data-lat="18.472994" data-lon="-69.883909" data-zoom="12" data-label="Santo Domingo">
-<p class="route-stop-number">2 / 14</p>
-<h3 class="route-stop-title">Juan Patricio Raised in Santo Domingo</h3>
+<figure><img src="storymap/jp/00-sealed-paper.jpg" alt="Stamped seal at the head of a sheet of sealed paper from the court file, marked “seis reales”." width="900" height="877" style="--ar:1.0262" loading="lazy" decoding="async"/><figcaption>Image from Yucatán Court Files.</figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-2" data-lat="18.472994" data-lon="-69.883909" data-zoom="12" data-label="Santo Domingo"><div class="j-card">
+<h3>Juan Patricio Raised in Santo Domingo</h3>
 <p>Juan Patricio was raised in Santo Domingo, which is located in the Dominican Republic. However, it remains unclear exactly when he was born. What we do know is that he lived in Santo Domingo until he was taken to Yucatán. The date of his taking isn’t clear, but it is likely that he was moved against his will.</p>
-<figure class="route-figure"><img src="storymap/jp/01-santo-domingo-1665.jpg" alt="Painted bird’s-eye view of the walled city of Santo Domingo on its river mouth, about 1665." width="1200" height="885" loading="lazy" decoding="async"/><figcaption>Santo Domingo in 1665 <span class="route-credit">Johannes Vingboons, c. 1665. Nationaal Archief, Atlas of Mutual Heritage, via Wikimedia Commons. Public domain.</span></figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-3" data-view="sea" data-place="merida" data-lat="20.968672" data-lon="-89.622780" data-zoom="12" data-label="Mérida">
-<p class="route-stop-number">3 / 14</p>
-<h3 class="route-stop-title">Arriving to the Yucatán Peninsula</h3>
+<figure><img src="storymap/jp/01-santo-domingo-1665.jpg" alt="Painted bird’s-eye view of the walled city of Santo Domingo on its river mouth, about 1665." width="1200" height="885" style="--ar:1.3559" loading="lazy" decoding="async"/><figcaption>Santo Domingo in 1665 <span class="route-credit">Johannes Vingboons, c. 1665. Nationaal Archief, Atlas of Mutual Heritage, via Wikimedia Commons. Public domain.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-3" data-lat="20.968672" data-lon="-89.622780" data-zoom="12" data-label="Mérida"><div class="j-card">
+<h3>Arriving to the Yucatán Peninsula</h3>
 <p>The Yucatán Peninsula was much more closely connected to the trans-Atlantic slave trade than other regions of Mexico. Thus, the society that Juan Patricio was taken to had a wide mix of people, including Yucatec Mayans, African slaves who had been transported there, and the Spaniards who had colonized the region. There, he was enslaved to Don Pedro Enríquez de Noboa. However, Juan Patricio’s enslavement was very different from what many of us typically think. Contrary to most of the slaves found in North America, Juan Patricio enjoyed many freedoms. He often traveled around the region and made friends with many people across these different groups. A particularly significant one was Fabiana Pech, an indigenous woman whom Juan Patricio dubbed his valido, or trusted one.</p>
-<figure class="route-figure"><img src="storymap/jp/02-yucatan-map.jpg" alt="Detail of a printed map of the northern Yucatán Peninsula showing Mérida, Progreso, Izamal and the roads between towns." width="1200" height="951" loading="lazy" decoding="async"/><figcaption>Historical map of the Yucatán Peninsula</figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-4" data-view="tahmek" data-place="tahmek" data-lat="20.875273" data-lon="-89.255516" data-zoom="14" data-label="Tahmek">
-<p class="route-stop-number">4 / 14</p>
-<h3 class="route-stop-title"><span class="route-stop-date">July 1690</span> The Taking of Fabiana Pech</h3>
+<figure><img src="storymap/jp/02-yucatan-map.jpg" alt="Detail of a printed map of the northern Yucatán Peninsula showing Mérida, Progreso, Izamal and the roads between towns." width="1200" height="951" style="--ar:1.2618" loading="lazy" decoding="async"/><figcaption>Historical map of the Yucatán Peninsula</figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-4" data-lat="20.875273" data-lon="-89.255516" data-zoom="14" data-label="Tahmek"><div class="j-card">
+<h3><span class="route-stop-date">July 1690</span> The Taking of Fabiana Pech</h3>
 <p>While Juan Patricio had been sent to check on stonemasons by his master, he came across Fabiana Pech being forcibly led through the city of Tahmek towards Mérida by Maya deputies. These deputies had been sent by Priest Esquivel to retrieve Pech in order to have her work for his mother, Doña Isabel Solís y Casaus. Juan Patricio managed to convince the deputies to let him and Pech talk, and they spoke for about an hour. After this hour, Juan Patricio tried to convince the deputies to take another woman instead, arguing that she did not want to go with them, that his master had not given permission for them to take her, and that she was “enferma”; a term that during this time could mean either “ill” or “pregnant,” though which one is unclear. Despite his plea, the deputies refused, stating that Pech had been specifically requested. After hearing this, Juan Patricio decided to take matters into his own hands and successfully fought off the deputies himself.</p>
-<figure class="route-figure"><img src="storymap/jp/03-tahmek-city-hall.jpg" alt="A long red arcaded municipal building in Tahmek under a bright sky." width="1200" height="900" loading="lazy" decoding="async"/><figcaption>Modern day city hall in Tahmek</figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-5" data-view="tahmek" data-place="xtabay" data-lat="20.856005" data-lon="-89.259968" data-zoom="14" data-label="Xtabay">
-<p class="route-stop-number">5 / 14</p>
-<h3 class="route-stop-title"><span class="route-stop-date">July of 1690</span> Fabiana Pech in Xtabay</h3>
+<figure><img src="storymap/jp/03-tahmek-city-hall.jpg" alt="A long red arcaded municipal building in Tahmek under a bright sky." width="1200" height="900" style="--ar:1.3333" loading="lazy" decoding="async"/><figcaption>Modern day city hall in Tahmek</figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-5" data-lat="20.856005" data-lon="-89.259968" data-zoom="14" data-label="Xtabay"><div class="j-card">
+<h3><span class="route-stop-date">July of 1690</span> Fabiana Pech in Xtabay</h3>
 <p>In order to protect Fabiana Pech, Juan Patricio sends her to Xtabay. In Xtabay she stays at the residence of his master, Don Enríquez de Noboa.</p>
-<figure class="route-figure"><img src="storymap/jp/04-hacienda.jpg" alt="Line drawing of a hacienda with an arcaded front and palm trees." width="900" height="673" loading="lazy" decoding="async"/><figcaption>Depiction of hacienda in the Yucatán Peninsula in 1700 <span class="route-credit">Geo Mexico</span></figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-6" data-view="tahmek" data-place="tahmek" data-lat="20.875273" data-lon="-89.255516" data-zoom="14" data-label="Tahmek">
-<p class="route-stop-number">6 / 14</p>
-<h3 class="route-stop-title"><span class="route-stop-date">July 28/29th of 1690</span> Meeting with Priest Esquivel</h3>
+<figure><img src="storymap/jp/04-hacienda.jpg" alt="Line drawing of a hacienda with an arcaded front and palm trees." width="900" height="673" style="--ar:1.3373" loading="lazy" decoding="async"/><figcaption>Depiction of hacienda in the Yucatán Peninsula in 1700 <span class="route-credit">Geo Mexico</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-6" data-lat="20.875273" data-lon="-89.255516" data-zoom="14" data-label="Tahmek"><div class="j-card">
+<h3><span class="route-stop-date">July 28/29th of 1690</span> Meeting with Priest Esquivel</h3>
 <p>The exact date is not clear in the court records, but we do know the initial meeting between the priest and Juan Patricio occurred on either July 28th or 29th, 1690. Soon after Juan Patricio saves Pech, Priest Esquivel finds out that he had prevented the deputies from taking her. The priest becomes very angry about his defiance and orders Juan Patricio to meet him in Tahmek. When Juan Patricio receives this summons, he does not heed it immediately, as one usually would during this period. When Juan Patricio arrives, the priest is even angrier. As they talk, Juan Patricio kneels before the priest, typically a sign of respect. However, this action directly contrasts with his words, with each sentence further used to target the priest and his authority. After much back and forth, the priest becomes filled with rage and beats Juan Patricio. During the beating, the priest tells Juan Patricio he is speaking above his status. The priest’s statement, translated to English, directly reads: “The dog now understands that he is speaking with the shameless arrogance of his master.”</p>
-<figure class="route-figure"><img src="storymap/jp/05-entiende-el-perro.jpg" alt="Three lines of handwriting from the court record." width="1400" height="389" loading="lazy" decoding="async"/><figcaption>“Entiende el perro que está hablando con el Baladrón deslenguado de su amo” or “the dog now understands that he is speaking with the shameless arrogance of his master” <span class="route-credit">Yucatán Court Documents</span></figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-7" data-view="road" data-place="merida" data-lat="20.968672" data-lon="-89.622780" data-zoom="14" data-label="Mérida">
-<p class="route-stop-number">7 / 14</p>
-<h3 class="route-stop-title"><span class="route-stop-date">Late July of 1690</span> Juan Patricio Travels to Mérida</h3>
+<figure><img src="storymap/jp/05-entiende-el-perro.jpg" alt="Three lines of handwriting from the court record." width="1400" height="389" style="--ar:3.5990" loading="lazy" decoding="async"/><figcaption>“Entiende el perro que está hablando con el Baladrón deslenguado de su amo” or “the dog now understands that he is speaking with the shameless arrogance of his master” <span class="route-credit">Yucatán Court Documents</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-7" data-lat="20.968672" data-lon="-89.622780" data-zoom="14" data-label="Mérida"><div class="j-card">
+<h3><span class="route-stop-date">Late July of 1690</span> Juan Patricio Travels to Mérida</h3>
 <p>After his meeting with the priest, Juan Patricio makes the eight-hour trek by horse to Mérida. Upon arriving, he lodges many complaints about Priest Esquivel to several church officials, a freedom many slaves in other regions of the world would not even dare think about. However, the impact of these complaints leaves Juan Patricio unsatisfied.</p>
-<figure class="route-figure"><img src="storymap/jp/06-highway.jpg" alt="A straight two-lane highway running through low green scrub." width="1200" height="438" loading="lazy" decoding="async"/><figcaption>Today the journey from Tahmek to Mérida takes about 45 minutes by car. This image captures the Carretera Costera del Golfo, a highway that would today be used to travel between these two cities.</figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-8" data-view="tahmek" data-place="tahmek" data-lat="20.875273" data-lon="-89.255516" data-zoom="14" data-label="Tahmek">
-<p class="route-stop-number">8 / 14</p>
-<h3 class="route-stop-title"><span class="route-stop-date">August 6th 1690</span> The Build Up</h3>
+<figure><img src="storymap/jp/06-highway.jpg" alt="A straight two-lane highway running through low green scrub." width="1200" height="438" style="--ar:2.7397" loading="lazy" decoding="async"/><figcaption>Today the journey from Tahmek to Mérida takes about 45 minutes by car. This image captures the Carretera Costera del Golfo, a highway that would today be used to travel between these two cities.</figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-8" data-lat="20.875273" data-lon="-89.255516" data-zoom="14" data-label="Tahmek"><div class="j-card">
+<h3><span class="route-stop-date">August 6th 1690</span> The Build Up</h3>
 <p>On August 6th, 1690, due to his dissatisfaction, Juan Patricio decides to attend one of Priest Esquivel’s services. However, he becomes so upset during the service that he gets up and leaves in the middle of it. As he is leaving, Juan Patricio states, “Ya esto no se puede sufrir,” or “This can no longer be suffered.” The distinction between Juan Patricio referring to “this” rather than “I” in this statement is important. He is calling out the suffering felt not only by himself, but by Fabiana Pech, the slaves of the Yucatán, and many others. He is very publicly stating that the actions of people like Priest Esquivel are unbearable to those like himself.</p>
-<figure class="route-figure"><img src="storymap/jp/07-tahmek-church.jpg" alt="The red front of the parish church of Tahmek, with a bell gable above the door." width="1200" height="896" loading="lazy" decoding="async"/><figcaption>The Principal Church of Tahmek</figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-9" data-view="tahmek" data-place="hoctun-road" data-lat="20.872526" data-lon="-89.242458" data-zoom="14" data-label="Road toward Hoctún">
-<p class="route-stop-number">9 / 14</p>
-<h3 class="route-stop-title"><span class="route-stop-date">August 6th 1690</span> The Incident</h3>
+<figure><img src="storymap/jp/07-tahmek-church.jpg" alt="The red front of the parish church of Tahmek, with a bell gable above the door." width="1200" height="896" style="--ar:1.3393" loading="lazy" decoding="async"/><figcaption>The Principal Church of Tahmek</figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-9" data-lat="20.872526" data-lon="-89.242458" data-zoom="14" data-label="Road toward Hoctún"><div class="j-card">
+<h3><span class="route-stop-date">August 6th 1690</span> The Incident</h3>
 <p>Later that day, Priest Esquivel is intercepted by Juan Patricio about 1.33 km outside Tahmek, heading towards Hoctún. After a heated argument, Juan Patricio strikes the priest several times with a stick, breaking his arm in the process.</p>
-<figure class="route-figure"><img src="storymap/jp/08-tahmek-church-street.jpg" alt="A street in Tahmek leading to the red parish church." width="813" height="900" loading="lazy" decoding="async"/><figcaption>A street view of the Principal Church of Tahmek. <span class="route-credit">Photograph by Sharon Hahn Darlin, 2021, via Wikimedia Commons. CC BY 2.0.</span></figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-10" data-view="road" data-place="santiago" data-lat="20.970136" data-lon="-89.629576" data-zoom="14" data-label="Barrio de Santiago">
-<p class="route-stop-number">10 / 14</p>
-<h3 class="route-stop-title"><span class="route-stop-date">August 6th 1690</span> Juan Patricio Flees</h3>
+<figure><img src="storymap/jp/08-tahmek-church-street.jpg" alt="A street in Tahmek leading to the red parish church." width="813" height="900" style="--ar:0.9033" loading="lazy" decoding="async"/><figcaption>A street view of the Principal Church of Tahmek. <span class="route-credit">Photograph by Sharon Hahn Darlin, 2021, via Wikimedia Commons. CC BY 2.0.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-10" data-lat="20.970136" data-lon="-89.629576" data-zoom="14" data-label="Barrio de Santiago"><div class="j-card">
+<h3><span class="route-stop-date">August 6th 1690</span> Juan Patricio Flees</h3>
 <p>Realizing the consequences he will face for breaking Priest Esquivel’s arm, Juan Patricio fled to the Black and Indigenous Barrio of Santiago, and later to his master’s house in a barrio nearby.</p>
-<figure class="route-figure"><img src="storymap/jp/09-barrio-de-santiago.jpg" alt="A paved park shaded by trees in the Barrio de Santiago, Mérida." width="1200" height="900" loading="lazy" decoding="async"/><figcaption>A park in the modern day Barrio de Santiago <span class="route-credit">Photograph by Inri, 2012, via Wikimedia Commons. CC0.</span></figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-11" data-view="road" data-place="merida" data-lat="20.968672" data-lon="-89.622780" data-zoom="14" data-label="Mérida">
-<p class="route-stop-number">11 / 14</p>
-<h3 class="route-stop-title"><span class="route-stop-date">Later August 1690</span> The Trials Begin</h3>
+<figure><img src="storymap/jp/09-barrio-de-santiago.jpg" alt="A paved park shaded by trees in the Barrio de Santiago, Mérida." width="1200" height="900" style="--ar:1.3333" loading="lazy" decoding="async"/><figcaption>A park in the modern day Barrio de Santiago <span class="route-credit">Photograph by Inri, 2012, via Wikimedia Commons. CC0.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-11" data-lat="20.968672" data-lon="-89.622780" data-zoom="14" data-label="Mérida"><div class="j-card">
+<h3><span class="route-stop-date">Later August 1690</span> The Trials Begin</h3>
 <p>Doña Solís, the woman who wanted Pech, quickly initiates a criminal case against Juan Patricio and his master, Don Enríquez de Noboa. His master was charged because Juan Patricio’s actions were seen as an extension of his authority, rather than actions done of Juan Patricio’s own will. During the case, Juan Patricio was held in a prison in Mérida, while his master was initially imprisoned but later successfully petitioned the court to be confined to his own home for the duration of the trial. During the trial, main actors such as Juan Patricio and Priest Esquivel had the ability to testify and give their own tellings of the case. However, Fabiana Pech was not able to. This is because many women, especially Yucatec Maya women, were rarely given this opportunity during this period.</p>
-<figure class="route-figure"><img src="storymap/jp/10-court-page.jpg" alt="A handwritten page from the court record, with a stamped seal at the top." width="1028" height="1400" loading="lazy" decoding="async"/><figcaption>A page from Juan Patricio’s Court Documents</figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-12" data-view="road" data-place="tahmek" data-lat="20.875273" data-lon="-89.255516" data-zoom="14" data-label="Tahmek">
-<p class="route-stop-number">12 / 14</p>
-<h3 class="route-stop-title"><span class="route-stop-date">November 29th 1690</span> The Punishment</h3>
+<figure><img src="storymap/jp/10-court-page.jpg" alt="A handwritten page from the court record, with a stamped seal at the top." width="1028" height="1400" style="--ar:0.7343" loading="lazy" decoding="async"/><figcaption>A page from Juan Patricio’s Court Documents</figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-12" data-lat="20.875273" data-lon="-89.255516" data-zoom="14" data-label="Tahmek"><div class="j-card">
+<h3><span class="route-stop-date">November 29th 1690</span> The Punishment</h3>
 <p>The trial concludes on November 29th, 1690. Juan Patricio’s master, Don Enríquez de Noboa, was sentenced to two years of exile and various fines. However, Juan Patricio was given a much harsher punishment: 200 lashes and a public branding in the very same spot he hit the priest, using the same arm he used to hit him. This punishment was meant to serve as an example, a permanent reminder of his crime to all who saw his brand as he moved through Yucatán.</p>
-<figure class="route-figure"><img src="storymap/jp/11-sentence-page.jpg" alt="A handwritten page from the court record setting out the sentence." width="985" height="1400" loading="lazy" decoding="async"/><figcaption>A page from the court documents detailing Juan Patricio’s punishment. The document states, “Manda se le den dozientoz asottes y se le marque el braço con que cometió el Sacrilegio en la partte y lugar donde comettió el delicto, para que sirva de exemplo, y que sea con un ynstrumentto de fuego” or translated, “It is ordered that he be given two hundred lashes and that his arm, the one with which he committed the sacrilege, be branded at the very site where the crime was committed, so that it may serve as an example; and that this be done using an instrument of fire”</figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-13" data-view="sea" data-place="ulua" data-lat="19.209232" data-lon="-96.131358" data-zoom="12" data-label="San Juan de Ulúa, Veracruz">
-<p class="route-stop-number">13 / 14</p>
-<h3 class="route-stop-title"><span class="route-stop-date">December 2nd 1690</span> Sent Away</h3>
+<figure><img src="storymap/jp/11-sentence-page.jpg" alt="A handwritten page from the court record setting out the sentence." width="985" height="1400" style="--ar:0.7036" loading="lazy" decoding="async"/><figcaption>A page from the court documents detailing Juan Patricio’s punishment. The document states, “Manda se le den dozientoz asottes y se le marque el braço con que cometió el Sacrilegio en la partte y lugar donde comettió el delicto, para que sirva de exemplo, y que sea con un ynstrumentto de fuego” or translated, “It is ordered that he be given two hundred lashes and that his arm, the one with which he committed the sacrilege, be branded at the very site where the crime was committed, so that it may serve as an example; and that this be done using an instrument of fire”</figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-13" data-lat="19.209232" data-lon="-96.131358" data-zoom="12" data-label="San Juan de Ulúa, Veracruz"><div class="j-card">
+<h3><span class="route-stop-date">December 2nd 1690</span> Sent Away</h3>
 <p>Juan Patricio is later deported on December 2nd, 1690, to San Juan de Ulúa in Veracruz. He was initially sentenced to a lifetime of servitude, but he was able to appeal to reduce his sentence to four years.</p>
-<figure class="route-figure"><img src="storymap/jp/12-san-juan-de-ulua.jpg" alt="Stone walls and arched passages inside the fortress of San Juan de Ulúa." width="1200" height="900" loading="lazy" decoding="async"/><figcaption>Picture taken of inside of the prison in 2022 <span class="route-credit">Photograph by August Dominus, 2022, via Wikimedia Commons. CC BY-SA 4.0.</span></figcaption></figure>
-</li>
-<li class="route-stop" id="jp-stop-14" data-view="sea" data-place="ulua">
-<p class="route-stop-number">14 / 14</p>
-<h3 class="route-stop-title">End of Timeline</h3>
+<figure><img src="storymap/jp/12-san-juan-de-ulua.jpg" alt="Stone walls and arched passages inside the fortress of San Juan de Ulúa." width="1200" height="900" style="--ar:1.3333" loading="lazy" decoding="async"/><figcaption>Picture taken of inside of the prison in 2022 <span class="route-credit">Photograph by August Dominus, 2022, via Wikimedia Commons. CC BY-SA 4.0.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="jp-stop-14"><div class="j-card">
+<h3>End of Timeline</h3>
 <p>While not the end of Juan Patricio’s life, this is the end to the extent to which historical record preserves him. As with many other individuals throughout history, our glimpses into their lives are only through the lens of preserved records.</p>
-</li>
-</ol></div>
+</div></li>
+</ol>
+<div class="j-bar"><button type="button" class="j-prev">Previous</button><p class="j-count" aria-live="polite"></p><button type="button" class="j-next">Next</button><a class="j-skip" href="#patricio-details">Skip the map</a></div></div>
 <!-- storymap:end -->
 <p class="figure-caption">
 <strong>Figure III.III. Juan Patricio StoryMap.</strong> StoryMap developed by Gabriela Chavez Hernandez, depicting Juan Patricio’s journey through the Yucatán Peninsula.
@@ -298,8 +283,7 @@
 <script src="script.js?v=20261116" defer></script>
 <script src="interface.js?v=20261121-maps" defer></script>
 <script src="curation.js?v=20261119-batch" defer></script>
-<script src="vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
-<script src="storymap.js?v=20261213" defer></script>
-<script src="search-bar.js?v=20261213b" defer></script>
+<script type="module" src="journey.js?v=20261213"></script>
+<script src="search-bar.js?v=20261213c" defer></script>
 </body>
 </html>

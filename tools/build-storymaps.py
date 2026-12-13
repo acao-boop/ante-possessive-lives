@@ -9,7 +9,7 @@ below; each one must match exactly once or the build stops.
     python3 tools/build-storymaps.py            # rebuild both pages
     python3 tools/build-storymaps.py --check    # verify the pages against the originals
 
-The map itself is a real one (OpenStreetMap, shown by site/storymap.js). No maps are drawn
+The map itself is a real one (OpenStreetMap data, shown by site/journey.js). No maps are drawn
 here: Andrew's instruction, 21 November 2026. The map-drawing functions below are unused
 and kept only for reference. Standard library only.
 """
@@ -149,7 +149,7 @@ for n in range(12, 21):
 W = 360
 MAPS = {
     'juan-patricio': dict(
-        prefix='jp', title='Juan Patricio’s journey', author='Gabriela Chavez Hernandez',
+        prefix='jp', after='patricio-details', title='Juan Patricio’s journey', author='Gabriela Chavez Hernandez',
         # Zoom of the travelling map for each view (the original used 12, 14 and 16).
         zoom={'sea': 12, 'road': 14, 'tahmek': 14}, overview=(13,),
         views={
@@ -175,7 +175,9 @@ MAPS = {
                9: ('road', 'santiago'), 10: ('road', 'merida'), 11: ('road', 'tahmek'), 12: ('sea', 'ulua'), 13: ('sea', 'ulua')},
     ),
     'adam': dict(
-        prefix='adam', title='Adam’s story', author='Braden Lipman',
+        prefix='adam', after='saffin-details', title='Adam’s story', author='Braden Lipman',
+        # Stops whose text says only that Adam likely, or might have, gone there: the lines to and from them are dotted.
+        likely=(3, 4, 6),
         # The original used zoom 12 throughout; the town stops sit closer so that they can be told apart.
         zoom={'region': 12, 'harbour': 13, 'town': 15},
         views={
@@ -407,38 +409,41 @@ def build(key, coast):
     _, stops = load(key)
     total = len(stops)
     pre = m['prefix']
-    out = [START, f'<div class="route" data-route="{pre}">']
-    out.append('<div class="route-bar"><p class="route-count" aria-live="polite"></p><div class="route-buttons">'
-               '<button type="button" class="route-prev">Previous</button><button type="button" class="route-next">Next</button>'
-               '<button type="button" class="route-all" aria-pressed="false">Show all stops</button></div></div>')
-    out.append('<div class="route-map" aria-hidden="true">')
-    # No drawn maps (Andrew, 21 Nov): the only map is the real one the script adds. This box stays empty until then.
-    out.append('</div>')
-    out.append('<ol class="route-stops">')
+    out = [START, f'<div class="journey" data-journey="{pre}">']
+    # No drawn maps (Andrew, 21 Nov): the only map is the real one the script adds. These boxes stay empty until then.
+    out.append('<div class="j-map"><div class="j-gl" aria-hidden="true"></div><svg class="j-lines" aria-hidden="true"></svg><div class="j-pins" aria-hidden="true"></div></div>')
+    out.append('<ol class="j-stops">')
+    last_spot = last_file = None
     for n, stop in enumerate(stops):
         view, place = m['stops'][n]
-        attrs = f' data-view="{view}"' + (f' data-place="{place}"' if place else '')
-        if place and n not in m.get('overview', ()):
-            spot = m['places'][place]
-            attrs += (f' data-lat="{spot["lat"]:.6f}" data-lon="{spot["lon"]:.6f}" data-zoom="{m["zoom"][view]}"'
-                      f' data-label="{html.escape(spot["label"][0])}"')
-        out.append(f'<li class="route-stop" id="{pre}-stop-{n + 1}"{attrs}>')
-        out.append(f'<p class="route-stop-number">{n + 1} / {total}</p>')
+        spot = m['places'][place] if place and n not in m.get('overview', ()) else None
+        attrs = ''
+        if spot:
+            attrs = (f' data-lat="{spot["lat"]:.6f}" data-lon="{spot["lon"]:.6f}" data-zoom="{m["zoom"][view]}"'
+                     f' data-label="{html.escape(spot["label"][0])}"')
+        if n in m.get('likely', ()):
+            attrs += ' data-likely'
+        stays = spot is not None and spot is last_spot
+        out.append(f'<li class="j-stop{" is-stay" if stays else ""}" id="{pre}-stop-{n + 1}"{attrs}><div class="j-card">')
         date, name = split_date(stop['headline'].strip())
         date_html = f'<span class="route-stop-date">{render_inline(date)}</span> ' if date else ''
-        out.append(f'<h3 class="route-stop-title">{date_html}{render_inline(name)}</h3>')
+        out.append(f'<h3>{date_html}{render_inline(name)}</h3>')
         for para in paragraphs(stop['text']):
             out.append(f'<p>{render_inline(para)}</p>')
         img = IMAGES[key].get(n)
-        if img and not img.get('omit'):
+        # The same picture at the same place is shown once, on the first of its stops.
+        if img and not img.get('omit') and not (stays and img['file'] == last_file):
             cap = render_inline(re.sub(r'\s+', ' ', stop['caption']).strip()) if stop['caption'] else ''
             credit = img.get('credit') or stop['credit']
             credit_html = f'<span class="route-credit">{html.escape(curl(credit), quote=False)}</span>' if credit else ''
             caption = f'<figcaption>{cap}{" " if cap and credit_html else ""}{credit_html}</figcaption>' if (cap or credit_html) else ''
             w, h = img['size']
-            out.append(f'<figure class="route-figure"><img src="storymap/{pre}/{img["file"]}" alt="{html.escape(img["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async"/>{caption}</figure>')
-        out.append('</li>')
-    out.append('</ol></div>')
+            out.append(f'<figure><img src="storymap/{pre}/{img["file"]}" alt="{html.escape(img["alt"])}" width="{w}" height="{h}" style="--ar:{w / h:.4f}" loading="lazy" decoding="async"/>{caption}</figure>')
+        out.append('</div></li>')
+        last_spot, last_file = spot, img and img['file']
+    out.append('</ol>')
+    out.append('<div class="j-bar"><button type="button" class="j-prev">Previous</button><p class="j-count" aria-live="polite"></p>'
+               f'<button type="button" class="j-next">Next</button><a class="j-skip" href="#{m["after"]}">Skip the map</a></div></div>')
     out.append(END)
     return '\n'.join(out)
 
@@ -469,7 +474,7 @@ def image_sizes():
 def visible_stops(page_html):
     block = page_html.split(START)[1].split(END)[0]
     stops = []
-    for li in re.findall(r'(?s)<li class="route-stop".*?</li>', block):
+    for li in re.findall(r'(?s)<li class="j-stop.*?</li>', block):
         strip = lambda s: uncurl(html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
         head = strip(re.search(r'(?s)<h3[^>]*>(.*?)</h3>', li).group(1))
         body = ' '.join(strip(p) for p in re.findall(r'(?s)<p>(.*?)</p>', li))
