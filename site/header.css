@@ -52,6 +52,13 @@ body .chapter-menu .chapter-current { color: var(--on-bar) !important; }
   body .site-masthead .chapter-menu .global-nav { min-height: 0; }
 }
 
+/* Case pages open on the events of the case; the larger first paragraph says where to start (Andrew, 12 Dec 2026). */
+.case-opening { margin: 0 0 44px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+.case-opening p:not(.figure-source) { font-size: 1.12em; line-height: 1.6; }
+.case-opening p:first-child:not(.figure-source) { font-size: 1.4em; line-height: 1.5; }
+.case-opening .figure-source { margin-top: 18px; }
+@media (max-width: 640px) { .case-opening p:first-child:not(.figure-source) { font-size: 1.22em; } .case-opening p:not(.figure-source) { font-size: 1.05em; } }
+
 /* Page not found */
 .missing-page .missing-shell { width: auto; }
 .missing-page .missing-header { display: flex; align-items: center; gap: 0 26px; min-height: 72px; padding: 0 30px; background: var(--bar); color: var(--on-bar); border: 0; }
