@@ -3043,7 +3043,9 @@ footer { display: none; }
     display: block;
     width: auto;
     max-width: 100%;
+    height: auto;
     max-height: 920px;
+    object-fit: contain;
     margin: 0 auto;
     border: 0;
     background: transparent;

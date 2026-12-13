@@ -6,7 +6,7 @@ This register supplements the visible captions and the bibliography. The page it
 
 | File | Use | Source and status |
 | --- | --- | --- |
-| `mani-land-treaty-map-1557-enhanced.png` | Figure IV, Maní Land Treaty Map | Gaspar Antonio Chi, 1557. Source image credited to the Latin American Library, Tulane University. The displayed file has been visually clarified for web presentation; it should not be represented as a substitute for the archival object. |
+| `mani-map-tulane.jpg` | Figure I.IV, Maní Land Treaty Map | Gaspar Antonio Chi, 1557, version of 1596 (the Latin American Library’s exhibit dates this sheet "1596 [1557]"). Photograph by the Latin American Library, Tulane University, 5806 x 7681 px, from exhibits.tulane.edu; cropped to the sheet, 3000 px wide, no other processing. Copyright retained by the library under U.S. law. Replaced the screenshot `mani-land-treaty-map-1557-enhanced.png` on 13 Dec 2026. |
 
 ## Adam Saffin
 
@@ -61,13 +61,13 @@ The two story maps were first published with Knight Lab StoryMapJS (Gabriela Cha
 | `jp/11-sentence-page.jpg` | 12 | Page of the *compulsa*, uploaded as `AGI_MEX_0368_0876.jpg`, from the case team's research files. |
 | `jp/12-san-juan-de-ulua.jpg` | 13 | August Dominus, 2022, via Wikimedia Commons (`Utvrda San Juan de Ulua, Veracruz 2022.jpg`). CC BY-SA 4.0. |
 | `adam/00-record-volume.jpg` | 1 | Photograph of a bound record volume, uploaded as `IMG_0851 (1).jpg`. Photographer and volume not recorded; ask Braden. |
-| `adam/01-farm-plan.jpg` | 2 | Photograph of a plan titled "Plan of Town of Bristol". Source not recorded; ask Braden. |
+| `adam/01-farm-plan.jpg` | none | No longer shown. A photograph, with a pencil on it, of the same plan of Bristol as `09-bristol-woodbury.jpg`, which replaced it at stop 2 on 13 Dec 2026. |
 | `adam/02-state-street.jpg` | 3, 6 | Painting of a Boston street leading to the Town House, uploaded as `Boston Estate.jpg`. Identified 13 Dec 2026 as James Brown Marston, *State Street, 1801*, Massachusetts Historical Society (Artwork 02.007, masshist.org/database/42), by comparison with the Society's online record. Reuse terms should be checked. |
-| `adam/03-boston-1728.jpg` | 4 | William Burgis, plan of Boston dedicated to Governor Burnet, 1728 (the engraving carries the date and a Library of Congress call-number pencil mark). Public domain by age; holding institution not recorded by the authors. |
-| `adam/04-beacon-hill.jpg` | 5 | Print of Beacon Hill with the beacon monument, lettered as from a drawing made on the spot in 1811–12. Source not recorded. |
+| `adam/03-boston-1728.jpg` | 4 | William Burgis, plan of Boston dedicated to Governor Burnet, 1728. Library of Congress (2011589334), via Wikimedia Commons. Public domain. |
+| `adam/04-beacon-hill.jpg` | 5 | *Beacon Hill, from Mt. Vernon St., near the Head of Hancock St.* Lithograph, J. H. Bufford, 1858, from a drawing made on the spot by J. R. Smith in 1811–12. Library of Congress (2002725395), via Wikimedia Commons. Public domain. Cropped to the printed border and title. |
 | `adam/06-long-wharf.jpg` | 7 | Paul Revere, view of British troops landing in Boston in 1768 (named in the print itself). Copy used by the original StoryMap; holding library not recorded. |
 | `adam/07-boston-waterfront.jpg` | 8 | John Carwitham, *A South-East View of the City of Boston in North America*. Yale Center for British Art (B1995.13.7), via Wikimedia Commons, CC0. A sharper copy of the print the author used (his upload was 250 px wide), substituted 21 Nov 2026. |
-| `adam/08-town-house.jpg` | 9, 13 to 21 | Engraving lettered "A S.W. View of the State House in Boston": the brick building of 1712–13, not the first Town House (burned 1711). Uploaded as `Old State House (Boston).png`. Source not recorded. |
+| `adam/08-town-house.jpg` | 9, 13 to 21 | *A S.W. View of the State House in Boston*, signed S. Hill, *Massachusetts Magazine*, July 1793: the brick building of 1712–13, not the first Town House (burned 1711). New York Public Library (Hades-118299-54245), via Wikimedia Commons. Public domain. Cropped to the sheet. |
 | `adam/10-castle-island.jpg` | 11 | Manuscript plan of Castle Island and its fort. Source not recorded. |
 | `adam/21-proposal-1714.jpg` | 22 | Screenshot of printed text giving the 1714 "Proposal of Several Negroes in Boston". Printed source not recorded; ask Braden. |
 
