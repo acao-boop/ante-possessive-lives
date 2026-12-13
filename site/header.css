@@ -1,0 +1,64 @@
+/* Header shared by every page (Andrew, 12 Dec 2026): the boxed wordmark, the menu and a one-line search on deep oxblood. Loaded after combined.css. */
+@font-face { font-family: "Libre Caslon Text"; src: url(fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+:root { --bar: #6b2a33; --on-bar: #fbf7ee; }
+@media screen { :root[data-theme="night"] { --bar: #4a1f26; } }
+
+/* Ante-[possession]: the prefix stands outside the box. */
+.mark { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-bar); text-decoration: none; white-space: nowrap; font: 400 29px/1 "Libre Caslon Text", "Libre Caslon", Georgia, serif; letter-spacing: -.01em; }
+.mark b { margin-left: 5px; padding: 6px 11px 8px; background: #fbf7ee; color: #6b2a33; font-weight: 400; }
+.mark:hover b, .mark:focus-visible b { background: #fff; }
+
+.h-search { position: relative; flex: 0 1 400px; margin: 0; }
+.h-search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.h-search > svg { position: absolute; left: 0; top: 12px; width: 20px; height: 20px; fill: none; stroke: var(--on-bar); stroke-width: 1.7; pointer-events: none; }
+.h-search input { box-sizing: border-box; width: 100%; height: 44px; margin: 0; padding: 0 4px 0 34px; border: 0; border-bottom: 1.5px solid rgba(251,247,238,.8); border-radius: 0; background: none; color: var(--on-bar); font: 17px var(--font-serif); text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
+.h-search input::placeholder { color: #f8e9dd; opacity: 1; }
+.h-search input:focus { outline: 0; border-bottom: 3px solid #fff; }
+.h-search input::-webkit-search-cancel-button { filter: brightness(0) invert(1); }
+#h-results { position: absolute; z-index: 60; top: 52px; right: 0; width: max(100%, min(460px, calc(100vw - 40px))); max-height: min(70vh, 560px); overflow: auto; box-sizing: border-box; padding: 12px 16px; background: #fbf8f0; color: #211b16; border: 1px solid #762e37; }
+#h-results p { margin: 0; font: 15px/1.5 var(--font-serif); color: #5a4d43; }
+#h-results ol { list-style: none; margin: 4px 0 0; padding: 0; }
+#h-results a { display: block; padding: 10px 0; border-top: 1px solid #d9cfbf; color: inherit; text-decoration: none; font: 15px/1.45 var(--font-serif); }
+#h-results a :is(strong, small) { display: block; } #h-results strong { font-size: 17px; font-weight: 500; } #h-results small { font-size: 14px; font-style: italic; }
+#h-results a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
+#h-results mark { background: #ecd9d3; color: inherit; }
+
+/* Reading pages: one bar in place of the name row and the red band. */
+body .site-masthead { display: grid; grid-template-columns: auto minmax(0,1fr) auto minmax(200px, 270px); grid-template-rows: auto; align-items: center; gap: 0 26px; min-height: 72px; padding: 0 30px; background: var(--bar); color: var(--on-bar); border: 0; }
+:root { --masthead: 72px; }
+body .site-masthead .mark { grid-column: 1; grid-row: 1; }
+body .site-masthead .chapter-menu { grid-column: 2; grid-row: 1; width: auto; margin: 0; padding: 0; background: none; border: 0; }
+body .site-masthead .chapter-menu .global-nav { gap: 24px; justify-content: flex-end; min-height: 72px; }
+body .site-masthead .chapter-menu .global-nav a { font-size: 16px; color: inherit; opacity: 1; }
+body .site-masthead > .bookmark-open { grid-column: 3; grid-row: 1; color: inherit; background: none; border: 0; }
+body .site-masthead > .h-search { grid-column: 4; grid-row: 1; width: 100%; }
+body .chapter-menu .chapter-current { color: var(--on-bar) !important; }
+@media (min-width: 901px) and (max-width: 1280px) {
+  :root { --masthead: 112px; }
+  body .site-masthead { grid-template-columns: minmax(0,1fr) auto 320px; min-height: 112px; }
+  body .site-masthead .chapter-menu { grid-column: 1 / -1; grid-row: 2; }
+  body .site-masthead .chapter-menu .global-nav { justify-content: flex-start; min-height: 44px; }
+  body .site-masthead .mark { min-height: 64px; }
+  body .site-masthead > .bookmark-open { grid-column: 2; } body .site-masthead > .h-search { grid-column: 3; }
+}
+@media (max-width: 900px) {
+  /* Name and search scroll away with the page; the contents menu stays. */
+  :root { --masthead: 48px !important; }
+  body .site-masthead { grid-template-columns: minmax(0,1fr) auto; gap: 0 8px; padding: 0 22px; position: sticky; top: -112px; }
+  body .site-masthead .mark { min-height: 60px; height: 60px; }
+  body .site-masthead > .bookmark-open { grid-column: 2; }
+  body .site-masthead > .h-search { grid-column: 1 / -1; grid-row: 2; margin-bottom: 8px; }
+  body .site-masthead .chapter-menu { grid-column: 1 / -1; grid-row: 3; }
+  body .site-masthead .chapter-menu .global-nav { min-height: 0; }
+}
+
+/* Page not found */
+.missing-page .missing-shell { width: auto; }
+.missing-page .missing-header { display: flex; align-items: center; gap: 0 26px; min-height: 72px; padding: 0 30px; background: var(--bar); color: var(--on-bar); border: 0; }
+.missing-page .missing-header .mark { margin-right: auto; }
+.missing-page .missing-header .bookmark-open { color: inherit; background: none; border: 0; order: 1; }
+.missing-page .missing-header .h-search { flex: 0 1 300px; order: 2; }
+.missing-page .missing-main { width: min(1120px, 90%); max-width: none; margin: 0 auto; }
+@media (max-width: 640px) { .missing-page .missing-header { flex-wrap: wrap; padding: 8px 22px 12px; } .missing-page .missing-header .h-search { flex: 1 0 100%; } }
+
+@media print { .h-search, .site-masthead .chapter-menu { display: none !important; } .mark, body .site-masthead { color: #000; background: none; } .mark b { background: none; color: #000; border: 1px solid #000; } }

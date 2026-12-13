@@ -1,0 +1,40 @@
+/* Home page (Andrew, 12 Dec 2026): one photograph carries the menu, search and title. Loaded after header.css. */
+body.landing-page { background: #f5f2e9; color: #211b16; }
+body #title-page { padding: 0; background: none; min-height: 0; overflow: visible; }
+.r-open { position: relative; z-index: 2; isolation: isolate; background: var(--bar); color: var(--on-bar); }
+/* The 1696 record, blurred and tinted: a texture of handwriting, not a text to read. The page itself is one click away, unaltered. */
+.r-ph { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: var(--bar); }
+.r-ph img { position: absolute; left: -1%; top: 0; width: 104%; max-width: none; height: auto; transform: translateY(-36.5%); filter: grayscale(1) blur(4.5px); mix-blend-mode: multiply; opacity: .5; }
+body .r-bar.landing-topline { display: flex; align-items: center; gap: 34px; min-height: 76px; margin: 0; padding: 0 5vw; border: 0; background: none; position: relative; z-index: 4; }
+body .r-bar nav { display: flex; align-items: center; gap: 28px; flex: 1; width: auto !important; min-height: 0; margin: 0; padding: 0; background: none !important; }
+body .r-bar nav > * { position: static !important; width: auto !important; min-height: 44px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; color: inherit !important; font: 17px/1.3 var(--font-serif) !important; letter-spacing: 0; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+body .r-bar nav > *::after { content: none; }
+body .r-bar nav > *:hover { text-decoration: underline; text-underline-offset: 5px; }
+body .r-open :is(a, button):focus-visible { outline-color: #fff !important; }
+.r-title { padding: 30px 5vw 44px; }
+.r-kick { margin: 0 0 6px; font: italic 20px/1.4 var(--font-serif); color: #fbeadd; }
+h1#project-title { margin: 0; color: inherit; font-weight: 500; letter-spacing: -.025em; line-height: 1.02; font-size: clamp(40px, min(6.6vw, 12vh), 124px); }
+h1#project-title span { display: block; white-space: nowrap; }
+.r-sub { margin: 20px 0 0; max-width: 31em; font: clamp(19px, 1.5vw, 25px)/1.45 var(--font-serif); }
+.r-index { --pic: clamp(110px, 16vh, 190px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; margin: 0; padding: 30px 5vw 20px; }
+.r-entry { display: block; color: inherit; text-decoration: none; } .r-entry > span { display: block; }
+.r-pic { position: relative; height: var(--pic); margin-bottom: 14px; overflow: hidden; }
+.r-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A detail of the Maní map, in grey with more contrast to sit beside the two case maps. The whole map is untouched on the theory page. */
+.r-pic.is-mani img { position: absolute; top: 0; left: -6%; width: 112%; max-width: none; height: auto; transform: translateY(-14.2%); filter: grayscale(1) brightness(.92) contrast(1.75); }
+.r-kind { font: italic 17px/1.4 var(--font-serif); color: var(--seal-wax); }
+.r-name { font-size: clamp(28px, 2.2vw, 38px); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; margin: 2px 0 5px; }
+.r-place { font: italic 16px/1.4 var(--font-serif); } .r-desc { font-size: 17px; line-height: 1.5; margin-top: 8px; }
+.r-entry:is(:hover, :focus-visible) .r-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.r-index .index-save-wrapper > .bookmark-action { top: calc(var(--pic) + 5px); right: -10px; background: transparent; }
+.r-index .r-kind, .r-index .r-name { padding-right: 40px; }
+.r-foot { padding: 20px 5vw; } .r-source { margin: 0 0 20px; font-size: 16px; line-height: 1.6; } .r-source a { color: var(--seal-wax); }
+@media (max-width: 1180px) { body .r-bar.landing-topline { gap: 24px; } body .r-bar nav { gap: 20px; } }
+@media (max-width: 980px) { body .r-bar.landing-topline { flex-wrap: wrap; gap: 0 20px; padding: 10px 24px 0; } .mark { flex: 1 0 100%; } .r-bar .h-search { flex: 1 1 260px; } body .r-bar nav { flex: 0 1 auto; } .r-title { padding: 28px 24px 36px; } .r-index { padding: 28px 24px; } .r-foot { padding: 20px 24px; } }
+@media (max-width: 700px) {
+  body .r-bar nav { flex: 1 0 100%; } body .r-bar nav .bookmark-open { margin-left: auto !important; } .r-bar .h-search { flex: 1 0 100%; }
+  h1#project-title { font-size: clamp(34px, 11vw, 72px); } h1#project-title span { white-space: normal; } .r-sub { font-size: 19px; margin-top: 16px; }
+  .r-ph img { width: 235%; left: -105%; transform: translateY(-35%); }
+  .r-index { grid-template-columns: 1fr; gap: 34px; --pic: 150px; }
+}
+@media print { .r-ph, .r-bar nav { display: none !important; } .r-open { background: none; color: #000; } .r-kick { color: #000; } h1#project-title { font-size: 30pt; } }
