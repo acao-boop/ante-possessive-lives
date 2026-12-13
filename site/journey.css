@@ -66,3 +66,5 @@
   .journey.is-live .j-stops { margin: 0; } .journey.is-live .j-stop { padding-top: 20px; }
   .journey.is-live .j-card { width: auto; margin: 0; padding: 0; border: 0; }
 }
+/* A linked stop takes focus for screen readers; its title needs no box round it. */
+.journey h3[tabindex="-1"]:focus-visible { outline: none; }

@@ -65,6 +65,16 @@ const flight = (from, to, size, rho = 1.55) => {
 const flatten = ([lon, lat]) => ({ x: (lon + 180) / 360, y: (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2 });
 const unflatten = ({ x, y }) => [x * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI];
 
+/* Resolves once the map's data is known, without waiting for every tile. The clock runs only
+   while the page is in view: browsers pause drawing in a tab that was opened behind another. */
+const mapData = map => new Promise((done, fail) => {
+  let left = 15; let styled = false; map.once('style.load', () => { styled = true; });
+  const tick = setInterval(() => {
+    if (styled && map.getSource('osm')?.tiles) { clearInterval(tick); done(); return; }
+    if (!document.hidden && (left -= .1) <= 0) { clearInterval(tick); fail(new Error('the map did not load')); }
+  }, 100);
+});
+
 const start = journey => {
   const stops = [...journey.querySelectorAll('.j-stop')];
   const box = journey.querySelector('.j-map');
@@ -323,8 +333,7 @@ const start = journey => {
     const it = new Map({ container: journey.querySelector('.j-gl'), style: STYLE, center: [0, 0], zoom: 8, interactive: false, attributionControl: { compact: false }, fadeDuration: 200, maxPitch: 0 });
     map = it;
     draw();
-    await new Promise((done, fail) => { it.once('load', done); setTimeout(() => fail(new Error('the map did not load')), 15000); });
-    if (!it.getSource('osm')?.tiles) throw new Error('the map data did not load');
+    await mapData(it);
     box.classList.add('is-ready');
   };
   // The map and its data are fetched only for readers who come within two screens of it.
@@ -336,7 +345,7 @@ const start = journey => {
   near.observe(journey);
 };
 
-export { STYLE, flatten, unflatten }; // the home page (home-maps.js) draws the same map
+export { STYLE, flatten, unflatten, mapData }; // the home page (home-maps.js) draws the same map
 
 const canDraw = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
 if (canDraw() && 'ResizeObserver' in window) document.querySelectorAll('.journey').forEach(start);

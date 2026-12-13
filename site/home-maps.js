@@ -1,6 +1,6 @@
 /* Home page: both story maps, open at any stop. Nothing moves unless the visitor moves it.
    The address keeps the view (#adam=9, #adam=9&jp=4), so a stop, or a pair, can be linked to. */
-import { STYLE, flatten, unflatten } from './journey.js?v=20261213b';
+import { STYLE, flatten, unflatten, mapData } from './journey.js?v=20261213c';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = document.querySelector('.d-stage');
@@ -38,18 +38,21 @@ class Pane {
   }
   async map() {
     if (this.gl) return this.ready;
+    this.q('.d-gl').textContent = '';
     this.gl = new lib.Map({ container: this.q('.d-gl'), style: structuredClone(STYLE), center: [-78, 31], zoom: 3, attributionControl: { compact: false }, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0, minZoom: 1.5, maxZoom: 16 });
     this.gl.touchZoomRotate.disableRotation();
     const zoom = new lib.NavigationControl({ showCompass: false }); this.gl.addControl(zoom, 'bottom-left');
     if (this === panes[0]) stage.querySelector('.d-views').append(zoom._container); // beside the words, in one row
-    this.ready = new Promise((done, fail) => { this.gl.once('load', done); setTimeout(() => fail(new Error('the map did not load')), 15000); }).then(() => {
-      if (!this.gl.getSource('osm')?.tiles) throw new Error('the map data did not load');
+    // A click or drag on the map leaves the arrow keys to the stops; someone who tabs to the map can still pan with them.
+    const canvas = this.gl.getCanvas(); canvas.addEventListener('focus', () => { if (stage.classList.contains('is-pointer')) canvas.blur(); });
+    this.gl.on('movestart', e => { if (e.originalEvent) this.moved = true; });
+    this.ready = mapData(this.gl).then(() => {
       const gl = this.gl; const line = (id, filter, paint) => gl.addLayer({ id, type: 'line', source: 'route', filter, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint });
       gl.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       for (const likely of [false, true]) line(`route-${likely}`, ['==', ['get', 'likely'], likely], { 'line-color': '#762e37', 'line-width': 2.25, 'line-opacity': .38, ...(likely ? { 'line-dasharray': [.1, 3] } : {}) });
       for (const likely of [false, true]) line(`here-${likely}`, ['==', ['get', 'to'], -1], { 'line-color': '#9c2f3a', 'line-width': 3.5, ...(likely ? { 'line-dasharray': [.1, 2.4] } : {}) });
       this.el.classList.add('is-ready'); this.drawn = true; this.draw();
-    });
+    }).catch(error => { this.gl?.remove(); this.gl = null; throw error; }); // the next press tries again
     return this.ready;
   }
   /* people: which routes the map carries; one person in a reading view, both on the whole map. */
@@ -70,14 +73,14 @@ class Pane {
       pick.append(new Option(s.date ? `${s.date} · ${s.title}` : s.title, s.i));
     });
   }
-  go(n) { if (!this.who || n < 0 || n >= this.who.stops.length) return; const held = this.q('.d-list').contains(document.activeElement); this.n = n; this.read(); this.draw(); keep(false); if (held) this.q('.d-list [aria-current]').focus({ preventScroll: true }); }
+  go(n) { if (!this.who || n < 0 || n >= this.who.stops.length) return; const held = this.q('.d-list').contains(document.activeElement); this.n = n; this.read(); this.draw(); keep(false); aloud.textContent = this.said; titled(); if (held) this.q('.d-list [aria-current]').focus({ preventScroll: true }); }
   read() {
     if (!this.who) return;
     const { stops, page, name } = this.who; const s = stops[this.n]; const card = this.q('.d-card');
     const copy = document.importNode(s.card, true); copy.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
     const more = document.createElement('p'); const a = document.createElement('a'); more.className = 'd-more'; a.href = `${page}#${s.id}`; a.textContent = `Open in the ${name} case study`; more.append(a); copy.append(more);
     this.q('.d-what').replaceChildren(copy.querySelector('h3')); card.replaceChildren(copy); card.scrollTop = 0; card.setAttribute('aria-label', s.title);
-    this.q('select').value = this.n; this.q('.d-prev').disabled = !this.n; this.q('.d-next').disabled = this.n === stops.length - 1;
+    const said = `${name}, stop ${this.n + 1} of ${stops.length}${s.date ? `, ${s.date}` : ''}: ${s.title}`; this.said = said; this.q('select').value = this.n; this.q('.d-prev').disabled = !this.n; this.q('.d-next').disabled = this.n === stops.length - 1;
     this.q('.d-list').querySelectorAll('button').forEach((b, i) => { if (i === this.n) { b.setAttribute('aria-current', 'true'); const l = this.q('.d-list'); const top = b.offsetTop; if (top < l.scrollTop + 40 || top + b.offsetHeight > l.scrollTop + l.clientHeight - 40) l.scrollTop = top - l.clientHeight / 2; } else b.removeAttribute('aria-current'); });
   }
   draw(fresh) {
@@ -92,11 +95,11 @@ class Pane {
         w.stops.forEach(s => {
           if (!s.at) return; const key = String(s.at);
           if (places[key]) { places[key].stops.push(s.i); return; }
-          const el = document.createElement('button'); el.type = 'button'; el.className = 'd-pin'; el.tabIndex = -1; el.setAttribute('aria-label', s.label);
+          const el = document.createElement('button'); el.type = 'button'; el.className = 'd-pin'; el.tabIndex = -1; el.setAttribute('aria-label', this.who ? s.label : w.name);
           const label = document.createElement('span'); label.textContent = s.label; el.append(label);
           const pin = { w, at: s.at, stops: [s.i], el, mark: new lib.Marker({ element: el, anchor: 'center' }).setLngLat(s.at).addTo(gl) };
-          // Several stops can share a place: each click takes the next of them.
-          el.addEventListener('click', () => { if (!this.who) { view(w.key, { [w.key]: pin.stops[0] }); return; } this.go(pin.stops.find(i => i > this.n) ?? pin.stops[0]); });
+          // On the whole map a dot does what the name does. Within a story, several stops can share a place: each click takes the next of them.
+          el.addEventListener('click', () => { if (!this.who) { view(w.key); return; } this.go(pin.stops.find(i => i > this.n) ?? pin.stops[0]); });
           places[key] = pin; this.pins.push(pin);
         });
         if (!this.who) {
@@ -111,25 +114,28 @@ class Pane {
     const s = this.who?.stops[this.n]; const leg = this.who?.legs.find(l => l.properties.to === this.n);
     for (const likely of [false, true]) gl.setFilter(`here-${likely}`, ['all', ['==', ['get', 'to'], leg ? this.n : -1], ['==', ['get', 'likely'], likely]]);
     this.pins.forEach(p => p.el.classList.toggle('is-here', p.stops.includes(this.n) && !!this.who));
-    const wide = innerWidth > 900; const one = stage.dataset.view !== 'two'; const W = gl.getContainer().clientWidth;
+    const wide = innerWidth > 900; const one = stage.dataset.view !== 'two'; const W = gl.getContainer().clientWidth; const H = gl.getContainer().clientHeight;
     const pad = this.who && wide && one ? { left: this.q('.d-list').offsetWidth, right: this.q('.d-read').offsetWidth + 20, top: 0, bottom: 0 } : { left: 0, right: 0, top: 0, bottom: 0 };
     let to;
     if (s?.at) to = { center: s.at, zoom: s.zoom, padding: pad };
     else {
       const boxes = this.all.map(w => w.box); const all = [[Math.min(...boxes.map(b => b[0][0])), Math.min(...boxes.map(b => b[0][1]))], [Math.max(...boxes.map(b => b[1][0])), Math.max(...boxes.map(b => b[1][1]))]];
-      const room = this.who ? 60 : 30; const extra = this.who || !wide ? { top: 60, bottom: 50, left: 0, right: 0 } : { top: 70, bottom: 70, left: W * .36, right: 250 };
+      const room = this.who ? 60 : 30; const extra = this.who || !wide ? { top: Math.min(60, H * .25), bottom: Math.min(50, H * .2), left: 0, right: 0 } : { top: 70, bottom: 70, left: W * .36, right: 250 };
       gl.setPadding({ left: 0, right: 0, top: 0, bottom: 0 });
-      const c = gl.cameraForBounds(all, { padding: { left: pad.left + extra.left + room, right: pad.right + extra.right + room, top: extra.top, bottom: extra.bottom + (wide ? 50 : 0) }, maxZoom: 11 });
+      const c = gl.cameraForBounds(all, { padding: 0, maxZoom: 11, ...(H < 120 ? {} : { padding: { left: pad.left + extra.left + room, right: pad.right + extra.right + room, top: extra.top, bottom: extra.bottom + (wide ? 50 : 0) } }) }) || { center: gl.getCenter(), zoom: gl.getZoom() };
       to = { center: c.center, zoom: c.zoom, padding: { left: 0, right: 0, top: 0, bottom: 0 } };
     }
     if (still.matches || !this.placed) gl.jumpTo(to); else gl.flyTo({ ...to, speed: 1.1, curve: 1.5, maxDuration: 4200, essential: true });
-    this.placed = true;
+    this.placed = true; this.moved = false;
   }
 }
 
 const panes = [...document.querySelectorAll('.d-pane')].map(el => new Pane(el));
 const at = { adam: 0, jp: 0 }; // each person keeps their stop while the visitor looks elsewhere
 const now = () => stage.dataset.view;
+const aloud = document.createElement('p'); aloud.className = 'd-aloud'; aloud.setAttribute('aria-live', 'polite'); stage.append(aloud);
+const called = document.title;
+const titled = () => { document.title = now() === 'open' ? called : `${panes.filter((p, i) => p.who && (!i || now() === 'two')).map(p => p.said).join(' / ')} · ${called}`; };
 const keep = push => {
   panes.forEach((p, i) => { if (p.who && (!i || now() === 'two')) at[p.who.key] = p.n; });
   const v = now(); const part = k => `${k}=${at[k] + 1}`;
@@ -140,7 +146,8 @@ const view = (v, set = {}, push = true) => {
   Object.assign(at, set); stage.dataset.view = v;
   stage.querySelectorAll('.d-views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
   panes[0].show(v === 'open' ? [WHO.adam, WHO.jp] : [WHO[v === 'two' ? 'adam' : v]], v === 'open' ? 0 : at[v === 'two' ? 'adam' : v]);
-  if (v === 'two') { panes[1].show([WHO.jp], at.jp); if (lib) panes[1].map().catch(fail); }
+  if (v === 'two') panes[1].show([WHO.jp], at.jp);
+  if (lib) load(); titled();
   if (push) { // the word just pressed leaves the map, so keep the keyboard's place
     (v === 'open' ? stage.querySelector('.d-who, .d-views button:not([aria-pressed="true"])') : panes[0].q(v !== 'two' && innerWidth > 900 ? '.d-list [aria-current]' : 'select'))?.focus({ preventScroll: true });
     keep(true); if (innerWidth <= 900) scrollTo({ top: stage.getBoundingClientRect().top + scrollY, behavior: 'instant' });
@@ -154,20 +161,28 @@ const fromHash = () => {
 };
 stage.querySelectorAll('.d-views button').forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
 addEventListener('popstate', fromHash);
+// Contents and "Skip to content" move down the page; the open stop keeps its address.
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href$="#project-index"], a[href="#maps"]'); if (!a || now() === 'open' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const to = document.querySelector(a.hash); if (!to) return;
+  e.preventDefault(); e.stopImmediatePropagation(); to.tabIndex = -1; to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'start', behavior: 'instant' });
+}, true);
 // Left and right arrows walk the stops when one person is open, for showing it to a room.
 addEventListener('keydown', e => {
   if (!['adam', 'jp'].includes(now()) || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, select, textarea, dialog, .d-gl')) return;
   if (e.key === 'ArrowRight') panes[0].go(panes[0].n + 1); else if (e.key === 'ArrowLeft') panes[0].go(panes[0].n - 1);
 });
-let size = innerWidth; addEventListener('resize', () => { if (innerWidth === size) return; size = innerWidth; panes.forEach(p => { if (p.drawn && p.el.offsetParent) { p.held = null; p.placed = false; p.draw(); } }); });
+let size = innerWidth; addEventListener('resize', () => { if (innerWidth === size) return; const turned = (innerWidth > 900) !== (size > 900); size = innerWidth; panes.forEach(p => { if (p.drawn && p.el.offsetParent) { if (p.moved && !turned) { p.gl.resize(); return; } p.held = null; p.placed = false; p.draw(); } }); });
 // The names are on the map, so until it is drawn (or if it can't be) they are offered as words.
 Object.values(WHO).forEach(w => { const b = document.createElement('button'); b.type = 'button'; b.className = 'd-who-plain'; b.textContent = w.name; b.addEventListener('click', () => view(w.key)); stage.querySelector('.d-views').append(b); });
 // The box round a title is for people using the keyboard, not for a click.
 addEventListener('pointerdown', () => stage.classList.add('is-pointer'), true); addEventListener('keydown', () => stage.classList.remove('is-pointer'), true);
 const slow = setTimeout(() => stage.classList.add('is-slow'), 3000);
 const fail = error => { console.warn('Maps:', error.message); stage.classList.add('is-mapless'); }; // the stops can still be read
+// Each map answers for itself: if the second can't be drawn, the first stays.
+const load = () => {
+  const first = panes[0].map().then(() => { clearTimeout(slow); stage.classList.remove('is-slow', 'is-mapless'); }).catch(fail);
+  if (now() === 'two') first.then(() => panes[0].drawn && panes[1].map()).then(() => panes[1].el.classList.remove('is-bare')).catch(error => { console.warn('Maps:', error.message); panes[1].el.classList.add('is-bare'); });
+};
 if (!fromHash()) view('open', {}, false);
-(async () => {
-  lib = await import('./vendor/maplibre/maplibre-gl.mjs');
-  await panes[0].map(); clearTimeout(slow); stage.classList.remove('is-slow'); if (now() === 'two') await panes[1].map();
-})().catch(fail);
+import('./vendor/maplibre/maplibre-gl.mjs').then(m => { lib = m; load(); }).catch(fail);
