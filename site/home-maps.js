@@ -162,6 +162,8 @@ addEventListener('keydown', e => {
 let size = innerWidth; addEventListener('resize', () => { if (innerWidth === size) return; size = innerWidth; panes.forEach(p => { if (p.drawn && p.el.offsetParent) { p.held = null; p.placed = false; p.draw(); } }); });
 // The names are on the map, so until it is drawn (or if it can't be) they are offered as words.
 Object.values(WHO).forEach(w => { const b = document.createElement('button'); b.type = 'button'; b.className = 'd-who-plain'; b.textContent = w.name; b.addEventListener('click', () => view(w.key)); stage.querySelector('.d-views').append(b); });
+// The box round a title is for people using the keyboard, not for a click.
+addEventListener('pointerdown', () => stage.classList.add('is-pointer'), true); addEventListener('keydown', () => stage.classList.remove('is-pointer'), true);
 const slow = setTimeout(() => stage.classList.add('is-slow'), 3000);
 const fail = error => { console.warn('Maps:', error.message); stage.classList.add('is-mapless'); }; // the stops can still be read
 if (!fromHash()) view('open', {}, false);

@@ -34,7 +34,7 @@ body #title-page { overflow: visible; }
 .d-head button:hover { color: var(--seal-wax); } .d-head button[disabled] { color: var(--ink); opacity: .25; cursor: default; }
 /* Where there is no list, the stop's own title opens one: the select lies over it, unseen. */
 .d-head select { display: none; position: absolute; left: 0; top: 0; width: calc(100% - 104px); height: 100%; opacity: 0; font: 18px var(--font-serif); cursor: pointer; }
-.d-what:has(+ select:hover) h3 { color: var(--seal-wax); } .d-what:has(+ select:focus-visible) { outline: 2px solid #762e37; outline-offset: 6px; }
+.d-what:has(+ select:hover) h3 { color: var(--seal-wax); } .d-stage:not(.is-pointer) .d-what:has(+ select:focus-visible) { outline: 2px solid var(--seal-wax); outline-offset: 6px; }
 .d-card { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 2px 30px 28px; }
 .d-card p { margin: 0 0 14px; color: var(--ink); font: 17.5px/1.58 var(--font-serif); } .d-card figcaption { margin-top: 8px; color: var(--ink-soft); font: 13px/1.55 var(--font-ui); }
 /* Pictures keep their shape, at the size they have on the case pages. */
