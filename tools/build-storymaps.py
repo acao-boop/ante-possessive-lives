@@ -3,7 +3,7 @@
 
 The words come from the team's original KnightLab StoryMapJS files, saved unchanged in
 docs/storymaps/*.published.json. This script copies every headline, paragraph and caption
-from those files. The only edits are the spelling corrections listed in CORRECTIONS
+from those files. The only edits are the corrections (spelling, and facts Andrew approved) listed in CORRECTIONS
 below; each one must match exactly once or the build stops.
 
     python3 tools/build-storymaps.py            # rebuild both pages
@@ -56,6 +56,15 @@ CORRECTIONS = {
         (11, 'text', 'Enriquez', 'Enríquez'),
     ],
     'adam': [
+        # Content corrections (Andrew, 12 Dec 2026).
+        # Long Wharf was built from 1710 (National Park Service), so the stop names Boston's wharves.
+        (6, 'headline', 'Long Wharf', "Boston's Wharves"),
+        (6, 'text', 'Long Wharf, extending nearly half a mile into Boston Harbor, was a hub of trade', "Boston's wharves were hubs of trade"),
+        (6, 'text', 'it offered a further pocket', 'they offered a further pocket'),
+        # Addington became chief justice on 30 June 1702; in October 1701 he was the province's secretary (Goodell).
+        (10, 'text', 'Chief Justice Isaac Addington', "Isaac Addington, the province's secretary,"),
+        # Sewall became chief justice in 1717/18; the record of 2 November 1703 lists him with three other justices (Goodell).
+        (19, 'text', 'now sitting as Chief Justice', 'among the justices'),
         (13, 'headline', 'First boston town house (may 8, 1703)', 'First Boston Town House (May 8, 1703)'),
         (14, 'headline', 'First boston town house (may 26th, 1703)', 'First Boston Town House (May 26th, 1703)'),
         (15, 'headline', 'First boston town house (June 1st, 1703)', 'First Boston Town House (June 1st, 1703)'),
@@ -99,7 +108,8 @@ IMAGES = {
         3: dict(file='03-boston-1728.jpg', alt='Engraved plan of Boston in 1728, showing the Common, Beacon Hill, the Mill Pond and Long Wharf.'),
         4: dict(file='04-beacon-hill.jpg', alt='Print of Beacon Hill partly dug away, with the beacon monument on its summit.'),
         5: dict(file='02-state-street.jpg', alt='Painting of a Boston street lined with brick buildings, leading to the Town House.'),
-        6: dict(file='06-long-wharf.jpg', alt='Engraved view of Boston from the harbour, with Long Wharf reaching out among ships.'),
+        6: dict(file='06-long-wharf.jpg', alt='Engraved view of Boston from the harbour, with Long Wharf reaching out among ships.',
+                credit='Paul Revere’s view of British troops landing in Boston in 1768. Long Wharf, reaching toward the ships, was built from 1710.'),
         7: dict(file='07-boston-waterfront.jpg', alt='Coloured view of Boston’s waterfront from the south-east, with ships in the harbour.',
                 credit='John Carwitham, A South-East View of the City of Boston in North America. Yale Center for British Art, via Wikimedia Commons. CC0.'),
         8: dict(file='08-town-house.jpg', alt='Engraving of the Town House in Boston, seen from the street.'),
@@ -170,7 +180,7 @@ MAPS = {
             'beacon-hill': dict(lat=42.35778, lon=-71.07028, label=('Beacon Hill', 8, -7, 'start')),
             'saffin': dict(lat=42.35888, lon=-71.056804, label=('Saffin’s Estates', -3, -9, 'end')),
             'town-house': dict(lat=42.35875, lon=-71.057511, label=('Town House', -6, 15, 'end')),
-            'long-wharf': dict(lat=42.360004, lon=-71.049485, label=('Long Wharf', 6, -9, 'end')),
+            'long-wharf': dict(lat=42.360004, lon=-71.049485, label=('Wharves', 6, -9, 'end')),
             'waterfront': dict(lat=42.35789, lon=-71.05134, label=('Waterfront', 8, 13, 'start')),
         },
         stops={0: ('region', None), 1: ('region', 'boundfield'), 2: ('town', 'saffin'), 3: ('town', 'common'), 4: ('town', 'beacon-hill'),
