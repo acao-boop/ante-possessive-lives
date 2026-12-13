@@ -91,7 +91,7 @@ def build():
             node = h2.parent
             while node is not None and not (node.attrs.get('id') and not node.attrs['id'].endswith('-title')):
                 node = node.parent
-            if node is None or node is main or 'side-vocab-stick' in node.classes() or node.attrs['id'].startswith('section-'):
+            if node is None or node is main or 'side-vocab-stick' in node.classes() or node.attrs['id'].startswith('section-') or node.attrs['id'] == 'maps':  # the home page's maps fill in their own names
                 continue
             ident = node.attrs['id']
             entries.append({'page': page, 'title': clean(h2.text()), 'path': f'{path}#{ident}',

@@ -336,5 +336,7 @@ const start = journey => {
   near.observe(journey);
 };
 
+export { STYLE, flatten, unflatten }; // the home page (home-maps.js) draws the same map
+
 const canDraw = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
 if (canDraw() && 'ResizeObserver' in window) document.querySelectorAll('.journey').forEach(start);

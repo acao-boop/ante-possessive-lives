@@ -1,10 +1,7 @@
-/* Home page (Andrew, 12 Dec 2026): one photograph carries the menu, search and title. Loaded after header.css. */
+/* Home page: menu and search, the title, the three entries. The maps are in home-maps.css. Loaded after header.css. */
 body.landing-page { background: #f5f2e9; color: #211b16; }
 body #title-page { padding: 0; background: none; min-height: 0; overflow: visible; }
 .r-open { position: relative; z-index: 2; isolation: isolate; background: var(--bar); color: var(--on-bar); }
-/* The 1696 record, blurred and tinted: a texture of handwriting, not a text to read. The page itself is one click away, unaltered. */
-.r-ph { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: var(--bar); }
-.r-ph img { position: absolute; left: -1%; top: 0; width: 104%; max-width: none; height: auto; transform: translateY(-36.5%); filter: grayscale(1) blur(4.5px); mix-blend-mode: multiply; opacity: .5; }
 body .r-bar.landing-topline { display: flex; align-items: center; gap: 34px; min-height: 76px; margin: 0; padding: 0 5vw; border: 0; background: none; position: relative; z-index: 4; }
 body .r-bar nav { display: flex; align-items: center; gap: 28px; flex: 1; width: auto !important; min-height: 0; margin: 0; padding: 0; background: none !important; }
 body .r-bar nav > * { position: static !important; width: auto !important; min-height: 44px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; color: inherit !important; font: 17px/1.3 var(--font-serif) !important; letter-spacing: 0; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
@@ -34,7 +31,6 @@ h1#project-title span { display: block; white-space: nowrap; }
 @media (max-width: 700px) {
   body .r-bar nav { flex: 1 0 100%; } body .r-bar nav .bookmark-open { margin-left: auto !important; } .r-bar .h-search { flex: 1 0 100%; }
   h1#project-title { font-size: clamp(34px, 11vw, 72px); } h1#project-title span { white-space: normal; } .r-sub { font-size: 19px; margin-top: 16px; }
-  .r-ph img { width: 235%; left: -105%; transform: translateY(-35%); }
   .r-index { grid-template-columns: 1fr; gap: 34px; --pic: 150px; }
 }
-@media print { .r-ph, .r-bar nav { display: none !important; } .r-open { background: none; color: #000; } .r-kick { color: #000; } h1#project-title { font-size: 30pt; } }
+@media print { .r-bar nav { display: none !important; } .r-open { background: none; color: #000; } .r-kick { color: #000; } h1#project-title { font-size: 30pt; } }
