@@ -71,7 +71,7 @@
       const row=document.createElement('li'),link=document.createElement('a');
       row.className='saved-place';
       link.href=new URL(`${place.path}${place.id?`#${place.id}`:''}`,base).href;
-      link.append(span('saved-context','Your place'),document.createTextNode(`${place.page} · ${place.label}`));
+      link.append(span('saved-context','Your place'),document.createTextNode(place.label && place.label!==place.page ? `${place.page} · ${place.label}` : place.page));
       link.addEventListener('click',() => dialog.close());
       row.append(link); list.append(row);
     }
@@ -79,8 +79,9 @@
       const row=document.createElement('li'),link=document.createElement('a'),remove=document.createElement('button');
       const chapter=pages.find(([path]) => path===entry.path);
       link.href=new URL(entry.path+(entry.id?`#${entry.id}`:''),base).href;
-      const context=entry.id ? chapter[1] : (['theory.html','adam.html','juan-patricio.html'].includes(entry.path) ? 'Chapter' : 'Page');
-      link.append(span('saved-context',context),document.createTextNode(entry.label));
+      // Only a saved section needs its chapter named above it.
+      if (entry.id) link.append(span('saved-context',chapter[1]));
+      link.append(document.createTextNode(entry.label));
       remove.type='button'; remove.className='bookmark-remove'; remove.textContent='Remove';
       remove.setAttribute('aria-label',`Remove bookmark for ${entry.label}`);
       remove.addEventListener('click',() => { toggle(entry); (list.querySelector('.bookmark-remove') || close).focus(); });
@@ -98,12 +99,21 @@
     body.className='saved-body'; note.className='saved-note'; note.textContent='Kept in this browser only.';
     count=document.createElement('p'); count.className='saved-count'; count.setAttribute('role','status');
     list=document.createElement('ul'); list.className='saved-list';
-    empty=document.createElement('p'); empty.className='saved-empty'; empty.textContent='Bookmark a chapter under Contents on Home, or use “Save my place” while reading.';
+    empty=document.createElement('p'); empty.className='saved-empty'; empty.textContent='Use the bookmark beside a chapter on Home, or “Save my place” while reading.';
     header.append(title,close); body.append(count,list,empty,note); dialog.append(header,body); document.body.append(dialog);
     dialog.addEventListener('close',() => returnFocus?.focus());
     dialog.addEventListener('click',event => { if(event.target===dialog) { const box=dialog.getBoundingClientRect(); if(event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom) dialog.close(); } });
     document.querySelectorAll('.bookmark-open').forEach(button => button.setAttribute('aria-controls',dialog.id));
   };
+  // The list hangs from the Saved button instead of covering the page.
+  const placePanel = () => {
+    if (!dialog?.open || !returnFocus) return;
+    const button=returnFocus.getBoundingClientRect(),gap=12,top=Math.max(gap,button.bottom+6);
+    dialog.style.top=`${top}px`;
+    dialog.style.left=`${Math.max(gap,Math.min(button.left,document.documentElement.clientWidth-dialog.offsetWidth-gap))}px`;
+    dialog.style.maxHeight=`${Math.max(220,innerHeight-top-gap)}px`;
+  };
+  addEventListener('resize',placePanel);
   const header=document.querySelector('.site-masthead,.landing-topline nav,.missing-header');
   if (header) {
     const open=document.createElement('button'); open.type='button'; open.className='bookmark-open';
@@ -111,7 +121,7 @@
     open.append(icon(),span('bookmark-label','Saved'),span('bookmark-count',''));
     // Saved reading sits before Search in both reading order and tab order.
     const find=header.querySelector(':scope > .site-find'); if(find) find.before(open); else header.append(open);
-    open.addEventListener('click',() => { if(!dialog) buildDialog(); returnFocus=open; saved=load(); render(); dialog.showModal(); });
+    open.addEventListener('click',() => { if(!dialog) buildDialog(); returnFocus=open; saved=load(); render(); dialog.showModal(); placePanel(); });
   }
   document.querySelectorAll('[data-bookmark-path]').forEach(button => {
     const entry={path:button.dataset.bookmarkPath,id:'',label:button.dataset.bookmarkLabel};

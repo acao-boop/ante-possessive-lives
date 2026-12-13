@@ -103,27 +103,31 @@
 .bookmark-open svg, .bookmark-action svg { flex-shrink: 0; width: 16px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
 .bookmark-open:hover, .bookmark-action:hover, .bookmark-action[aria-pressed="true"] { color: var(--seal-wax); }
 .bookmark-action[aria-pressed="true"] svg { fill: var(--seal-wax); stroke: var(--seal-wax); }
-.bookmark-count { color: var(--seal-wax); font-size: 10px; }
+/* On the oxblood bar the number takes the bar's own pale colour. */
+html body .bookmark-count { color: inherit; font-size: 14px; }
 .bookmark-open[hidden], .bookmark-action[hidden] { display: none !important; }
 .study-panel .bookmark-action { padding-right: 0; }
 .linked-heading > .bookmark-action { margin-left: 4px; flex-shrink: 0; }
 .linked-heading > .section-link { margin-left: auto; }
 .linked-heading > .bookmark-action .bookmark-label { display: none; }
-.saved-sections { width: min(640px,calc(100vw - 32px)); max-width: none; max-height: 86svh; margin: 7svh auto; padding: 0; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 20px 80px #171c1933; }
-.saved-sections::backdrop { background: #23261fd9; }
+.saved-sections { width: min(380px,calc(100vw - 24px)); max-width: none; margin: 0; padding: 0; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 12px 40px #171c1938; }
+.saved-sections::backdrop { background: transparent; }
 .saved-sections[open] { display: flex; flex-direction: column; }
-.saved-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 25px; border-bottom: 1px solid var(--rule); }
-.saved-header h2 { margin: 0; font: 400 31px/1.2 var(--font-serif); }
-.saved-close, .bookmark-remove { min-height: 44px; padding: 6px 0; border: 0; background: transparent; color: var(--ink-soft); cursor: pointer; font: 13px var(--font-serif); }
-.saved-body { overflow-y: auto; padding: 20px 25px 26px; }
-.saved-note, .saved-count, .saved-empty { color: var(--ink-soft); font-size: 14px; line-height: 1.65; }
-.saved-count { margin-top: 0; color: var(--seal-wax); font-size: 12px; }
+.saved-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 22px 6px; }
+html body .saved-header h2 { margin: 0; font: 500 23px/1.2 var(--font-serif); }
+html body :is(.saved-close, .saved-list .bookmark-remove) { min-height: 44px; padding: 6px 0; border: 0; background: transparent; color: var(--ink-soft); cursor: pointer; font: 16px var(--font-serif); }
+html body :is(.saved-close, .saved-list .bookmark-remove):hover { color: var(--seal-wax); text-decoration: underline; text-underline-offset: 4px; }
+.saved-body { overflow-y: auto; padding: 0 22px 16px; }
+html body :is(.saved-note, .saved-empty) { margin: 0; color: var(--ink-soft); font-size: 16px; line-height: 1.5; }
+html body .saved-note { padding-top: 12px; border-top: 1px solid var(--rule); font-style: italic; }
+html body .saved-empty { padding-bottom: 14px; }
+/* The list shows its own length; the count is kept for screen readers. */
+.saved-count { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .saved-list { list-style: none; padding: 0; margin: 0; }
-.saved-list li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; align-items: center; padding: 16px 0; border-top: 1px solid var(--rule); }
-.saved-list a { color: var(--ink); text-decoration: none; font-size: 21px; line-height: 1.3; }
+.saved-list li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 18px; align-items: center; min-height: 54px; padding: 6px 0; border-top: 1px solid var(--rule); }
+html body .saved-list a { display: block; padding: 6px 0; color: var(--ink); text-decoration: none; font-size: 20px; line-height: 1.3; }
 .saved-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.saved-context { display: block; margin-bottom: 5px; color: var(--seal-wax); font-size: 11px; }
-.saved-list .bookmark-remove { font-size: 12px; }
+html body .saved-context { display: block; margin-bottom: 2px; color: var(--seal-wax); font: italic 16px/1.3 var(--font-serif); }
 body:has(.saved-sections[open]) { overflow: hidden; }
 
 @media (max-width: 1100px) and (min-width: 901px) { .chapter-menu .global-nav { gap: 25px; } }
@@ -175,9 +179,6 @@ body:has(.saved-sections[open]) { overflow: hidden; }
   .chapter-source-plate { margin: 26px 0 0; }
   .chapter-source-art { height: 150px; padding: 20px; }
   .chapter-source-plate figcaption { font-size: 11px; }
-  .saved-sections { width: calc(100vw - 16px); max-height: calc(100svh - 16px); margin: 8px auto; }
-  .saved-header, .saved-body { padding-inline: 20px; }
-  .saved-header h2 { font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .study-image-link img, .study-title, .bookmark-label, .global-nav a::after, .landing-topline nav > a::after, .nav-group li a { transition: none !important; }
