@@ -65,7 +65,7 @@ The two story maps were first published with Knight Lab StoryMapJS (Gabriela Cha
 | `adam/02-state-street.jpg` | 3, 6 | Painting of a Boston street leading to the Town House, uploaded as `Boston Estate.jpg`. Source not recorded. |
 | `adam/03-boston-1728.jpg` | 4 | William Burgis, plan of Boston dedicated to Governor Burnet, 1728 (the engraving carries the date and a Library of Congress call-number pencil mark). Public domain by age; holding institution not recorded by the authors. |
 | `adam/04-beacon-hill.jpg` | 5 | Nineteenth-century print of Beacon Hill with the beacon monument. Source not recorded. |
-| `adam/06-long-wharf.jpg` | 7 | Eighteenth-century engraved view of Boston and Long Wharf. Source not recorded. |
+| `adam/06-long-wharf.jpg` | 7 | Paul Revere, view of British troops landing in Boston in 1768 (named in the print itself). Copy used by the original StoryMap; holding library not recorded. |
 | `adam/07-boston-waterfront.jpg` | 8 | John Carwitham, *A South-East View of the City of Boston in North America*. Yale Center for British Art (B1995.13.7), via Wikimedia Commons, CC0. A sharper copy of the print the author used (his upload was 250 px wide), substituted 21 Nov 2026. |
 | `adam/08-town-house.jpg` | 9, 13 to 21 | Engraving of the Town House, uploaded as `Old State House (Boston).png`. Source not recorded. |
 | `adam/10-castle-island.jpg` | 11 | Manuscript plan of Castle Island and its fort. Source not recorded. |
