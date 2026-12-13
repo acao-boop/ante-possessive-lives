@@ -65,6 +65,20 @@ CORRECTIONS = {
         (10, 'text', 'Chief Justice Isaac Addington', "Isaac Addington, the province's secretary,"),
         # Sewall became chief justice in 1717/18; the record of 2 November 1703 lists him with three other justices (Goodell).
         (19, 'text', 'now sitting as Chief Justice', 'among the justices'),
+        # Dates (Andrew, 12 Dec 2026): the deed is of 26 June 1694, its seven years end 25 March 1701; Goodell dates the refusal to March 1701 and the first court term to May 1701.
+        (2, 'headline', '(March 25, 1700)', '(March 25, 1701)'),
+        (3, 'headline', '(Late March 1700)', '(Late March 1701)'),
+        (4, 'headline', '(Late March 1700)', '(Late March 1701)'),
+        (5, 'headline', '(Late March 1700)', '(Late March 1701)'),
+        (6, 'headline', '(Late March 1700)', '(Late March 1701)'),
+        (7, 'headline', '(Late March 1700)', '(Late March 1701)'),
+        (8, 'headline', '(May 1700)', '(May 1701)'),
+        (9, 'text', '1693 manumission agreement', '1694 manumission agreement'),
+        # Goodell: that Adam's case prompted Sewall's pamphlet is "not positively certain".
+        (19, 'text', 'Sewall had penned', 'Sewall had published'),
+        (19, 'text', "in response to Adam's case, a pamphlet", 'in 1700, a pamphlet'),
+        # The men offered to be bound so that she would not become chargeable; the Selectmen disallowed it, 23 March 1713/14 (Goodell; Kazanjian, Social Text 157, 1).
+        (21, 'text', 'a Black woman who had become "chargeable" to the town.', 'a Black woman, so that she would never be "chargeable" to the town in sickness or disaster; the Selectmen refused.'),
         (13, 'headline', 'First boston town house (may 8, 1703)', 'First Boston Town House (May 8, 1703)'),
         (14, 'headline', 'First boston town house (may 26th, 1703)', 'First Boston Town House (May 26th, 1703)'),
         (15, 'headline', 'First boston town house (June 1st, 1703)', 'First Boston Town House (June 1st, 1703)'),
