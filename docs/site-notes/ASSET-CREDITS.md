@@ -16,7 +16,7 @@ This register supplements the visible captions and the bibliography. The page it
 | `adam-new-england-map-1677.jpg` | Figure 2.2, regional context | John Foster, *A Map of New-England*, Boston, 1677. Norman B. Leventhal Map & Education Center, Boston Public Library (call number G3720 1677.F77), via Wikimedia Commons, CC BY 2.0. Display copy, 1800 px. Replaced the 2007 Wikimedia “Plymouth Colony” map on 21 Nov 2026 (Andrew: period sources, no modern or drawn maps). |
 | `adam-colonial-new-england-map.jpg` | Figure 2.4, left comparison map | “[Map of eastern Massachusetts and vicinity],” 1711, Norman B. Leventhal Map & Education Center, Boston Public Library, via Wikimedia Commons, CC BY 2.0. |
 | `adam-indigenous-territories-map.jpg` | Figure 2.4, right comparison map | Adapted from Lisa Brooks and Jenny Davis, “Map 1. The Indigenous Northeast: A Network of Waterways,” in *The Common Pot* (2008). Reading-derived image; reuse should be reassessed if the project moves beyond its present scholarly and educational context. |
-| `new-england-map-banner.jpg` | Landing-page Adam card | Crop from the Adam case team’s research files, used as contextual page artwork. The original scan-level source was not preserved. |
+| `display/new-england-1677-detail.webp` | Landing-page Adam card | Detail of `adam-new-england-map-1677.jpg` (John Foster, 1677; see its row), cropped; shown in grey by the page. CC BY 2.0. Replaced `new-england-map-banner.jpg`, a modern drawn map with no recorded source, which is no longer shown. |
 
 ## Juan Patricio
 
@@ -26,7 +26,7 @@ This register supplements the visible captions and the bibliography. The page it
 | `juan-patricio-map-historical.webp` | Figure 3.2, historical slider layer | Detail from Antonio Espinosa’s circa 1910 map of the Yucatán Peninsula, as credited on the page. |
 | `juan-patricio-map-modern.webp` | Figure 3.2, contemporary slider layer | Contemporary Google Maps view, as credited on the page. Platform terms and reuse status should be checked before republishing the asset in another context. |
 | `juan-patricio-hero.jpg` | Juan Patricio page artwork | Image from the Juan Patricio case team’s research files, associated with the 1696 *compulsa* held in the Archivo General de Indias. |
-| `yucatan-map-banner.jpg` | Landing-page Juan Patricio card | Crop from the Juan Patricio case team’s research files, used as contextual page artwork. The original scan-level source was not preserved. |
+| `display/yucatan-espinosa-detail.webp` | Landing-page Juan Patricio card | Detail of `juan-patricio-map-historical.webp` (Antonio Espinosa, ca. 1910; see its row), cropped; shown in grey by the page. Replaced `yucatan-map-banner.jpg`, a modern drawn map with no recorded source, which is no longer shown. |
 
 ## Contributor portraits
 
