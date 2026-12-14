@@ -50,18 +50,18 @@ The two story maps were first published with Knight Lab StoryMapJS (Gabriela Cha
 | --- | --- | --- |
 | `jp/00-sealed-paper.jpg` | 1 | Authors' caption: "Image from Yucatán Court Files." Screenshot from the case team's research files; no scan identifier recorded. |
 | `jp/01-santo-domingo-1665.jpg` | 2 | Johannes Vingboons, bird's-eye view of Santo Domingo, c. 1665. Nationaal Archief, Atlas of Mutual Heritage (AMH-6754-NA), via Wikimedia Commons. Public domain. |
-| `jp/02-yucatan-map.jpg` | 3 | Screenshot of a printed map of the Yucatán Peninsula from an online viewer. Source not recorded by the authors; it resembles the Espinosa map used in Figure III.II but this is not confirmed. |
-| `jp/03-tahmek-city-hall.jpg` | 4 | Photograph, uploaded as `IMG_4055.jpeg`. Photographer not recorded; ask Gabriela. |
+| `jp/02-yucatan-1878.jpg` | 3 | Joaquín Hübbe and Andrés Aznar Pérez, revised by C. Hermann Berendt, *Mapa de la Península de Yucatán* (Mérida: B. Aznar Pérez y Ca., 1878). Leventhal Map & Education Center, Boston Public Library (ark:/50959/4m90fj51b). No known copyright restrictions. Crop of the library scan to exactly the area of the author's screenshot (feature match, 671 of 695 points), substituted 14 Dec 2026. |
+| `jp/03-tahmek-city-hall.jpg` | 4 | Photograph, `IMG_4055.jpeg`, iPhone XR, taken 6 March 2024 (its own data); one of the 2024 Tahmek set in Professor Kazanjian's Drive. Photographer not recorded. |
 | `jp/04-hacienda.jpg` | 5 | Paul Alexander Bartlett, pen-and-ink drawing captioned "Hacienda de Teya, Yucatán: residence. 1700." in *The Haciendas of Mexico: An Artist's Record* (University Press of Colorado, 1990); Project Gutenberg ebook 48053, whose copyright note gives CC BY-NC-ND 4.0. The authors' copy came through Geo-Mexico. Use it whole and unaltered. |
 | `jp/05-entiende-el-perro.jpg` | 6 | Authors' credit: "Yucatán Court Documents". Screenshot of three lines of the *compulsa*. |
-| `jp/06-highway.jpg` | 7 | Screenshot of a road view, source not recorded (it looks like an online street-view service). Reuse status should be checked. |
-| `jp/07-tahmek-church.jpg` | 8 | Screenshot of the parish church of Tahmek, source not recorded. Reuse status should be checked. |
+| `jp/06-highway-180.jpg` | 7 | Eternalsleeper, 6 Jan 2007, Highway 180 from Mérida toward Cancún, via Wikimedia Commons (`MX 180 toward Cancun.jpg`). Public domain. Replaced on 14 Dec 2026 a street-view style screenshot with no recorded source. |
+| `jp/07-tahmek-church-2021.jpg` | 8 | Sharon Hahn Darlin, 17 April 2021, via Wikimedia Commons (`Parroquia de San Lorenzo, Tahmek, Yucatan, Mexico, 17 Abril 2021.jpg`). CC BY 2.0. Replaced on 14 Dec 2026 a screenshot of the same front with no recorded source. |
 | `jp/08-tahmek-church-street.jpg` | 9 | Sharon Hahn Darlin, 2021, via Wikimedia Commons (`Parroquia de San Lorenzo, Tahmek, Yucatan, Mexico - Marzo 2021.jpg`). CC BY 2.0. |
 | `jp/09-barrio-de-santiago.jpg` | 10 | Inri, 2012, via Wikimedia Commons (`Parque del barrio de Santiago, Mérida, Yucatán (01).JPG`). CC0. |
 | `jp/10-court-page.jpg` | 11 | Page of the *compulsa*, uploaded as `AGI_MEX_0368_0005.jpg`, from the case team's research files. |
 | `jp/11-sentence-page.jpg` | 12 | Page of the *compulsa*, uploaded as `AGI_MEX_0368_0876.jpg`, from the case team's research files. |
 | `jp/12-san-juan-de-ulua.jpg` | 13 | August Dominus, 2022, via Wikimedia Commons (`Utvrda San Juan de Ulua, Veracruz 2022.jpg`). CC BY-SA 4.0. |
-| `adam/00-record-volume.jpg` | 1 | Photograph of a bound record volume, uploaded as `IMG_0851 (1).jpg`. Photographer and volume not recorded; ask Braden. |
+| `adam/00-record-volume.jpg` | 1 | Spine reads "58, Court Files Suffolk, 5739 to 5877, May 1703 to Oct. 17[03]": Suffolk Court Files, vol. 58, Massachusetts Archives. Last digit worn. Uploaded as `IMG_0851 (1).jpg`; photographer not recorded. |
 | `adam/01-farm-plan.jpg` | none | No longer shown. A photograph, with a pencil on it, of the same plan of Bristol as `09-bristol-woodbury.jpg`, which replaced it at stop 2 on 13 Dec 2026. |
 | `adam/02-state-street.jpg` | 3, 6 | Painting of a Boston street leading to the Town House, uploaded as `Boston Estate.jpg`. Identified 13 Dec 2026 as James Brown Marston, *State Street, 1801*, Massachusetts Historical Society (Artwork 02.007, masshist.org/database/42), by comparison with the Society's online record. Reuse terms should be checked. |
 | `adam/03-boston-1728.jpg` | 4 | William Burgis, plan of Boston dedicated to Governor Burnet, 1728. Library of Congress (2011589334), via Wikimedia Commons. Public domain. |
@@ -69,8 +69,8 @@ The two story maps were first published with Knight Lab StoryMapJS (Gabriela Cha
 | `adam/06-long-wharf.jpg` | 7 | Paul Revere, view of British troops landing in Boston in 1768 (named in the print itself). Copy used by the original StoryMap; holding library not recorded. |
 | `adam/07-boston-waterfront.jpg` | 8 | John Carwitham, *A South-East View of the City of Boston in North America*. Yale Center for British Art (B1995.13.7), via Wikimedia Commons, CC0. A sharper copy of the print the author used (his upload was 250 px wide), substituted 21 Nov 2026. |
 | `adam/08-town-house.jpg` | 9, 13 to 21 | *A S.W. View of the State House in Boston*, signed S. Hill, *Massachusetts Magazine*, July 1793: the brick building of 1712–13, not the first Town House (burned 1711). New York Public Library (Hades-118299-54245), via Wikimedia Commons. Public domain. Cropped to the sheet. |
-| `adam/10-castle-island.jpg` | 11 | Manuscript plan of Castle Island and its fort. Source not recorded. |
-| `adam/21-proposal-1714.jpg` | 22 | Screenshot of printed text giving the 1714 "Proposal of Several Negroes in Boston". Printed source not recorded; ask Braden. |
+| `adam/10-castle-island.jpg` | 11 | Wolfgang William Romer, plan of Castle Island, 1705. British Library (companion profiles are Maps K.Top.120.39.b). Matched by eye to Digital Commonwealth commonwealth:hx11z581p: no known copyright restrictions, scan labelled CC BY-NC-SA 4.0. |
+| `adam/21-proposal-register.jpg` | 22 | *New England Historical and Genealogical Register* 31 (January 1877), 115, from the Internet Archive scan. Public domain. Replaced on 14 Dec 2026 a screenshot of the same lines with a yellow highlight. It prints the name "adam Laffin". |
 
 **Replaced:** the picture for Adam stops 10 and 12 (`Bristol.gif`, a plan headed "Bristol circa 1670" showing a castle, the Avon and the Frome) shows Bristol in England. It is replaced by `adam/09-bristol-woodbury.jpg`, a display copy of Samuel Woodbury's plan of Bristol (c. 1690–1730, original in Bristol Town Hall) already used on the Adam page. The original picture remains in the Knight Lab map.
 

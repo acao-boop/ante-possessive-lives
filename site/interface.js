@@ -479,11 +479,13 @@
     const mlaDate = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
     const title = file === 'index.html' ? '' : pages.find(([name]) => name === file)[1];
     const work = `<i>${projectTitle}</i>`;
+    // Each case page is cited under its author (Andrew, 14 Dec 2026).
+    const author = {'adam.html': 'Lipman, Braden. ', 'juan-patricio.html': 'Chavez Hernandez, Gabriela. '}[file] || '';
     // Standard forms: the director in the author position, the university as publisher; the full team is on the About page.
     // Chicago omits the access date because the work carries a publication date; MLA keeps it.
     return title ? [
-      ['Chicago', `“${escapeHTML(title)}.” In ${work}, directed by David Kazanjian. University of Pennsylvania, 2026. ${url}.`],
-      ['MLA', `“${escapeHTML(title)}.” ${work}, directed by David Kazanjian, U of Pennsylvania, 2026, ${bare}. Accessed ${mlaDate}.`]
+      ['Chicago', `${author}“${escapeHTML(title)}.” In ${work}, directed by David Kazanjian. University of Pennsylvania, 2026. ${url}.`],
+      ['MLA', `${author}“${escapeHTML(title)}.” ${work}, directed by David Kazanjian, U of Pennsylvania, 2026, ${bare}. Accessed ${mlaDate}.`]
     ] : [
       ['Chicago', `Kazanjian, David, dir. ${work}. University of Pennsylvania, 2026. ${url}.`],
       ['MLA', `Kazanjian, David, director. ${work}. U of Pennsylvania, 2026, ${bare}. Accessed ${mlaDate}.`]

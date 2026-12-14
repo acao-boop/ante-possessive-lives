@@ -119,27 +119,38 @@ CORRECTIONS = {
 # ---------------------------------------------------------------------------
 IMAGES = {
     'juan-patricio': {
-        0: dict(file='00-sealed-paper.jpg', alt='Stamped seal at the head of a sheet of sealed paper from the court file, marked “seis reales”.'),
+        0: dict(file='00-sealed-paper.jpg', alt='Stamped seal at the head of a sheet of sealed paper from the court file, marked “seis reales”.',
+                credit='Archivo General de Indias, Audiencia de México 368.'),
         1: dict(file='01-santo-domingo-1665.jpg', alt='Painted bird’s-eye view of the walled city of Santo Domingo on its river mouth, about 1665.',
                 credit='Johannes Vingboons, c. 1665. Nationaal Archief, Atlas of Mutual Heritage, via Wikimedia Commons. Public domain.'),
-        2: dict(file='02-yucatan-map.jpg', alt='Detail of a printed map of the northern Yucatán Peninsula showing Mérida, Progreso, Izamal and the roads between towns.'),
-        3: dict(file='03-tahmek-city-hall.jpg', alt='A long red arcaded municipal building in Tahmek under a bright sky.'),
+        # The author's picture was a screenshot of this map in a library's viewer; this is the same area from the library's own scan (14 Dec 2026).
+        2: dict(file='02-yucatan-1878.jpg', alt='Detail of a printed map of the northern Yucatán Peninsula showing Mérida, Progreso, Izamal and the roads between towns.',
+                credit='Joaquín Hübbe, Andrés Aznar Pérez and C. Hermann Berendt, Mapa de la Península de Yucatán, 1878, detail. Norman B. Leventhal Map & Education Center, Boston Public Library.'),
+        3: dict(file='03-tahmek-city-hall.jpg', alt='A long red arcaded municipal building in Tahmek under a bright sky.',
+                credit='Project research photograph, March 2024.'),
         4: dict(file='04-hacienda.jpg', alt='Line drawing of a hacienda with an arcaded front and palm trees.',
                 credit='The Haciendas of Mexico: An Artist’s Record, 1990. gutenberg.org/ebooks/48053. CC BY-NC-ND 4.0.'),
-        5: dict(file='05-entiende-el-perro.jpg', alt='Three lines of handwriting from the court record.'),
-        6: dict(file='06-highway.jpg', alt='A straight two-lane highway running through low green scrub.'),
-        7: dict(file='07-tahmek-church.jpg', alt='The red front of the parish church of Tahmek, with a bell gable above the door.'),
+        5: dict(file='05-entiende-el-perro.jpg', alt='Three lines of handwriting from the court record.',
+                credit='Archivo General de Indias, Audiencia de México 368.'),
+        # The author's two screenshots (highway, church) had no traceable maker; these show the same road and church front (14 Dec 2026).
+        6: dict(file='06-highway-180.jpg', alt='A straight highway through low scrub, with road signs for Cancún, Valladolid, Izamal and Ticopó.',
+                credit='Photograph by Eternalsleeper, 2007, via Wikimedia Commons. Public domain.'),
+        7: dict(file='07-tahmek-church-2021.jpg', alt='The red front of the parish church of Tahmek, with a bell gable above the door.',
+                credit='Photograph by Sharon Hahn Darlin, 2021, via Wikimedia Commons. CC BY 2.0.'),
         8: dict(file='08-tahmek-church-street.jpg', alt='A street in Tahmek leading to the red parish church.',
                 credit='Photograph by Sharon Hahn Darlin, 2021, via Wikimedia Commons. CC BY 2.0.'),
         9: dict(file='09-barrio-de-santiago.jpg', alt='A paved park shaded by trees in the Barrio de Santiago, Mérida.',
                 credit='Photograph by Inri, 2012, via Wikimedia Commons. CC0.'),
-        10: dict(file='10-court-page.jpg', alt='A handwritten page from the court record, with a stamped seal at the top.'),
-        11: dict(file='11-sentence-page.jpg', alt='A handwritten page from the court record setting out the sentence.'),
+        10: dict(file='10-court-page.jpg', alt='A handwritten page from the court record, with a stamped seal at the top.',
+                 credit='Archivo General de Indias, Audiencia de México 368, image 5.'),
+        11: dict(file='11-sentence-page.jpg', alt='A handwritten page from the court record setting out the sentence.',
+                 credit='Archivo General de Indias, Audiencia de México 368, image 876.'),
         12: dict(file='12-san-juan-de-ulua.jpg', alt='Stone walls and arched passages inside the fortress of San Juan de Ulúa.',
                  credit='Photograph by August Dominus, 2022, via Wikimedia Commons. CC BY-SA 4.0.'),
     },
     'adam': {
-        0: dict(file='00-record-volume.jpg', alt='A large leather-bound record volume lying on a reading-room table.'),
+        0: dict(file='00-record-volume.jpg', alt='A large leather-bound record volume lying on a reading-room table.',
+                credit='Suffolk Court Files, vol. 58, May to October 1703. Massachusetts Archives.'),
         # The author's picture was a photograph of this same plan with a pencil lying on it (Andrew, 13 Dec 2026).
         1: dict(file='09-bristol-woodbury.jpg', alt='Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots.',
                 credit='Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.'),
@@ -160,10 +171,12 @@ IMAGES = {
         # The original picture showed Bristol in England. Replaced with the plan of Bristol already used on this page.
         9: dict(file='09-bristol-woodbury.jpg', alt='Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots.',
                 credit='Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.'),
-        10: dict(file='10-castle-island.jpg', alt='Manuscript plan of Castle Island with its star-shaped fort.'),
+        10: dict(file='10-castle-island.jpg', alt='Manuscript plan of Castle Island with its star-shaped fort.',
+                 credit='Wolfgang William Romer, plan of Castle Island, 1705. British Library.'),
         11: dict(file='09-bristol-woodbury.jpg', alt='Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots.',
                  credit='Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.'),
-        21: dict(file='21-proposal-1714.jpg', alt='Printed text of the 1714 “Proposal of Several Negroes in Boston”, listing Adam Saffin and four other men.'),
+        21: dict(file='21-proposal-register.jpg', alt='Printed text of the 1714 “Proposal of Several Negroes in Boston”, listing Adam Saffin and four other men.',
+                 credit='New England Historical and Genealogical Register 31 (January 1877), 115.'),
     },
 }
 for n in range(12, 21):
@@ -470,6 +483,9 @@ def build(key, coast):
             cap = render_inline(re.sub(r'\s+', ' ', stop['caption']).strip()) if stop['caption'] else ''
             credit = img.get('credit') or stop['credit']
             credit_html = f'<span class="route-credit">{html.escape(curl(credit), quote=False)}</span>' if credit else ''
+            # A caption without a closing stop gets one when a credit follows it.
+            if cap and credit_html and not re.search(r'[.?!][”’]?$', cap):
+                cap = re.sub(r'([”’]?)$', r'.\1', cap, count=1)
             caption = f'<figcaption>{cap}{" " if cap and credit_html else ""}{credit_html}</figcaption>' if (cap or credit_html) else ''
             w, h = img['size']
             out.append(f'<figure><img src="storymap/{pre}/{img["file"]}" alt="{html.escape(img["alt"])}" width="{w}" height="{h}" style="--ar:{w / h:.4f}" loading="lazy" decoding="async"/>{caption}</figure>')
@@ -531,6 +547,8 @@ def check():
             if IMAGES[key].get(n, {}).get('omit') or n not in IMAGES[key]:
                 expect = (expect[0], expect[1], '')
             for label, want, got in zip(('headline', 'text', 'caption'), expect, (head, body, cap)):
+                if label == 'caption':  # the builder adds a closing stop where a credit follows
+                    want, got = (re.sub(r'[.](?=[”"]?$)', '', s) for s in (want, got))
                 if want != got:
                     ok = False
                     print(f'MISMATCH {key} stop {n + 1} {label}\n  original: {want}\n  page:     {got}')
