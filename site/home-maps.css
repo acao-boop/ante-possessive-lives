@@ -80,7 +80,7 @@ body #title-page { overflow: visible; }
   .d-read { position: static; width: auto; max-height: none; } .d-head { padding: 18px 10px 10px 24px; } .d-head h3 { font-size: 25px; }
   .d-stage .d-head select { display: block; } .d-stage .d-head h3::after { content: ""; display: inline-block; width: 13px; height: 8px; margin-left: 12px; vertical-align: 3px; background: currentColor; -webkit-mask: var(--down) center / contain no-repeat; mask: var(--down) center / contain no-repeat; }
   .d-card { overflow: visible; padding: 4px 24px 26px !important; } .d-card p { font-size: 17px; }
-  .d-stage[data-view="two"] .d-card { max-height: 32svh; overflow: auto; }
+  .d-stage[data-view="two"] .d-card { max-height: 32svh; overflow: auto; overscroll-behavior: auto; }
   .d-stage.is-mapless .d-read { width: auto !important; }
 }
 @media print {
@@ -101,3 +101,7 @@ body #title-page { overflow: visible; }
 @media (min-width: 901px) { .d-who.is-adam i { display: none; } .d-who.is-adam b { display: block; } }
 @media (max-width: 900px) { .d-who span { font-size: 15px; margin-top: 3px; } .d-who.is-adam { text-align: right; } }
 @media (max-width: 385px) { .d-who span { font-size: 13px; } }
+/* The stage keeps its layers to itself, so the search results and the Saved list open over it. */
+.d-stage { isolation: isolate; }
+/* A phone held sideways, or a zoomed window: room for both names. */
+@media (max-width: 900px) and (max-height: 620px) { .d-stage[data-view="open"] .d-map { height: 340px; } .d-stage:not([data-view="open"]) .d-map, .d-stage[data-view="two"] .d-map { height: 230px; } }

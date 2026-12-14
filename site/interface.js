@@ -131,7 +131,7 @@
     if (compact.matches && link.closest('.contents-disclosure')) link.closest('details').open = false;
     goToHash(link.hash);
   }));
-  addEventListener('popstate', () => { if (location.hash) goToHash(location.hash, false, false); });
+  addEventListener('popstate', () => { if (leaveViewer()) return; if (location.hash) goToHash(location.hash, false, false); });
   addEventListener('hashchange', () => { if (location.hash) goToHash(location.hash, false, false); });
   if (location.hash) requestAnimationFrame(() => goToHash(location.hash, false, false));
 
@@ -216,20 +216,65 @@
       return saved && pages.some(([name]) => name === saved.path) && /^[\w:-]+$/.test(saved.id) && typeof saved.label === 'string' ? saved : null;
     } catch { return null; }
   };
+  /* A saved place is a section and the paragraph being read in it (its opening words, or its number if
+     the words have changed), or a stop on the story map. "?place" asks the page to go to the paragraph. */
+  const placeUrl = saved => new URL(`${saved.path}${saved.start ? '?place' : ''}#${saved.id}`, base);
+  const readingLine = () => {
+    const foot = el => { const box = el?.getBoundingClientRect(); return box && box.top < innerHeight / 3 && getComputedStyle(el).position === 'sticky' ? box.bottom : 0; };
+    return Math.max(0, foot(document.querySelector('.site-masthead')), foot(document.querySelector('.reading-tools'))) + 40;
+  };
+  const blocksOf = section => [...section.querySelectorAll('p,h2,h3,h4,blockquote,figure,li')].filter(el => !el.closest('.journey,.section-return,.section-sources,.side-vocab-stick,.theory-vocab-stick,.reading-tools') && el.textContent.trim() && el.getClientRects().length);
+  const opening = el => el.textContent.replace(/\s+/g, ' ').trim().slice(0, 60);
+  const currentPlace = () => {
+    const line = readingLine();
+    const page = pages.find(([name]) => name === file)[1];
+    const links = [...document.querySelectorAll('.nav-group li a[href^="#"]')].filter(link => document.getElementById(link.hash.slice(1)));
+    const journey = document.querySelector('.journey.is-live');
+    const trip = journey?.getBoundingClientRect();
+    if (trip && trip.top < line && trip.bottom > innerHeight * .6) {
+      const stop = journey.querySelectorAll('.j-stop')[(parseInt(journey.querySelector('.j-count').textContent.replace(/^\D+/, ''), 10) || 1) - 1];
+      const title = stop.querySelector('h3').cloneNode(true); title.querySelector('.route-stop-date')?.remove();
+      return {path:file, id:stop.id, page, label:`Story Map, ${title.textContent.replace(/\s+/g, ' ').trim()}`};
+    }
+    const link = links.filter(item => document.getElementById(item.hash.slice(1)).getBoundingClientRect().top <= line).pop() || links[0];
+    if (!link) return null;
+    const saved = {path:file, id:link.hash.slice(1), page, label:link.textContent.trim()};
+    const blocks = blocksOf(document.getElementById(saved.id));
+    const block = blocks.findLastIndex?.(el => el.getBoundingClientRect().top <= line) ?? -1;
+    if (block > 0) { saved.block = block; saved.start = opening(blocks[block]); const box = blocks[block].getBoundingClientRect(); saved.part = (line - box.top) / box.height; }
+    return saved;
+  };
+  const returnToPlace = () => {
+    const saved = savedPlace();
+    history.replaceState(null, '', location.pathname + location.hash);
+    if (!saved?.start || saved.path !== file || location.hash !== `#${saved.id}`) return;
+    const blocks = blocksOf(document.getElementById(saved.id));
+    const there = blocks[saved.block];
+    const block = there && opening(there) === saved.start ? there : blocks.find(el => opening(el) === saved.start) || there;
+    if (!block) return;
+    let moved = false;
+    const part = saved.part >= 0 && saved.part < 60 ? saved.part : 0;
+    const go = () => { if (moved) return; const box = block.getBoundingClientRect(); scrollTo({top: box.top + part * box.height + scrollY - readingLine(), behavior: 'instant'}); };
+    ['wheel','touchstart','keydown','pointerdown'].forEach(type => addEventListener(type, () => { moved = true; }, {passive: true, once: true}));
+    // Again once the pictures, fonts and the story map above have taken their height.
+    requestAnimationFrame(() => requestAnimationFrame(go));
+    const settle = () => { go(); setTimeout(go, 400); setTimeout(go, 1200); };
+    if (document.readyState === 'complete') settle(); else addEventListener('load', settle);
+  };
   const refreshResume = () => {
     document.querySelectorAll('.resume-notice').forEach(el => el.remove());
     const saved = savedPlace();
     document.querySelectorAll('.clear-place').forEach(button => { button.hidden = !saved; });
     document.querySelectorAll('.resume-link').forEach(link => {
       link.hidden = !saved;
-      if (saved) { link.href = new URL(`${saved.path}#${saved.id}`, base); link.setAttribute('aria-label', `Continue reading ${saved.page}: ${saved.label}`); }
+      if (saved) { link.href = placeUrl(saved); link.setAttribute('aria-label', `Continue reading ${saved.page}: ${saved.label}`); }
     });
     const topline = document.querySelector('.landing-topline');
     if (!saved || !topline) return;
     const bar = document.createElement('div');
     bar.className = 'resume-notice';
     const link = document.createElement('a');
-    link.href = new URL(`${saved.path}#${saved.id}`, base);
+    link.href = placeUrl(saved);
     link.textContent = `Continue reading: ${saved.page} · ${saved.label}`;
     const clear = document.createElement('button');
     clear.type = 'button'; clear.textContent = 'Clear saved place';
@@ -259,25 +304,24 @@
       tools.querySelector('.reading-status').textContent = `${button.textContent} appearance selected.`;
     }));
     applyTheme();
-    tools.querySelector('.save-place').addEventListener('click', () => {
-      const current = [...document.querySelectorAll('.nav-group li a[href^="#"]')].filter(link => {
-        const section = document.getElementById(link.hash.slice(1));
-        const masthead = document.querySelector('.site-masthead')?.getBoundingClientRect().height || 0;
-        return section && section.getBoundingClientRect().top <= masthead + tools.getBoundingClientRect().height + 40;
-      }).pop() || document.querySelector('.nav-group li a[href^="#"]');
-      if (!current) return;
-      const saved = {path:file, id:current.hash.slice(1), page:pages.find(([name]) => name === file)[1], label:current.textContent.trim()};
+    // The same button waits on the story map's bar and, on phones, in the Contents menu.
+    const bar = document.querySelector('.j-bar');
+    if (bar) { const button = document.createElement('button'); button.type = 'button'; button.className = 'save-place'; button.textContent = 'Save my place'; bar.append(button); }
+    document.addEventListener('click', event => {
+      const button = event.target.closest('.save-place');
+      const saved = button && currentPlace();
+      if (!saved) return;
       const didSave = storage.set('place', JSON.stringify(saved));
       tools.querySelector('.reading-status').textContent = didSave ? `Saved “${saved.label}” on this device.` : 'Your browser could not save a place. You can bookmark this section instead.';
-      const saveButton = tools.querySelector('.save-place');
-      saveButton.textContent = didSave ? 'Place saved' : 'Could not save';
-      setTimeout(() => { saveButton.textContent = 'Save my place'; }, 1800);
+      button.textContent = didSave ? 'Place saved' : 'Could not save';
+      setTimeout(() => { button.textContent = 'Save my place'; }, 1800);
       refreshResume();
     });
     tools.querySelector('.clear-place').addEventListener('click', () => {
       storage.remove('place'); refreshResume(); tools.querySelector('.reading-status').textContent = 'Saved place cleared.';
     });
   }
+  if (location.search === '?place') returnToPlace();
   refreshResume();
 
   if (document.querySelector('.article-shell')) {
@@ -494,7 +538,14 @@
   });
 
   const images = Array.from(document.querySelectorAll('.article-shell img')).filter(img => !img.closest('.comparison-slider,.chapter-source-plate'));
-  let viewer, lastTrigger;
+  let viewer, lastTrigger, viewerEntry = false;
+  // An enlarged picture is one step in the browser's history, so Back closes it and stays on the page.
+  function leaveViewer() {
+    if (!viewerEntry) return false;
+    viewerEntry = false;
+    if (viewer.open) viewer.close();
+    return true;
+  }
   const openImage = (img, trigger) => {
     if (!viewer) {
       viewer = document.createElement('dialog'); viewer.className = 'image-viewer'; viewer.setAttribute('aria-label', 'Archival image viewer');
@@ -506,7 +557,7 @@
         event.target.textContent = enlarged ? 'Fit image −' : 'Zoom in +'; event.target.setAttribute('aria-pressed', String(enlarged));
       });
       viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
-      viewer.addEventListener('close', () => lastTrigger?.focus());
+      viewer.addEventListener('close', () => { if (viewerEntry) history.back(); lastTrigger?.focus({preventScroll: true}); });
     }
     lastTrigger = trigger;
     viewer.querySelector('.viewer-bar p').textContent = img.alt;
@@ -515,6 +566,7 @@
     viewer.querySelector('.viewer-stage').classList.remove('is-zoomed');
     viewer.querySelector('.viewer-stage').scrollTop = 0; viewer.querySelector('.viewer-stage').scrollLeft = 0;
     viewer.querySelector('.viewer-zoom').textContent = 'Zoom in +'; viewer.querySelector('.viewer-zoom').setAttribute('aria-pressed', 'false'); viewer.showModal();
+    if (!viewerEntry) { history.pushState(null, '', location.href); viewerEntry = true; }
   };
   images.forEach(img => {
     const tools = document.createElement('div'); tools.className = 'image-tools';

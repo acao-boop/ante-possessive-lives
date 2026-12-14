@@ -646,7 +646,7 @@ footer { display: none; }
 /* =========================================================
    RESPONSIVE
    ========================================================= */
-@media (max-width: 980px) {
+@media (max-width: 900px) {
     .site-masthead { position: relative; flex-direction: column; gap: 0; }
     .project-mark { min-height: 54px; padding: 0 1rem; border-bottom: 1px solid var(--rule); }
     .global-nav { min-height: 48px; margin: 0; overflow-x: auto; }

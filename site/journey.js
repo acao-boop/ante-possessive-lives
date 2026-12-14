@@ -174,6 +174,7 @@ const start = journey => {
     }
     return 0;
   };
+  let goal = null; // the stop Previous or Next is taking the reader to
   let shown = -1; let p = 0; let before = 0; let running = false;
   const steps = 96;
   let held = { i: 0, part: 0 }; // where the reader is, in terms that survive a change of size
@@ -219,11 +220,13 @@ const start = journey => {
       pin.el.classList.toggle('is-here', resting && p <= data.length - .9 && data[stop].pin === pin);
     });
     if (data[stop].pin) data[stop].pin.date.textContent = data[stop].date;
-    if (stop !== shown) {
-      shown = stop;
-      count.textContent = `Stop ${stop + 1} of ${data.length}`;
-      prev.disabled = stop === 0; next.disabled = stop === data.length - 1;
-    }
+    mark(goal ?? stop);
+  };
+  const mark = stop => {
+    if (stop === shown) return;
+    shown = stop;
+    count.textContent = `Stop ${stop + 1} of ${data.length}`;
+    prev.disabled = stop === 0; next.disabled = stop === data.length - 1;
   };
 
   const frame = now => {
@@ -245,21 +248,27 @@ const start = journey => {
 
   /* ---------- Previous / Next: the same journey, with the page scrolled for you ---------- */
   let ride = 0;
-  const halt = () => { ride += 1; };
+  const halt = event => {
+    if (event?.target.closest?.('.j-prev, .j-next')) return; // another press adds a stop to the ride
+    ride += 1; goal = null;
+  };
   const go = n => {
     n = clamp(n, 0, data.length - 1);
     const k = keys[n];
-    const aim = n && flights[n - 1].same ? k.top - H * .34 : Math.max(0, k.foot - k.top < H * .84 ? k.top - Math.max(H * .08, (H - (k.foot - k.top)) / 2) : k.top - H * .08);
+    const riding = goal !== null;
+    const aim = n && flights[n - 1].same ? k.top - H * .34 : phone.matches && data[n].at ? k.top - H * .58 : // on a phone the card stops below its place on the map
+      Math.max(0, k.foot - k.top < H * .84 ? k.top - Math.max(H * .08, (H - (k.foot - k.top)) / 2) : k.top - H * .08);
     const y0 = scrollY; const y = y0 + aim - depth(); const id = ride += 1;
     if (still.matches) { scrollTo({ top: y, behavior: 'instant' }); return; }
-    const ms = clamp(Math.abs(y - y0) / H * 1500, 600, 5200);
+    goal = n; mark(n); // the count answers the press; the map follows
+    const ms = riding ? clamp(Math.abs(y - y0) / H * 400, 500, 1400) : clamp(Math.abs(y - y0) / H * 900, 500, 2600);
     let t0 = 0;
     const roll = now => {
       if (id !== ride) return;
       t0 ||= now;
       const v = clamp((now - t0) / ms);
       scrollTo({ top: y0 + (y - y0) * (.5 - Math.cos(Math.PI * v) / 2), behavior: 'instant' });
-      if (v < 1) requestAnimationFrame(roll);
+      if (v < 1) requestAnimationFrame(roll); else { goal = null; wake(); }
     };
     requestAnimationFrame(roll);
   };

@@ -30,7 +30,7 @@ class Node:
         for child in self.children:
             if isinstance(child, str):
                 parts.append(child)
-            elif child.tag not in SKIP and 'section-return' not in child.classes():
+            elif child.tag not in SKIP and 'j-stops' not in child.classes() and 'section-return' not in child.classes():
                 parts.append(child.text())
         return ' '.join(parts)
 
@@ -96,6 +96,14 @@ def build():
             ident = node.attrs['id']
             entries.append({'page': page, 'title': clean(h2.text()), 'path': f'{path}#{ident}',
                             'text': clean(node.text()) if path != 'index.html' else '', 'kind': 'Section'})
+        # Stops on the story map: each is its own destination, so the section above leaves their words out.
+        for stop in [n for n in main.walk() if 'j-stop' in n.classes() and n.attrs.get('id')]:
+            head = stop.find(lambda n: n.tag == 'h3')
+            date = head.find(lambda n: 'route-stop-date' in n.classes())
+            when = clean(date.text()) if date else ''
+            words = clean(' '.join(n.text() for n in stop.walk() if n.tag in ('p', 'figcaption')))
+            entries.append({'page': page, 'title': clean(head.text())[len(when):].strip(), 'path': f"{path}#{stop.attrs['id']}",
+                            'text': f'{when}. {words}' if when else words, 'kind': 'Story map stop'})
         # Figures: numbered captions; link to the figure's id, else the section just before it.
         last_id = ''
         for node in main.walk():

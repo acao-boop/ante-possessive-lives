@@ -70,7 +70,7 @@
     if (place) {
       const row=document.createElement('li'),link=document.createElement('a');
       row.className='saved-place';
-      link.href=new URL(`${place.path}${place.id?`#${place.id}`:''}`,base).href;
+      link.href=new URL(`${place.path}${place.start?'?place':''}${place.id?`#${place.id}`:''}`,base).href;
       link.append(span('saved-context','Your place'),document.createTextNode(place.label && place.label!==place.page ? `${place.page} · ${place.label}` : place.page));
       link.addEventListener('click',() => dialog.close());
       row.append(link); list.append(row);
@@ -120,7 +120,7 @@
     open.setAttribute('aria-label','Open saved reading'); open.setAttribute('aria-haspopup','dialog'); open.title='Saved reading';
     open.append(icon(),span('bookmark-label','Saved'),span('bookmark-count',''));
     // Saved reading sits before Search in both reading order and tab order.
-    const find=header.querySelector(':scope > .site-find'); if(find) find.before(open); else header.append(open);
+    const find=header.querySelector(':scope > .site-find'); const search=header.matches('.site-masthead') && header.querySelector(':scope > .h-search'); if(find||search) (find||search).before(open); else header.append(open);
     open.addEventListener('click',() => { if(!dialog) buildDialog(); returnFocus=open; saved=load(); render(); dialog.showModal(); placePanel(); });
   }
   document.querySelectorAll('[data-bookmark-path]').forEach(button => {
@@ -177,11 +177,14 @@
     };
     addEventListener('scroll',() => { if(!ticking) { ticking=true; requestAnimationFrame(update); } },{passive:true});
     compactBand.addEventListener('change',update); update();
-    bandLabel.addEventListener('click',event => {
-      if(!bandLabel.classList.contains('is-section')) return;
-      event.preventDefault(); pageContents.open=true;
-      pageContents.scrollIntoView({block:'start'}); pageContents.querySelector('summary')?.focus({preventScroll:true});
-    });
+    // The bar opens in place, with this page's sections first, so the reader keeps their spot.
+    const menu=document.querySelector('.chapter-menu'), panel=document.createElement('div'), here=document.createElement('nav');
+    panel.className='band-menu'; here.className='band-here'; here.setAttribute('aria-label','On this page');
+    railLinks.forEach(link => { const item=document.createElement('a'); item.href=link.hash; item.textContent=link.textContent.trim(); item.addEventListener('click',() => { menu.open=false; }); here.append(item); });
+    if(document.querySelector('.reading-tools')) { const save=document.createElement('button'); save.type='button'; save.className='save-place'; save.textContent='Save my place'; here.append(save); }
+    menu.querySelector('.global-nav').before(panel); panel.append(here,menu.querySelector('.global-nav'));
+    menu.addEventListener('toggle',() => { if(menu.open && compactBand.matches) here.querySelectorAll('a').forEach((item,i) => item.toggleAttribute('aria-current',railLinks[i].getAttribute('aria-current')==='location')); });
+    document.addEventListener('pointerdown',event => { if(compactBand.matches && menu.open && !menu.contains(event.target)) menu.open=false; });
   }
   refresh();
   addEventListener('storage',event => { if(event.key===key) { saved=load(); refresh(); } });

@@ -441,6 +441,9 @@ def build(key, coast):
     out = [START, f'<div class="journey" data-journey="{pre}">']
     # No drawn maps (Andrew, 21 Nov): the only map is the real one the script adds. These boxes stay empty until then.
     out.append('<div class="j-map"><div class="j-gl" aria-hidden="true"></div><svg class="j-lines" aria-hidden="true"></svg><div class="j-pins" aria-hidden="true"></div></div>')
+    # First in the page, so a keyboard meets Previous, Next and Skip before the pictures; journey.css draws it last.
+    out.append('<div class="j-bar"><button type="button" class="j-prev">Previous</button><p class="j-count" aria-live="polite"></p>'
+               f'<button type="button" class="j-next">Next</button><a class="j-skip" href="#{m["after"]}">Skip the map</a></div>')
     out.append('<ol class="j-stops">')
     last_spot = last_file = None
     for n, stop in enumerate(stops):
@@ -470,9 +473,7 @@ def build(key, coast):
             out.append(f'<figure><img src="storymap/{pre}/{img["file"]}" alt="{html.escape(img["alt"])}" width="{w}" height="{h}" style="--ar:{w / h:.4f}" loading="lazy" decoding="async"/>{caption}</figure>')
         out.append('</div></li>')
         last_spot, last_file = spot, img and img['file']
-    out.append('</ol>')
-    out.append('<div class="j-bar"><button type="button" class="j-prev">Previous</button><p class="j-count" aria-live="polite"></p>'
-               f'<button type="button" class="j-next">Next</button><a class="j-skip" href="#{m["after"]}">Skip the map</a></div></div>')
+    out.append('</ol></div>')
     out.append(END)
     return '\n'.join(out)
 

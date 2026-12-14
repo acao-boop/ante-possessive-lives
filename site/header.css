@@ -69,3 +69,39 @@ body .chapter-menu .chapter-current { color: var(--on-bar) !important; }
 @media (max-width: 640px) { .missing-page .missing-header { flex-wrap: wrap; padding: 8px 22px 12px; } .missing-page .missing-header .h-search { flex: 1 0 100%; } }
 
 @media print { .h-search, .site-masthead .chapter-menu { display: none !important; } .mark, body .site-masthead { color: #000; background: none; } .mark b { background: none; color: #000; border: 1px solid #000; } }
+
+/* Keyboard focus shows in cream on the oxblood bar. */
+body :is(.site-masthead, .missing-header) :is(.mark, .bookmark-open, summary):focus-visible, body .skip-link:focus-visible { outline: 2px solid var(--on-bar) !important; outline-offset: 2px; }
+/* A heading or section reached by a link takes focus for screen readers; it needs no box. */
+body main [tabindex="-1"]:focus-visible { outline: none; }
+
+/* Phones: the Contents bar opens over the page, this page's sections first. */
+.band-menu { display: contents; } .band-here { display: none; }
+@media (max-width: 900px) {
+  body .site-masthead { z-index: 45; }
+  .band-menu { display: block; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100svh - 60px); overflow: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 0 22px 12px; background: var(--bar); box-shadow: 0 14px 24px #28292330; }
+  .band-here { display: block; padding: 4px 0 10px; border-bottom: 1px solid #faf5e980; }
+  .band-here :is(a, button) { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 6px 0; border: 0; border-top: 1px solid #faf5e930; background: none; color: var(--on-bar); font: 16px/1.4 var(--font-serif) !important; text-align: left; text-decoration: none; cursor: pointer; }
+  .band-here a:first-child { border-top: 0; } .band-here a[aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+  .band-here :is(a, button):focus-visible { outline: 2px solid var(--on-bar); outline-offset: -2px; }
+  body .site-masthead .chapter-menu .global-nav { gap: 0; padding: 4px 0 0; }
+  .storymap-fallback a { display: inline !important; }
+  .reading-tools { position: relative !important; top: auto !important; }
+  .j-bar .save-place { display: none; }
+}
+
+/* Reading size: the opening, the map's cards, captions and key terms grow with the article. */
+:root[data-reading-size="large"] { --grow: 1.11; } :root[data-reading-size="larger"] { --grow: 1.22; }
+@media screen {
+  html:is([data-reading-size="large"], [data-reading-size="larger"]) body .article-shell .case-opening { font-size: calc(16px * var(--grow)); }
+  html:is([data-reading-size="large"], [data-reading-size="larger"]) body .article-shell .j-card p { font-size: calc(17px * var(--grow)); }
+  html:is([data-reading-size="large"], [data-reading-size="larger"]) body .article-shell :is(.j-card figcaption, .figure-caption, .theory-figure > figcaption, .figure-source, .map-credit, .vocab-term-label, .vocab-tooltip-definition) { font-size: calc(15px * var(--grow)) !important; }
+  /* The Maní map's credit, at night. */
+  :root[data-theme="night"] .map-credit { color: var(--ink); }
+}
+/* Key terms stacked in one column carry no line between columns. */
+@media (max-width: 640px) { .side-vocab-stick .vocab-term, .theory-vocab-stick .vocab-term { border-right: 0 !important; } }
+.citation-entry { overflow-wrap: anywhere; }
+/* The enlarged picture sits in the middle of the window. */
+.image-viewer { margin: auto; }
+@media print { .badge { display: block; width: max-content; break-after: avoid; } main figure img, main .theory-figure img { max-height: 6.2in !important; width: auto !important; max-width: 100% !important; } h3, .chapter-heading, .vocabulary-heading, .theory-figure-title { break-after: avoid; break-inside: avoid; } h2, h3 { color: #000 !important; } }

@@ -6,7 +6,7 @@
   const input = form.querySelector('input'), panel = form.querySelector('#h-results'), status = panel.querySelector('p'), list = panel.querySelector('ol');
   const fold = t => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let index, run = 0;
-  const load = () => index ||= fetch(new URL('search-index.json?v=20261213f', base)).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => d.entries.map(e => e.kind === 'Key term' ? { ...e, text: e.text.replace(e.title, '').trim().replace(/^(.{1,120}?) Source \1\s*/, '') } : e)).catch(e => { index = null; throw e; });
+  const load = () => index ||= fetch(new URL('search-index.json?v=20261213t', base)).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => d.entries.map(e => e.kind === 'Key term' ? { ...e, text: e.text.replace(e.title, '').trim().replace(/^(.{1,120}?) Source \1\s*/, '') } : e)).catch(e => { index = null; throw e; });
   const close = () => { run++; panel.hidden = true; };
   const marked = (el, text, words) => {
     const at = words.map(w => [fold(text).indexOf(w), w.length]).filter(m => m[0] >= 0).sort((a, b) => a[0] - b[0])[0];
@@ -21,13 +21,13 @@
     if (mine !== run) return;
     const found = entries.map(e => { const t = fold(e.title), all = fold(`${e.page} ${e.title} ${e.text}`);
       return { e, n: words.every(w => all.includes(w)) ? words.reduce((n, w) => n + (t.includes(w) ? 6 : 1), 0) + (t === q ? 20 : 0) : 0 }; }).filter(x => x.n).sort((a, b) => b.n - a.n);
-    list.replaceChildren(...found.slice(0, 8).map(({ e }) => {
+    list.replaceChildren(...found.slice(0, 20).map(({ e }) => {
       const li = document.createElement('li'), a = document.createElement('a'), k = document.createElement('small'), s = document.createElement('strong'), p = document.createElement('span');
       a.href = new URL(e.path, base); k.textContent = e.kind === 'Page' ? 'Page' : `${e.page} · ${e.kind}`; marked(s, e.title, words);
       const at = Math.max(0, Math.min(...words.map(w => { const i = fold(e.text).indexOf(w); return i < 0 ? 1e9 : i; }))); let from = at > 1e8 ? 0 : Math.max(0, at - 40); if (from) from = e.text.indexOf(' ', from) + 1;
       marked(p, (from ? '…' : '') + e.text.slice(from, from + 120) + (e.text.length > from + 120 ? '…' : ''), words);
       a.append(k, s, p); li.append(a); return li; }));
-    status.textContent = found.length ? `${found.length} ${found.length === 1 ? 'result' : 'results'}${found.length > 8 ? ', showing the first 8' : ''}` : 'No matches. Try a name, place, or shorter phrase.';
+    status.textContent = found.length ? `${found.length} ${found.length === 1 ? 'result' : 'results'}${found.length > 20 ? ', showing the first 20' : ''}` : 'No matches. Try a name, place, or shorter phrase.';
     panel.hidden = false; panel.scrollTop = 0;
   };
   input.addEventListener('input', show); input.addEventListener('focus', () => { if (input.value) show(); });

@@ -44,3 +44,5 @@ body .resume-notice button { max-width: none; color: var(--ink-soft); }
 @media (max-width: 980px) { body .resume-notice { padding-inline: 24px; } }
 /* The note at the foot reads at 15px, like the rest of the site's small print. */
 html body .landing-colophon :is(p, span, button, cite) { font-size: 15px; }
+/* Until there is room for both, the note at the foot and its tools take a line each. */
+@media (max-width: 900px) { .landing-colophon { grid-template-columns: minmax(0,1fr); } .colophon-tools { justify-content: flex-start; text-align: left; } }

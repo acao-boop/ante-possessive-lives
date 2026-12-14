@@ -13,7 +13,9 @@
 
 /* The journey leaves the reading column and runs the width of the window, over the side lists and under the site header. */
 .page-patricio #storymap-container, .page-saffin #saffin-storymap { overflow: visible !important; }
-.journey { order: 2; }
+.journey { order: 2; display: flex; flex-direction: column; }
+/* Previous, Next and Skip come first for the keyboard and last to the eye. */
+.journey > .j-stops { order: 1; } .journey > .j-bar { order: 2; }
 .journey.is-live { z-index: 40; width: var(--j-width); margin: 34px 0 40px var(--j-left); }
 .journey.is-live .j-map { display: block; position: sticky; top: var(--j-top, 0px); height: calc(100svh - var(--j-top, 0px)); overflow: hidden; background: #efebdf; z-index: 0; }
 .journey.is-live .j-map.is-cut { animation: j-cut 600ms ease both; }
@@ -65,6 +67,7 @@
   .journey.is-live :is(.j-map, .j-bar, .j-end) { display: none; }
   .journey.is-live .j-stops { margin: 0; } .journey.is-live .j-stop { padding-top: 20px; }
   .journey.is-live .j-card { width: auto; margin: 0; padding: 0; border: 0; }
+  .journey, .journey.is-live { display: block; } .j-card h3 { break-inside: avoid; break-after: avoid; } .j-card h3 + p { break-before: avoid; }
 }
 /* A linked stop takes focus for screen readers; its title needs no box round it. */
 .journey h3[tabindex="-1"]:focus-visible { outline: none; }
