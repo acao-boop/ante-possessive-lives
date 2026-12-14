@@ -103,13 +103,14 @@ class Pane {
           places[key] = pin; this.pins.push(pin);
         });
         if (!this.who) {
-          const el = document.createElement('button'); el.type = 'button'; el.className = `d-who is-${w.key}`; el.textContent = w.name; const about = document.createElement('span'); const [place, when] = w.about.split(' · '); const dot = document.createElement('i'); dot.textContent = ' · '; const date = document.createElement('b'); date.textContent = when; about.append(place, dot, date); el.append(' ', about); el.addEventListener('click', () => view(w.key));
+          const el = document.createElement('button'); el.type = 'button'; el.className = `d-who is-${w.key}`; const name = document.createElement('strong'); name.textContent = w.name; el.append(name); const about = document.createElement('span'); const [place, when] = w.about.split(' · '); const dot = document.createElement('i'); dot.textContent = ' · '; const date = document.createElement('b'); date.textContent = when; about.append(place, dot, date); el.append(' ', about); el.addEventListener('click', () => view(w.key));
           const wide = innerWidth > 900; const boston = w.key === 'adam';
           this.pins.push({ w, stops: [], el, mark: new lib.Marker({ element: el, anchor: boston ? (wide ? 'left' : 'bottom-right') : 'bottom', offset: boston ? (wide ? [18, 0] : [26, -8]) : [0, -10] }).setLngLat(boston ? w.box[1] : w.stops[2].at).addTo(gl) });
         }
       });
     }
     // The opening carries the title and the two names, so other names wait until someone looks closer.
+    for (const id of ['state', 'country']) gl.setLayoutProperty(id, 'visibility', this.who ? 'visible' : 'none'); // the opening shows land and water, not today's borders
     gl.setLayerZoomRange('city', this.who ? 0 : 5.2, 13); gl.setLayerZoomRange('sea', this.who ? 0 : 5.2, 24);
     const s = this.who?.stops[this.n]; const leg = this.who?.legs.find(l => l.properties.to === this.n);
     for (const likely of [false, true]) gl.setFilter(`here-${likely}`, ['all', ['==', ['get', 'to'], leg ? this.n : -1], ['==', ['get', 'likely'], likely]]);
@@ -186,3 +187,22 @@ const load = () => {
 };
 if (!fromHash()) view('open', {}, false);
 import('./vendor/maplibre/maplibre-gl.mjs').then(m => { lib = m; load(); }).catch(fail);
+
+/* The opening: a name and its places light together. */
+const light = key => panes[0].pins.forEach(p => p.el.classList.toggle('is-lit', p.w.key === key));
+for (const [on, off] of [['pointerover', 'pointerout'], ['focusin', 'focusout']]) {
+  stage.addEventListener(on, e => { if (now() !== 'open') return; const el = e.target.closest('.d-who, .d-pin'); const pin = el && panes[0].pins.find(p => p.el === el); if (pin) light(pin.w.key); });
+  stage.addEventListener(off, e => { if (e.target.closest('.d-who, .d-pin')) light(null); });
+}
+/* The word after "Ante-": possession, commons, possessive. Once as the page opens, and again when pointed at. */
+const word = document.querySelector('.h-word'); const swaps = [...word.querySelectorAll('.h-swap i')]; let turning = false;
+const turn = async () => {
+  if (turning || still.matches) return; turning = true;
+  for (let n = 0; n < swaps.length; n += 1) {
+    const was = swaps.findIndex(w => w.classList.contains('is-on'));
+    swaps.forEach((w, i) => { w.classList.toggle('is-on', i === n); w.classList.toggle('is-gone', i === was && i !== n); });
+    if (n < swaps.length - 1) await new Promise(done => setTimeout(done, 1400));
+  }
+  turning = false;
+};
+turn(); word.addEventListener('pointerenter', turn);
