@@ -39,6 +39,8 @@ CORRECTIONS = {
         (2, 'text', 'Enriquez', 'Enríquez'),
         (4, 'text', 'residence of him master', 'residence of his master'),
         (4, 'text', 'Enriquez', 'Enríquez'),
+        # The drawing is Paul Bartlett's, from The Haciendas of Mexico (1990); the book gives 1700 for the residence, not the drawing (Andrew, 13 Dec 2026).
+        (4, 'caption', 'Depiction of hacienda in the Yucatán Peninsula in 1700', 'Hacienda de Teya, Yucatán, in a 20th-century drawing by Paul Bartlett, who dates the residence to 1700.'),
         (5, 'caption', 'est\x13a', 'está'),
         (5, 'caption', 'Baladr\x13on', 'Baladrón'),
         (5, 'caption', 'his master”', 'his master"'),
@@ -120,7 +122,8 @@ IMAGES = {
                 credit='Johannes Vingboons, c. 1665. Nationaal Archief, Atlas of Mutual Heritage, via Wikimedia Commons. Public domain.'),
         2: dict(file='02-yucatan-map.jpg', alt='Detail of a printed map of the northern Yucatán Peninsula showing Mérida, Progreso, Izamal and the roads between towns.'),
         3: dict(file='03-tahmek-city-hall.jpg', alt='A long red arcaded municipal building in Tahmek under a bright sky.'),
-        4: dict(file='04-hacienda.jpg', alt='Line drawing of a hacienda with an arcaded front and palm trees.'),
+        4: dict(file='04-hacienda.jpg', alt='Line drawing of a hacienda with an arcaded front and palm trees.',
+                credit='The Haciendas of Mexico: An Artist’s Record, 1990. gutenberg.org/ebooks/48053. CC BY-NC-ND 4.0.'),
         5: dict(file='05-entiende-el-perro.jpg', alt='Three lines of handwriting from the court record.'),
         6: dict(file='06-highway.jpg', alt='A straight two-lane highway running through low green scrub.'),
         7: dict(file='07-tahmek-church.jpg', alt='The red front of the parish church of Tahmek, with a bell gable above the door.'),

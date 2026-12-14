@@ -51,7 +51,7 @@ The two story maps were first published with Knight Lab StoryMapJS (Gabriela Cha
 | `jp/01-santo-domingo-1665.jpg` | 2 | Johannes Vingboons, bird's-eye view of Santo Domingo, c. 1665. Nationaal Archief, Atlas of Mutual Heritage (AMH-6754-NA), via Wikimedia Commons. Public domain. |
 | `jp/02-yucatan-map.jpg` | 3 | Screenshot of a printed map of the Yucatán Peninsula from an online viewer. Source not recorded by the authors; it resembles the Espinosa map used in Figure III.II but this is not confirmed. |
 | `jp/03-tahmek-city-hall.jpg` | 4 | Photograph, uploaded as `IMG_4055.jpeg`. Photographer not recorded; ask Gabriela. |
-| `jp/04-hacienda.jpg` | 5 | Authors' credit: "Geo Mexico". The drawing is captioned on the image as a Yucatán hacienda, about 1700. Original source and rights not confirmed. |
+| `jp/04-hacienda.jpg` | 5 | Paul Alexander Bartlett, pen-and-ink drawing captioned "Hacienda de Teya, Yucatán: residence. 1700." in *The Haciendas of Mexico: An Artist's Record* (University Press of Colorado, 1990); Project Gutenberg ebook 48053, whose copyright note gives CC BY-NC-ND 4.0. The authors' copy came through Geo-Mexico. Use it whole and unaltered. |
 | `jp/05-entiende-el-perro.jpg` | 6 | Authors' credit: "Yucatán Court Documents". Screenshot of three lines of the *compulsa*. |
 | `jp/06-highway.jpg` | 7 | Screenshot of a road view, source not recorded (it looks like an online street-view service). Reuse status should be checked. |
 | `jp/07-tahmek-church.jpg` | 8 | Screenshot of the parish church of Tahmek, source not recorded. Reuse status should be checked. |

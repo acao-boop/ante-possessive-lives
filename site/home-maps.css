@@ -36,7 +36,7 @@ body #title-page { overflow: visible; }
 .d-head select { display: none; position: absolute; left: 0; top: 0; width: calc(100% - 104px); height: 100%; opacity: 0; font: 18px var(--font-serif); cursor: pointer; }
 .d-what:has(+ select:hover) h3 { color: var(--seal-wax); } .d-stage:not(.is-pointer) .d-what:has(+ select:focus-visible) { outline: 2px solid var(--seal-wax); outline-offset: 6px; }
 .d-card { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 2px 30px 28px; }
-.d-card p { margin: 0 0 14px; color: var(--ink); font: 17.5px/1.58 var(--font-serif); } .d-card figcaption { margin-top: 8px; color: var(--ink-soft); font: 13px/1.55 var(--font-ui); }
+.d-card p { margin: 0 0 14px; color: var(--ink); font: 17.5px/1.58 var(--font-serif); } .d-card figcaption { margin-top: 8px; color: var(--ink-soft); font: 15px/1.5 var(--font-ui); }
 /* Pictures keep their shape, at the size they have on the case pages. */
 .d-card figure { margin: 18px 0 0; } .d-card img { display: block; box-sizing: border-box; width: min(100%, calc(var(--tall, 300px) * var(--ar))); height: auto; aspect-ratio: var(--ar); border: 1px solid var(--rule); }
 .d-card .d-more { margin: 20px 0 0; } .d-more a { color: var(--seal-wax); text-underline-offset: 5px; }
