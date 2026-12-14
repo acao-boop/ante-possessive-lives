@@ -1,4 +1,5 @@
-# Publishes site/ to GitHub Pages on every push to main.
+# The site now lives at https://ante-possessive-lives.github.io/ (repository ante-possessive-lives/ante-possessive-lives.github.io).
+# This publishes forward/, which sends the old addresses there. site/ is kept as it stood on 14 December 2026.
 # One-time setting: Settings > Pages > Build and deployment > Source: GitHub Actions.
 name: Publish site to GitHub Pages
 
@@ -27,6 +28,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: forward
       - id: deployment
         uses: actions/deploy-pages@v4

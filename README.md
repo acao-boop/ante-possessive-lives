@@ -1,8 +1,10 @@
 # Ante-Possessive Lives in the Americas
 
+**This project has moved:** the site is at https://ante-possessive-lives.github.io/ and its files are at https://github.com/ante-possessive-lives/ante-possessive-lives.github.io. This repository only forwards the old address (`forward/`); `site/` is a copy from 14 December 2026.
+
 Collaborative scholarly site directed by David Kazanjian, on how Black and Indigenous social relations confront racial capitalism across two legal histories at the turn of the eighteenth century.
 
-**Live site:** https://acao-boop.github.io/ante-possessive-lives/
+**Live site:** https://ante-possessive-lives.github.io/
 
 Web design and build by [Andrew Cao](https://andrewcao.org/), whose other work is listed there.
 
