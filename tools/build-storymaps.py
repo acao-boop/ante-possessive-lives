@@ -99,6 +99,8 @@ CORRECTIONS = {
         (20, 'headline', 'First boston town house (November 15th, 1703)', 'Saffin’s Last Petition (November 15th, 1703)'),
         # Content corrections (Andrew, 13 Dec 2026), from Kazanjian, Social Text 157, 1 and 7. Stop 0 had no text; this is the first sentence of the case opening.
         (0, 'text', '', 'In 1694 John Saffin, a merchant and judge, leased a farm in Bristol, and Adam with it, to Thomas Shepherd for seven years, and promised in writing to free Adam at the end of them if he worked "chearfully quietly and Industriously."'),
+        # The deed runs seven years from 25 March 1694, so the term ended in March 1701 (text in Kazanjian, "Dispossession, Reimagined from the 1690s").
+        (2, 'text', "In 1699, about a year before Adam's term was up,", "In 1699, before Adam's term was up,"),
         (2, 'text', 'to move about town on his own terms.', "to move about town on his own terms. Convinced he was free under the agreement, Adam went to Judge Samuel Sewall for help. Sewall and Isaac Addington, the province's secretary, summoned Saffin and told him to free Adam."),
         (3, 'text', 'Adam likely used this freedom to visit acquaintances or attend to his own errands', 'Saffin complained that Adam "went about the Town at his pleasure." He may have visited acquaintances or attended to his own errands'),
         (5, 'text', "errands and visits eventually required him back at Saffin's estates, where his labor and whereabouts were still, at least on paper, Saffin's to command.", 'Saffin still claimed his labor and his whereabouts.'),
@@ -224,7 +226,7 @@ MAPS = {
             'boston': dict(lat=42.35888, lon=-71.056804, label=('Boston', 8, 4, 'start')),
             'boston-town': dict(lat=42.35888, lon=-71.056804, label=('Boston', -8, -7, 'end')),
             'castle-island': dict(lat=42.33785, lon=-71.01173, label=('Castle Island', -8, 13, 'end')),
-            'common': dict(lat=42.352207, lon=-71.06917, label=('Boston Common', 0, 16, 'middle')),
+            'common': dict(lat=42.355, lon=-71.0655, label=('Boston Common', 0, 16, 'middle')),
             'beacon-hill': dict(lat=42.35778, lon=-71.07028, label=('Beacon Hill', 8, -7, 'start')),
             'saffin': dict(lat=42.3617, lon=-71.0568, label=('Saffin’s Estates', -3, -9, 'end')),
             'town-house': dict(lat=42.35875, lon=-71.057511, label=('Town House', -6, 15, 'end')),

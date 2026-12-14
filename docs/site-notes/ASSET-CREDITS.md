@@ -23,6 +23,7 @@ This register supplements the visible captions and the bibliography. The page it
 | File | Use | Source and status |
 | --- | --- | --- |
 | `juan-patricio-archive-cover.jpg` | Figure 3.1, certified proceedings | Cover of the 1696 certified copy of the proceedings against Juan Patricio, associated with the Archivo General de Indias material used by the project. |
+| `juan-patricio-map-historical-matched.webp` | Figure 3.2, historical slider layer as shown | Crop of `juan-patricio-map-historical.webp` (next row), enlarged evenly so it covers the same area as the modern map at about the same scale. Not warped or retouched. |
 | `juan-patricio-map-historical.webp` | Figure 3.2, historical slider layer | Detail from Antonio Espinosa’s circa 1910 map of the Yucatán Peninsula, as credited on the page. |
 | `juan-patricio-map-modern.webp` | Figure 3.2, contemporary slider layer | Contemporary Google Maps view, as credited on the page. Platform terms and reuse status should be checked before republishing the asset in another context. |
 | `juan-patricio-hero.jpg` | Juan Patricio page artwork | Image from the Juan Patricio case team’s research files, associated with the 1696 *compulsa* held in the Archivo General de Indias. |
