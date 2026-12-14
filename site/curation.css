@@ -44,7 +44,7 @@
   background-image: linear-gradient(var(--section-accent,var(--seal-wax)),var(--section-accent,var(--seal-wax)));
   background-repeat: no-repeat; background-position: left bottom; background-size: 100% 1px;
 }
-.reading-tools { border-top: 1px solid var(--rule); background: var(--paper); }
+.reading-tools { background: var(--paper); }
 
 /* The home navigation uses the same solid band as the chapter navigation. */
 .landing-topline { position: relative; display: grid; grid-template-columns: 1fr; gap: 0; border: 0; min-height: 0; }
@@ -370,8 +370,7 @@ body:has(.cite-dialog[open]) { overflow: hidden; }
   :root[data-theme="night"] .vocab-tooltip-definition,
   :root[data-theme="night"] .page-theory .cycle-center strong { color: #f1ece0; }
   :root[data-theme="night"] :is(.side-vocab-stick, .theory-vocab-stick) .vocab-tooltip { background: #2f3a33; box-shadow: 0 10px 35px #0008; }
-  :root[data-theme="night"] :is(.editorial-reference, .storymap-fallback, .adam-manuscript, .theft-model-recursive) { background: #24231f; }
-  :root[data-theme="night"] .page-patricio .storymap-container:not(.embedded-storymap) { background: #24231f; }
+  :root[data-theme="night"] :is(.editorial-reference, .storymap-fallback, .theft-model-recursive) { background: #24231f; }
   :root[data-theme="night"] :is(.ante-hub, .cycle-center), :root[data-theme="night"] :is(.ante-hub, .cycle-center) * { color: #f1ece0; }
   :root[data-theme="night"] .excerpt-note { color: var(--ink-faint) !important; }
   :root[data-theme="night"] .figure-source { background: transparent; }

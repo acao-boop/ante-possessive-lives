@@ -121,7 +121,16 @@
     focus.focus({preventScroll: true});
     // A pinned (sticky) panel is already in view; scrolling to it would only jump the reader back up the page.
     const scrollTarget = term || target;
-    if (getComputedStyle(scrollTarget.closest('.side-vocab-stick,.theory-vocab-stick') || scrollTarget).position !== 'sticky') scrollTarget.scrollIntoView({behavior: smooth && !reducedMotion() ? 'smooth' : 'instant', block: 'start'});
+    if (getComputedStyle(scrollTarget.closest('.side-vocab-stick,.theory-vocab-stick') || scrollTarget).position === 'sticky') return;
+    const glide = smooth && !reducedMotion();
+    scrollTarget.scrollIntoView({behavior: glide ? 'smooth' : 'instant', block: 'start'});
+    // Pictures met on the way can push the target down: settle on it when the glide ends, unless the reader has moved.
+    if (glide && 'onscrollend' in window) {
+      const done = new AbortController(), once = {passive: true, signal: done.signal};
+      addEventListener('scrollend', () => { done.abort(); scrollTarget.scrollIntoView({behavior: 'instant', block: 'start'}); }, once);
+      ['wheel','touchstart','keydown','pointerdown'].forEach(type => addEventListener(type, () => done.abort(), once));
+      setTimeout(() => done.abort(), 4000);
+    }
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
@@ -381,7 +390,39 @@
     }
     element.append(document.createTextNode(text.slice(offset)));
   };
-  const loadIndex = () => searchIndex ||= fetch(new URL('search-index.json?v=20261121-maps', base)).then(response => {
+  // A search result opens at its section or stop; mark the words there and bring them into view.
+  const showFound = (hash, tokens) => {
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target) return;
+    const areas = [target, target.closest('.card,section,li,article'), target.closest('main')].filter(Boolean);
+    const marksIn = area => {
+      const ranges = [], walk = document.createTreeWalker(area, NodeFilter.SHOW_TEXT, node => node.parentElement.closest('script,style,button,.vocab-tooltip,.image-tools') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
+      while (walk.nextNode()) for (const [start, end] of matchRanges(walk.currentNode.data, tokens)) { const range = new Range(); range.setStart(walk.currentNode, start); range.setEnd(walk.currentNode, end); ranges.push(range); }
+      return ranges.filter(range => range.getClientRects().length);
+    };
+    const ranges = areas.reduce((found, area) => found.length ? found : marksIn(area), []);
+    if (!ranges.length) return;
+    // The block holding most of the words is the passage; scattered single words elsewhere are not.
+    const blocks = new Map();
+    ranges.forEach(range => { const block = range.startContainer.parentElement.closest('p,li,h1,h2,h3,h4,blockquote,figcaption,div'); blocks.set(block, (blocks.get(block) || new Set()).add(normalize(range.toString()))); });
+    const best = [...blocks].sort((a, b) => b[1].size - a[1].size)[0][0];
+    const passage = ranges.filter(range => best.contains(range.startContainer));
+    if (window.Highlight && CSS.highlights) CSS.highlights.set('found', new Highlight(...passage));
+    let moved = false;
+    ['wheel','touchstart','keydown'].forEach(type => addEventListener(type, () => { moved = true; }, {passive: true, once: true}));
+    const bring = () => {
+      if (moved) return;
+      const box = passage[0].getBoundingClientRect();
+      if (box.top < 130 || box.bottom > innerHeight - 90) scrollBy({top: box.top - innerHeight * .38, behavior: 'instant'});
+    };
+    setTimeout(bring, 150); setTimeout(bring, 1500);
+  };
+  addEventListener('ante:found', event => showFound(event.detail.hash, event.detail.tokens)); // from the header's search field
+  try {
+    const found = JSON.parse(sessionStorage.getItem('ante-lives.found')); sessionStorage.removeItem('ante-lives.found');
+    if (found && found.hash === location.hash) addEventListener('load', () => showFound(found.hash, found.tokens));
+  } catch {}
+  const loadIndex = () => searchIndex ||= fetch(new URL('search-index.json?v=20261214', base)).then(response => {
     if (!response.ok) throw new Error('Index unavailable');
     return response.json();
   }).then(index => index.entries).catch(error => { searchIndex = null; throw error; });
@@ -420,9 +461,14 @@
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
         restoreSearchFocus = false;
         const destination = new URL(link.href);
+        const here = slug(destination.pathname) === slug(location.pathname);
+        if (tokens.length && entry.kind !== 'Page') {
+          if (here) showFound(destination.hash, tokens);
+          else try { sessionStorage.setItem('ante-lives.found', JSON.stringify({hash: destination.hash, tokens})); } catch {}
+        }
         search.close();
         if (slug(destination.pathname) === slug(location.pathname) && destination.hash) {
-          event.preventDefault(); goToHash(destination.hash);
+          event.preventDefault(); goToHash(destination.hash, true, false);
         }
       });
     });
@@ -562,7 +608,8 @@
       viewer.addEventListener('close', () => { if (viewerEntry) history.back(); lastTrigger?.focus({preventScroll: true}); });
     }
     lastTrigger = trigger;
-    viewer.querySelector('.viewer-bar p').textContent = img.alt;
+    const credit = img.closest('figure')?.querySelector('.route-credit')?.textContent;
+    viewer.querySelector('.viewer-bar p').textContent = credit ? `${img.alt} ${credit}` : img.alt;
     const full = viewer.querySelector('.viewer-stage img'); full.src = img.src; full.alt = img.alt;
     viewer.querySelector('.viewer-original').href = img.src;
     viewer.querySelector('.viewer-stage').classList.remove('is-zoomed');

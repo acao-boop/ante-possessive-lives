@@ -57,3 +57,18 @@ html body :is(.section-rail, .chapter-menu) summary, html body :is(.chapter-curr
 html body.bibliography-page .source-group > header > p:last-child, html body .bibliography-page .source-group > header > p:last-child, html body .bibliography-main .source-group > header > p { font-size: 15px; }
 /* The circle in Figure I.III holds its text at 14px. */
 html body .cycle-center > span { font-size: 14px !important; }
+/* Pictures stand without frames, tints or padding around them. */
+html body :is(.adam-manuscript, .page-patricio .storymap-container:not(.embedded-storymap)) { padding: 0; background: transparent; border: 0 !important; }
+html body .jp-archive-cover { border: 0 !important; }
+/* The map picture keeps its place on the page before it loads, so links below it land where they should. */
+html body .theory-map-image { width: min(100%, 719px); }
+/* The story map's heading is a section heading like the others. */
+html body .article-shell :is(.storymap-heading, #saffin-storymap-title) { color: var(--ink); font-size: 28.7px; line-height: 1.15; margin-block: 12px 18px; }
+@media (min-width: 1101px) {
+  html body .article-shell :is(.storymap-heading, #saffin-storymap-title) { font-size: 38px; }
+  /* The reading tools and the links at the end share the header's edges. */
+  html body .article-shell :is(.reading-tools, .page-sequence) { margin-inline: 18px; }
+}
+html body .prior-contributor-simple h3 { font-size: 26px; line-height: 1.05; }
+/* On tablets a source group's heading sits above its entries, not in a narrow column beside them. */
+@media (min-width: 701px) and (max-width: 1100px) { html body.bibliography-page .source-group, html body .bibliography-page .source-group { grid-template-columns: 1fr; gap: 20px; } }

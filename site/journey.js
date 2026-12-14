@@ -42,6 +42,8 @@ const STYLE = {
   ]
 };
 
+const NAMES = Object.fromEntries(STYLE.layers.filter(l => l.id === 'town' || l.id === 'city').map(l => [l.id, l.filter]));
+
 /* The zoom that feels like travel (van Wijk and Nuij, 2003): out until both places are
    near the frame, across, and in, at an even pace. f in 0..1 gives distance covered and zoom. */
 const flight = (from, to, size, rho = 1.55) => {
@@ -79,9 +81,23 @@ const start = journey => {
   const stops = [...journey.querySelectorAll('.j-stop')];
   const box = journey.querySelector('.j-map');
   const count = journey.querySelector('.j-count');
+  const bar = journey.querySelector('.j-bar');
   const prev = journey.querySelector('.j-prev');
   const next = journey.querySelector('.j-next');
   const skip = journey.querySelector('.j-skip');
+  // The count opens a list of the stops, by their own dates and titles.
+  const opener = document.createElement('button'); opener.type = 'button'; opener.className = 'j-open';
+  opener.setAttribute('aria-expanded', 'false'); opener.title = 'List of stops';
+  count.before(opener); opener.append(count);
+  const list = document.createElement('ol'); list.className = 'j-list'; list.hidden = true;
+  const picks = stops.map(el => {
+    const item = document.createElement('li'); const pick = document.createElement('button'); pick.type = 'button';
+    const title = el.querySelector('h3'); const date = title.querySelector('.route-stop-date')?.textContent.trim() || '';
+    const words = document.createElement('span'); words.textContent = title.textContent.replace(date, '').trim();
+    const when = document.createElement('em'); when.textContent = date;
+    pick.append(words, when); item.append(pick); list.append(item); return pick;
+  });
+  opener.after(list);
   const data = stops.map(el => ({ el, card: el.querySelector('.j-card'), label: el.dataset.label, likely: 'likely' in el.dataset,
     date: el.querySelector('.route-stop-date')?.textContent || '', at: el.dataset.lat ? flatten([Number(el.dataset.lon), Number(el.dataset.lat)]) : null, zoom: Number(el.dataset.zoom) - 1 }));
   data.forEach(d => { d.key = d.at ? `${d.at.x},${d.at.y}` : ''; });
@@ -142,14 +158,14 @@ const start = journey => {
     W = box.clientWidth; H = box.clientHeight; map?.resize();
     top = stuck;
     const card = data[0].card.getBoundingClientRect();
-    focus = phone.matches ? { x: W / 2, y: H * .46 } : { x: Math.max(220, (card.left - box.getBoundingClientRect().left) * .54), y: H * .5 };
+    focus = phone.matches ? { x: W / 2, y: H * .32 } : { x: Math.max(220, (card.left - box.getBoundingClientRect().left) * .54), y: H * .5 };
     const all = wholeView();
     views = [...data.map(d => d.at ? { ...d.at, zoom: d.zoom } : all), all];
     const size = Math.min(phone.matches ? W : focus.x * 2, H) * .8;
     flights = views.slice(1).map((view, i) => {
       const same = view.x === views[i].x && view.y === views[i].y && view.zoom === views[i].zoom;
       const miles = Math.hypot(view.x - views[i].x, view.y - views[i].y) * 512 * 2 ** Math.max(view.zoom, views[i].zoom) / size;
-      return { at: flight(views[i], view, size), same, run: same ? 0 : clamp(.75 + .2 * Math.log2(1 + miles), .85, 2.4) }; // scroll length, in screens
+      return { at: flight(views[i], view, size), same, run: same ? 0 : clamp(.4 + .12 * Math.log2(1 + miles), .45, 1.4) }; // scroll length, in screens
     });
     const A = .3; const B = .82; // a trip starts when the last card's foot passes A of the screen, and ends as the next card's head reaches B
     data.forEach((d, i) => { d.el.style.setProperty('--gap', i === 0 ? `${H * .5}px` : flights[i - 1].same ? '0px' : `${(flights[i - 1].run + B - A) * H}px`); });
@@ -175,7 +191,7 @@ const start = journey => {
     return 0;
   };
   let goal = null; // the stop Previous or Next is taking the reader to
-  let shown = -1; let p = 0; let before = 0; let running = false;
+  let hushed = ''; let shown = -1; let p = 0; let before = 0; let running = false;
   const steps = 96;
   let held = { i: 0, part: 0 }; // where the reader is, in terms that survive a change of size
   const hold = () => {
@@ -185,6 +201,7 @@ const start = journey => {
     held = { i, part: (y - keys[i].rest) / (keys[i + 1].rest - keys[i].rest) };
   };
   const draw = () => {
+    bar.style.visibility = depth() > 90 - H ? '' : 'hidden'; // not before the map itself is on screen
     const i = Math.min(Math.floor(p), data.length - 1);
     const f = ease(p - i);
     const from = views[i]; const to = views[i + 1];
@@ -220,12 +237,16 @@ const start = journey => {
       pin.el.classList.toggle('is-here', resting && p <= data.length - .9 && data[stop].pin === pin);
     });
     if (data[stop].pin) data[stop].pin.date.textContent = data[stop].date;
+    // The map's own name for the place steps aside while the stop's label says it.
+    const said = resting && data[stop].at ? data[stop].label : '';
+    if (said !== hushed && map?.getLayer('city')) { hushed = said; ['town', 'city'].forEach(id => map.setFilter(id, said ? ['all', NAMES[id], ['!=', name, said]] : NAMES[id])); }
     mark(goal ?? stop);
   };
   const mark = stop => {
     if (stop === shown) return;
     shown = stop;
     count.textContent = `Stop ${stop + 1} of ${data.length}`;
+    picks.forEach((pick, i) => pick.toggleAttribute('aria-current', i === stop));
     prev.disabled = stop === 0; next.disabled = stop === data.length - 1;
   };
 
@@ -252,14 +273,14 @@ const start = journey => {
     if (event?.target.closest?.('.j-prev, .j-next')) return; // another press adds a stop to the ride
     ride += 1; goal = null;
   };
-  const go = n => {
+  const go = (n, leap = false) => {
     n = clamp(n, 0, data.length - 1);
     const k = keys[n];
     const riding = goal !== null;
-    const aim = n && flights[n - 1].same ? k.top - H * .34 : phone.matches && data[n].at ? k.top - H * .58 : // on a phone the card stops below its place on the map
+    const aim = n && flights[n - 1].same ? k.top - H * .34 : phone.matches && data[n].at ? k.top - H * .46 : // on a phone the card stops below its place on the map
       Math.max(0, k.foot - k.top < H * .84 ? k.top - Math.max(H * .08, (H - (k.foot - k.top)) / 2) : k.top - H * .08);
     const y0 = scrollY; const y = y0 + aim - depth(); const id = ride += 1;
-    if (still.matches) { scrollTo({ top: y, behavior: 'instant' }); return; }
+    if (leap || still.matches) { scrollTo({ top: y, behavior: 'instant' }); return; }
     goal = n; mark(n); // the count answers the press; the map follows
     const ms = riding ? clamp(Math.abs(y - y0) / H * 400, 500, 1400) : clamp(Math.abs(y - y0) / H * 900, 500, 2600);
     let t0 = 0;
@@ -275,6 +296,14 @@ const start = journey => {
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(type => addEventListener(type, halt, { passive: true }));
   prev.addEventListener('click', () => go(shown - 1));
   next.addEventListener('click', () => go(shown + 1));
+
+  /* ---------- the list of stops, opened from the count ---------- */
+  const listed = open => { list.hidden = !open; opener.setAttribute('aria-expanded', String(open));
+    if (open) { const here = picks[shown]; list.scrollTop = here.offsetTop - list.clientHeight / 2; here.focus({ preventScroll: true }); } };
+  opener.addEventListener('click', () => listed(list.hidden));
+  picks.forEach((pick, i) => pick.addEventListener('click', () => { listed(false); opener.focus({ preventScroll: true }); go(i, true); }));
+  list.addEventListener('keydown', event => { if (event.key === 'Escape') { event.stopPropagation(); listed(false); opener.focus({ preventScroll: true }); } });
+  addEventListener('pointerdown', event => { if (!list.hidden && !list.contains(event.target) && !opener.contains(event.target)) listed(false); });
 
   // Skip at once: scrolling past the whole journey to leave it would defeat the point.
   skip.addEventListener('click', event => {

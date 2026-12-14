@@ -6,7 +6,7 @@
   const input = form.querySelector('input'), panel = form.querySelector('#h-results'), status = panel.querySelector('p'), list = panel.querySelector('ol');
   const fold = t => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let index, run = 0;
-  const load = () => index ||= fetch(new URL('search-index.json?v=20261213v', base)).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => d.entries.map(e => e.kind === 'Key term' ? { ...e, text: e.text.replace(e.title, '').trim().replace(/^(.{1,120}?) Source \1\s*/, '') } : e)).catch(e => { index = null; throw e; });
+  const load = () => index ||= fetch(new URL('search-index.json?v=20261214', base)).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => d.entries.map(e => e.kind === 'Key term' ? { ...e, text: e.text.replace(e.title, '').trim().replace(/^(.{1,120}?) Source \1\s*/, '') } : e)).catch(e => { index = null; throw e; });
   const close = () => { run++; panel.hidden = true; };
   const marked = (el, text, words) => {
     const at = words.map(w => [fold(text).indexOf(w), w.length]).filter(m => m[0] >= 0).sort((a, b) => a[0] - b[0])[0];
@@ -38,7 +38,14 @@
     if (!panel.hidden && ev.key === 'ArrowDown') { ev.preventDefault(); links[Math.min(i + 1, links.length - 1)]?.focus(); }
     if (!panel.hidden && ev.key === 'ArrowUp' && i >= 0) { ev.preventDefault(); (links[i - 1] || input).focus(); }
   });
-  list.addEventListener('click', close);
+  list.addEventListener('click', ev => {
+    const a = ev.target.closest('a'); close();
+    if (!a || !a.hash || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    // Tell the page which words were searched, so that it can mark them where the result opens (interface.js).
+    const found = { hash: a.hash, tokens: fold(input.value.trim()).split(/\s+/) };
+    if (a.pathname === location.pathname) setTimeout(() => dispatchEvent(new CustomEvent('ante:found', { detail: found })), 60);
+    else try { sessionStorage.setItem('ante-lives.found', JSON.stringify(found)); } catch {}
+  });
   document.addEventListener('pointerdown', ev => { if (!form.contains(ev.target)) close(); });
   form.addEventListener('focusout', ev => { if (ev.relatedTarget && !form.contains(ev.relatedTarget)) close(); });
   // "/" and Ctrl/Cmd+K go to this field, not the pop-up used on the other pages.

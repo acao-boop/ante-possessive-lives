@@ -100,8 +100,9 @@ body main [tabindex="-1"]:focus-visible { outline: none; }
   :root[data-theme="night"] .map-credit { color: var(--ink); }
 }
 /* Key terms stacked in one column carry no line between columns. */
-@media (max-width: 640px) { .side-vocab-stick .vocab-term, .theory-vocab-stick .vocab-term { border-right: 0 !important; } }
+@media (max-width: 640px) { .side-vocab-stick .vocab-term.vocab-term.vocab-term, .theory-vocab-stick .vocab-term.vocab-term.vocab-term { border-right: 0 !important; } }
 .citation-entry { overflow-wrap: anywhere; }
 /* The enlarged picture sits in the middle of the window. */
 .image-viewer { margin: auto; }
 @media print { .badge { display: block; width: max-content; break-after: avoid; } main figure img, main .theory-figure img { max-height: 6.2in !important; width: auto !important; max-width: 100% !important; } h3, .chapter-heading, .vocabulary-heading, .theory-figure-title { break-after: avoid; break-inside: avoid; } h2, h3 { color: #000 !important; } }
+body .site-masthead .band-here button.save-place { font-size: 16px !important; }
