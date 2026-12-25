@@ -9,12 +9,13 @@ Collaborative scholarly site directed by David Kazanjian, on how Black and Indig
 Web design and build by [Andrew Cao](https://andrewcao.org/), whose other work is listed there.
 
 ## Layout
-- `site/`: the published website, plain static HTML, CSS and JavaScript. Every push to `main` publishes it through `.github/workflows/pages.yml`.
-- `tools/preview/`: previews unpublished changes over the live site in a browser.
-- `cloudflare-redirect/`: forwards the former address, ante-possessive-lives.pages.dev, to this site.
+- `forward/`: the only folder this repository publishes. Its pages send the old address to the new site. Every push to `main` publishes them through `.github/workflows/pages.yml`.
+- `site/`: a copy of the website as it stood on 14 December 2026, plain static HTML, CSS and JavaScript. It is not published, and changes here do not reach the live site, which is built from https://github.com/ante-possessive-lives/ante-possessive-lives.github.io.
+- `tools/preview/`: the browser preview used while the site was published from this repository.
+- `cloudflare-redirect/`: forwards the former address, ante-possessive-lives.pages.dev, to this repository's address, which sends visitors on to the new site.
 - `docs/storymaps/`: the published StoryMaps the case studies are built from.
 
 ## Local preview
-From `site/`, run `python3 -m http.server 8000` and open http://localhost:8000/.
+From `site/`, run `python3 -m http.server 8000` and open http://localhost:8000/. This shows the 14 December 2026 copy, not the current site.
 
 Credits for the research, writing and images are on the site's About & Credits page and in `docs/site-notes/ASSET-CREDITS.md`.
